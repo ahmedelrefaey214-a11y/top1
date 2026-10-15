@@ -91,7 +91,7 @@ function Testimonials() {
   );
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
-  const showItems = mounted && !isError && items.length > 0;
+  const showItems = !isError && items.length > 0;
   const showSkeleton = !showItems && (!mounted || isLoading);
   const total = items.length;
 
@@ -228,11 +228,10 @@ function Testimonials() {
 }
 
 function BlogPreview() {
-  const mounted = useHasMounted();
   const { data: home } = useHomeBundle();
   const { m, locale } = useLocale();
   const posts = (home?.blog ?? []).slice(0, 3);
-  if (!mounted || posts.length === 0) return null;
+  if (posts.length === 0) return null;
   return (
     <section className="section tone-tinted">
       <div className="container-page">
@@ -290,7 +289,7 @@ function FAQ() {
   const faqs = home?.faqs ?? [];
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
-  const showFaqs = mounted && !isError && faqs.length > 0;
+  const showFaqs = !isError && faqs.length > 0;
   const showSkeleton = !showFaqs && (!mounted || isLoading);
   const total = faqs.length;
   const active = total > 0 ? ((index % total) + total) % total : 0;

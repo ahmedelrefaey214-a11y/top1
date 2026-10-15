@@ -133,9 +133,15 @@ export function Portfolio() {
   const { portfolio: loaderItems = [] } = (useLoaderData({ strict: false }) ?? {}) as {
     portfolio?: Awaited<ReturnType<typeof loadPortfolioRouteSeoFn>>["portfolio"];
   };
-  const { data: queryItems = [], isLoading, isError, isSuccess, refetch } = usePortfolio();
+  const { data: queryItems = [], isLoading, isError, isSuccess, isPlaceholderData, refetch } =
+    usePortfolio();
   const { m, locale } = useLocale();
-  const rawItems = isSuccess ? queryItems : loaderItems.length > 0 ? loaderItems : queryItems;
+  const rawItems =
+    isSuccess && !isPlaceholderData
+      ? queryItems
+      : loaderItems.length > 0
+        ? loaderItems
+        : queryItems;
   const items = useMemo(
     () => rawItems.map((item) => localizePortfolio(item, locale)),
     [rawItems, locale],

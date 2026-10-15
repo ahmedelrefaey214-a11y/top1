@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { loginWithEmail } from "@/lib/firebase/auth";
 import { getAuthErrorMessage } from "@/lib/firebase/auth-errors";
-import { SITE_LOGO_MARK_LIGHT_URL, SITE_LOGO_MARK_URL, SITE_NAME } from "@/lib/site-config";
+import { SITE_LOGO_URL, SITE_NAME } from "@/lib/site-config";
 import { useAuth } from "@/providers/AuthProvider";
 import { adminInputClass } from "@/components/admin/AdminUi";
 import { useAdminI18n } from "@/providers/LocaleProvider";
@@ -57,7 +57,7 @@ function AdminLogin() {
   if (authLoading || user) {
     return (
       <div className="admin-login-page">
-        <div className="flex flex-col items-center gap-3 text-sm text-white/70">
+        <div className="flex flex-col items-center gap-3 text-sm text-[var(--admin-muted)]">
           <div className="admin-spinner" aria-hidden />
           {authLoading ? a.loading : a.loginEntering}
         </div>
@@ -74,45 +74,18 @@ function AdminLogin() {
   return (
     <div className="admin-login-page">
       <div className="admin-login-frame">
-        <aside className="admin-login-brand">
-          <div className="flex items-center gap-3">
-            <img src={SITE_LOGO_MARK_LIGHT_URL} alt="" className="h-11 w-11 rounded-xl object-contain" />
-            <span className="text-lg font-bold tracking-tight text-white" dir="ltr">
-              {SITE_NAME}
-            </span>
-          </div>
-
-          <div className="mt-auto">
-            <span className="admin-login-pill">{a.loginPanel}</span>
-            <h2 className="mt-4 text-3xl font-bold leading-tight text-white">{a.loginBrandTitle}</h2>
-
-            <ul className="mt-8 space-y-3">
-              {features.map(({ icon: Icon, label }) => (
-                <li key={label} className="admin-login-feature">
-                  <span className="admin-login-feature-icon">
-                    <Icon className="h-4 w-4" />
-                  </span>
-                  {label}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </aside>
+        <div className="admin-login-head">
+          <img src={SITE_LOGO_URL} alt={SITE_NAME} className="admin-login-logo" />
+          <span className="admin-login-pill">{a.loginPanel}</span>
+        </div>
 
         <div className="admin-login-main">
-          <div className="mb-6 flex flex-col items-center text-center lg:hidden">
-            <img src={SITE_LOGO_MARK_URL} alt="" className="admin-login-mobile-logo" />
-            <span className="mt-3 text-base font-bold tracking-tight text-[var(--admin-text)]" dir="ltr">
-              {SITE_NAME}
-            </span>
-          </div>
-
-          <h1 className="text-center text-2xl font-bold tracking-tight text-[var(--admin-text)] lg:text-start">
+          <h1 className="text-center text-2xl font-bold tracking-tight text-[var(--admin-text)]">
             {a.loginWelcome}
           </h1>
-          <p className="mt-1.5 text-center text-sm text-[var(--admin-muted)] lg:text-start">{a.loginSubtitle}</p>
+          <p className="mt-1.5 text-center text-sm text-[var(--admin-muted)]">{a.loginSubtitle}</p>
 
-          <form onSubmit={handleSubmit} className="mt-7 space-y-4">
+          <form onSubmit={handleSubmit} className="mt-5 space-y-3">
             {error && (
               <div
                 role="alert"
@@ -186,12 +159,12 @@ function AdminLogin() {
             </button>
           </form>
 
-          <p className="mt-5 flex items-center justify-center gap-1.5 text-xs text-[var(--admin-muted)]">
+          <p className="admin-login-secure mt-3 flex items-center justify-center gap-1.5 text-xs text-[var(--admin-muted)]">
             <ShieldCheck className="h-3.5 w-3.5 text-[var(--admin-success)]" />
             {a.loginSecureNote}
           </p>
 
-          <div className="mt-6 border-t border-[var(--admin-border)] pt-4 text-center">
+          <div className="mt-4 border-t border-[var(--admin-border)] pt-3 text-center">
             <LocaleLink
               to="/"
               className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--admin-muted)] transition-colors hover:text-[var(--admin-primary)]"
@@ -201,6 +174,15 @@ function AdminLogin() {
             </LocaleLink>
           </div>
         </div>
+
+        <ul className="admin-login-features">
+          {features.map(({ icon: Icon, label }) => (
+            <li key={label} className="admin-login-feature">
+              <Icon className="h-3.5 w-3.5" aria-hidden />
+              {label}
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );

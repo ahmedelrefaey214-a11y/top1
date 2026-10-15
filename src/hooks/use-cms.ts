@@ -1,6 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useLoaderData } from "@tanstack/react-router";
 import { useMemo } from "react";
 import { cmsClient } from "@/lib/cms/cms-client";
+import type { HomeBundleSsr } from "@/lib/seo/cms-seo.functions";
 import { localizeBlogPost, localizeFaq, localizeAuthorProfile, localizePortfolio, localizeService, localizeStat, localizeTestimonial } from "@/lib/i18n/localize-cms";
 import { useLocaleOptional } from "@/providers/LocaleProvider";
 import type {
@@ -45,8 +47,14 @@ const cmsQuery = {
 export function useHomeBundle() {
   const qc = useQueryClient();
   const locale = useLocaleOptional();
+  const ssrBundle = (
+    useLoaderData({ strict: false }) as { homeBundle?: HomeBundleSsr | null } | undefined
+  )?.homeBundle;
   const query = useQuery({
     queryKey: cmsKeys.homeBundle(),
+    // Loader data renders the sections in SSR; `initialDataUpdatedAt: 0` keeps the client refetch.
+    initialData: ssrBundle ?? undefined,
+    initialDataUpdatedAt: 0,
     queryFn: async () => {
       const data = await cmsClient.getHomeBundle();
       const result = {

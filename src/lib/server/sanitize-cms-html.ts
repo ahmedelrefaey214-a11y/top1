@@ -1,4 +1,5 @@
 import sanitizeHtml from "sanitize-html";
+import { normalizeInternalHref } from "@/lib/seo/internal-href";
 
 /** Server-only CMS HTML sanitizer — keep out of the client bundle. */
 const ALLOWED_TAGS = [
@@ -54,7 +55,16 @@ export function sanitizeCmsHtml(html: string): string {
     allowProtocolRelative: false,
     disallowedTagsMode: "discard",
     transformTags: {
-      a: sanitizeHtml.simpleTransform("a", { rel: "noopener noreferrer" }, true),
+      a: (_tagName, attribs) => ({
+        tagName: "a",
+        attribs: {
+          ...attribs,
+          ...(attribs.href ? { href: normalizeInternalHref(attribs.href) } : {}),
+          rel: "noopener noreferrer",
+        },
+      }),
+      // The page template owns the only <h1>; body headings start at h2.
+      h1: "h2",
     },
   });
 }

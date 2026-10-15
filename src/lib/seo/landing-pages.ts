@@ -19,7 +19,8 @@ export type LandingPageContent = {
   features: string[];
   process: Array<{ title: string; description: string }>;
   faqs: Array<{ question: string; answer: string }>;
-  relatedServiceSlug: string;
+  /** Must be a published CMS service slug; omit when none exists (hides the "service details" action). */
+  relatedServiceSlug?: string;
   breadcrumbs: BreadcrumbItem[];
   /** Optional city/region targeting for Service JSON-LD */
   areaServed?: LandingAreaServed[];
@@ -613,7 +614,6 @@ export const SEO_LANDING_PAGES: LandingPageContent[] = [
           "نعم. نخدم عملاء في أنحاء السعودية، ومقرنا في بريدة يسهّل التنسيق مع مشاريع القصيم المحلية.",
       },
     ],
-    relatedServiceSlug: "web-apps",
     areaServed: [
       { "@type": "Country", name: "Saudi Arabia" },
       { "@type": "City", name: "Riyadh" },
@@ -686,7 +686,6 @@ export const SEO_LANDING_PAGES: LandingPageContent[] = [
           "نعم — نستهدف جغرافيًا حسب سوقك (الرياض، القصيم، بريدة، أو السعودية)، مع رسائل تناسب كل منطقة عند الحاجة.",
       },
     ],
-    relatedServiceSlug: "digital-solutions",
     areaServed: [
       { "@type": "Country", name: "Saudi Arabia" },
       { "@type": "City", name: "Riyadh" },

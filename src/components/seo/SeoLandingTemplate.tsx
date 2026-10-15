@@ -50,13 +50,15 @@ export function SeoLandingTemplate({ page: rawPage }: SeoLandingTemplateProps) {
                 {m.landing.consult}
                 <ArrowLeft className="h-4 w-4 rtl-flip" aria-hidden />
               </LocaleLink>
-              <LocaleLink
-                to="/services/$slug"
-                params={{ slug: page.relatedServiceSlug }}
-                className="btn-ghost"
-              >
-                {m.landing.serviceDetails}
-              </LocaleLink>
+              {page.relatedServiceSlug ? (
+                <LocaleLink
+                  to="/services/$slug"
+                  params={{ slug: page.relatedServiceSlug }}
+                  className="btn-ghost"
+                >
+                  {m.landing.serviceDetails}
+                </LocaleLink>
+              ) : null}
             </div>
           </div>
         </div>

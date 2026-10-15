@@ -6,6 +6,10 @@ import {
   DEFAULT_OG_IMAGE,
   jsonLdScript,
   notFoundHead,
+  pickLocaleMeta,
+  STATIC_PAGE_SEO,
+  STATIC_PAGE_SEO_EN,
+  titleFromSlug,
 } from "@/lib/seo";
 import { authorSlug } from "@/lib/cms/admin-utils";
 import { stripHtml } from "@/lib/seo/blog-utils";
@@ -20,9 +24,21 @@ export { notFoundHead };
 export function buildAuthorHead(author: Author, locale: Locale = DEFAULT_LOCALE) {
   const slug = authorSlug(author);
   const path = withLocalePrefix(locale, `/authors/${slug}`);
-  const title = author.metaTitle?.trim() || `${author.name} | ${author.role} | ${SITE_NAME}`;
-  const description =
-    author.metaDescription?.trim() || stripHtml(author.bio).slice(0, 320);
+  const defaults = (locale === "en" ? STATIC_PAGE_SEO_EN : STATIC_PAGE_SEO).about;
+  const title = pickLocaleMeta(
+    locale,
+    author.metaTitle,
+    `${author.name} | ${author.role} | ${SITE_NAME}`,
+    `${author.name} | ${SITE_NAME}`,
+    `${titleFromSlug(slug)} | ${SITE_NAME}`,
+    defaults.title,
+  );
+  const description = pickLocaleMeta(
+    locale,
+    author.metaDescription,
+    stripHtml(author.bio).slice(0, 320),
+    defaults.description,
+  );
   const m = getMessages(locale);
 
   return buildPageHead({

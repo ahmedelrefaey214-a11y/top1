@@ -10,7 +10,7 @@ import {
 } from "@/lib/site-config";
 import { sanitizePublicImageUrl } from "@/lib/security/image-url";
 
-const STALE_PHONE_FRAGMENTS = ["549881368", "0549881368", "966549881368"];
+const STALE_PHONE_FRAGMENTS = ["537309257"];
 
 const DEFAULT_ROBOTS_TXT = `User-agent: *
 Allow: /

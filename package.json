@@ -17,6 +17,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "check:release": "node scripts/check-release.mjs",
+    "test": "node scripts/run-tests.mjs",
     "firebase:rules": "firebase deploy --only firestore:rules,storage"
   },
   "dependencies": {

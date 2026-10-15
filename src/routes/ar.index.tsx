@@ -1,17 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Home } from "@/routes/index";
 import { absoluteImageUrl, buildStaticPageHead, resolveStaticPageOgImage } from "@/lib/seo";
-import { loadHomeHeroSettingsFn, loadPublishedPageSeoFn } from "@/lib/seo/cms-seo.functions";
+import {
+  loadHomeBundleFn,
+  loadHomeHeroSettingsFn,
+  loadPublishedPageSeoFn,
+} from "@/lib/seo/cms-seo.functions";
 import { clientNetworkFallback } from "@/lib/router/client-network-fallback";
 
 export const Route = createFileRoute("/ar/")({
   loader: () =>
     clientNetworkFallback(async () => {
-      const [cms, hero] = await Promise.all([
+      const [cms, hero, homeBundle] = await Promise.all([
         loadPublishedPageSeoFn({ data: { slug: "home" } }),
         loadHomeHeroSettingsFn(),
+        loadHomeBundleFn(),
       ]);
-      return { cms, hero };
+      return { cms, hero, homeBundle };
     }),
   head: ({ loaderData }) => {
     const cms = loaderData?.cms;

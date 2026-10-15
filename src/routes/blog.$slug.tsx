@@ -106,9 +106,20 @@ export function Post() {
               >
                 {authorInitials}
               </span>
-              <span itemProp="author" className="text-sm font-semibold text-foreground">
-                {post.author}
-              </span>
+              {post.authorSlug ? (
+                <LocaleLink
+                  to="/authors/$slug"
+                  params={{ slug: post.authorSlug }}
+                  rel="author"
+                  className="text-sm font-semibold text-foreground hover:text-primary transition-colors"
+                >
+                  <span itemProp="author">{post.author}</span>
+                </LocaleLink>
+              ) : (
+                <span itemProp="author" className="text-sm font-semibold text-foreground">
+                  {post.author}
+                </span>
+              )}
             </div>
 
             <span className="text-border/60 hidden sm:inline" aria-hidden>|</span>

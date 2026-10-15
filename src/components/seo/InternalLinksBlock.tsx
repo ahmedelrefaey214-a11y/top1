@@ -10,7 +10,8 @@ type InternalLinksBlockProps = {
 
 export function InternalLinksBlock({ title, links, className = "" }: InternalLinksBlockProps) {
   const { labelForHref } = useLocale();
-  if (links.length === 0) return null;
+  const unique = links.filter((link, i) => links.findIndex((l) => l.href === link.href) === i);
+  if (unique.length === 0) return null;
 
   return (
     <section className={className} aria-labelledby="internal-links-title">
@@ -18,7 +19,7 @@ export function InternalLinksBlock({ title, links, className = "" }: InternalLin
         {title}
       </h2>
       <ul className="mt-3 flex flex-wrap gap-2">
-        {links.map((link) => (
+        {unique.map((link) => (
           <li key={link.href}>
             <LocaleLink
               to={link.href}

@@ -17,7 +17,7 @@ export const SITE_LOGO_MARK_URL = "/logo-mark.png";
 export const SITE_LOGO_MARK_LIGHT_URL = "/logo-mark-light.png";
 
 /** رقم واتساب الأساسي — السعودية */
-export const SITE_WHATSAPP_NUMBER = "966537309257";
+export const SITE_WHATSAPP_NUMBER = "966549881368";
 
 /** رقم هاتف/واتساب الإمارات (للعرض والاتصال) */
 export const SITE_WHATSAPP_NUMBER_AE = "971507662114";
@@ -33,7 +33,7 @@ export const SITE_WHATSAPP_MESSAGE =
 export const SITE_CONTACT_PHONE = "+971507662114";
 
 /** هاتف السعودية للعرض والاتصال (نفس واتساب) */
-export const SITE_CONTACT_PHONE_SA = "0537309257";
+export const SITE_CONTACT_PHONE_SA = "0549881368";
 
 /** البريد الرسمي */
 export const SITE_CONTACT_EMAIL = "top11markting@gmail.com";

@@ -155,10 +155,12 @@ export function Services() {
   const { services: loaderServices = [] } = (useLoaderData({ strict: false }) ?? {}) as {
     services?: Awaited<ReturnType<typeof loadServicesRouteSeoFn>>["services"];
   };
-  const { data: queryServices = [], isLoading, isError, isSuccess, refetch } = useServices();
+  const { data: queryServices = [], isLoading, isError, isSuccess, isPlaceholderData, refetch } =
+    useServices();
   const { m, t, locale } = useLocale();
-  const rawServices = isSuccess
-    ? queryServices
+  const rawServices =
+    isSuccess && !isPlaceholderData
+      ? queryServices
     : loaderServices.length > 0
       ? loaderServices
       : queryServices;

@@ -64,9 +64,13 @@ export default {
         return permanentRedirect(`${redirectTo}${url.search}`);
       }
 
-      // Normalize locale homes without trailing slash: `/ar/` → `/ar`, `/en/` → `/en`
-      if (url.pathname === "/ar/" || url.pathname === "/en/") {
-        return permanentRedirect(`${url.pathname.replace(/\/$/, "")}${url.search}`);
+      // Locale URLs never end in a slash: `/ar/` → `/ar`, `/en/blog/` → `/en/blog`
+      // (the router would otherwise answer with a temporary 307).
+      if (
+        (url.pathname.startsWith("/ar/") || url.pathname.startsWith("/en/")) &&
+        url.pathname.endsWith("/")
+      ) {
+        return permanentRedirect(`${url.pathname.replace(/\/+$/, "")}${url.search}`);
       }
 
       // Legacy unprefixed public URLs → /ar/...

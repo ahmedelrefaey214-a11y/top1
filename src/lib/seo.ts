@@ -151,6 +151,41 @@ export const STATIC_PAGE_SEO_EN: Record<keyof typeof STATIC_PAGE_SEO, { title: s
   },
 };
 
+const ARABIC_SCRIPT = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
+
+/**
+ * First non-empty candidate usable as metadata for `locale`. English pages never take
+ * Arabic-script text — CMS `*En` fields are optional and localizers fall back to Arabic.
+ */
+export function pickLocaleMeta(
+  locale: Locale,
+  ...candidates: Array<string | null | undefined>
+): string {
+  for (const candidate of candidates) {
+    const text = candidate?.trim();
+    if (!text) continue;
+    if (locale === "en" && ARABIC_SCRIPT.test(text)) continue;
+    return text;
+  }
+  return "";
+}
+
+/** `seo-services-dubai` → `SEO Services Dubai` (label from the existing URL slug, not a translation). */
+export function titleFromSlug(slug: string): string {
+  const upper = new Set(["seo", "ui", "ux", "saas", "ai"]);
+  return slug
+    .split(/[-_\s]+/)
+    .filter(Boolean)
+    .map((word) =>
+      upper.has(word.toLowerCase()) ? word.toUpperCase() : word.charAt(0).toUpperCase() + word.slice(1),
+    )
+    .join(" ");
+}
+
+function staticSeoFor(locale: Locale) {
+  return locale === "en" ? STATIC_PAGE_SEO_EN : STATIC_PAGE_SEO;
+}
+
 /** Reciprocal hreflang for Arabic (`/ar`) and English (`/en`). */
 export function hreflangLinksForPath(path: string): Array<Record<string, string>> {
   const pair = hreflangPair(path);
@@ -200,7 +235,7 @@ export function websiteSchema() {
     name: SITE_NAME,
     url: absoluteUrl("/"),
     description: SITE_TAGLINE_EN,
-    inLanguage: "ar",
+    inLanguage: ["ar", "en"],
     publisher: {
       "@type": "Organization",
       name: SITE_NAME,
@@ -335,14 +370,19 @@ export function breadcrumbsFromPath(path: string, pageTitle?: string): Breadcrum
 }
 
 /** WebPage Schema من عنوان الصفحة والرابط الكانوني */
-export function webPageSchema(input: { title: string; description: string; url: string }) {
+export function webPageSchema(input: {
+  title: string;
+  description: string;
+  url: string;
+  locale?: Locale;
+}) {
   return {
     "@context": "https://schema.org",
     "@type": "WebPage",
     name: input.title,
     description: input.description,
     url: input.url,
-    inLanguage: "ar-SA",
+    inLanguage: input.locale === "en" ? "en" : "ar-SA",
     isPartOf: {
       "@type": "WebSite",
       name: SITE_NAME,
@@ -381,6 +421,9 @@ export function articleSchema(post: BlogPost, slug: string, locale: Locale = DEF
     author: {
       "@type": "Person",
       name: post.author,
+      ...(post.authorSlug
+        ? { url: absoluteUrl(withLocalePrefix(locale, `/authors/${post.authorSlug}`)) }
+        : {}),
     },
     publisher: {
       "@type": "Organization",
@@ -502,6 +545,7 @@ export function buildPageHead(input: PageHeadInput) {
             title: input.title,
             description: input.description,
             url,
+            locale: input.locale,
           }),
         ),
       );
@@ -575,8 +619,20 @@ export function buildBlogPostHead(
   const path = withLocalePrefix(locale, arabicPath);
   const localized = localizeBlogPost(post, locale);
   const m = getMessages(locale);
-  const title = localized.metaTitle?.trim() || `${localized.title} | ${SITE_NAME}`;
-  const description = localized.metaDescription?.trim() || localized.excerpt;
+  const defaults = staticSeoFor(locale).blog;
+  const headline = pickLocaleMeta(locale, localized.title, titleFromSlug(slug), defaults.title);
+  const title = pickLocaleMeta(
+    locale,
+    localized.metaTitle,
+    `${localized.title} | ${SITE_NAME}`,
+    `${headline} | ${SITE_NAME}`,
+  );
+  const description = pickLocaleMeta(
+    locale,
+    localized.metaDescription,
+    localized.excerpt,
+    defaults.description,
+  );
   return buildPageHead({
     title,
     description,
@@ -585,12 +641,14 @@ export function buildBlogPostHead(
     image: localized.featuredImage ?? DEFAULT_OG_IMAGE,
     locale,
     scripts: [
-      jsonLdScript(articleSchema(localized, slug, locale)),
+      jsonLdScript(
+        articleSchema({ ...localized, title: headline, metaDescription: description }, slug, locale),
+      ),
       jsonLdScript(
         breadcrumbSchema([
           { name: m.nav.home, path: withLocalePrefix(locale, "/") },
           { name: m.nav.blog, path: withLocalePrefix(locale, "/blog") },
-          { name: localized.title, path },
+          { name: headline, path },
         ]),
       ),
     ],
@@ -604,21 +662,34 @@ export function buildServiceHead(
   locale: Locale = DEFAULT_LOCALE,
 ) {
   const path = withLocalePrefix(locale, `/services/${slug}`);
-  const title = service.metaTitle?.trim() || `${service.title} | ${SITE_NAME}`;
-  const rawDescription =
-    service.metaDescription?.trim() || service.shortDescription || service.description || "";
-  const description = stripHtml(rawDescription).slice(0, 320);
+  const defaults = staticSeoFor(locale).services;
+  const name = pickLocaleMeta(locale, service.title, titleFromSlug(slug), defaults.title);
+  const title = pickLocaleMeta(
+    locale,
+    service.metaTitle,
+    `${service.title} | ${SITE_NAME}`,
+    `${name} | ${SITE_NAME}`,
+  );
+  const description = stripHtml(
+    pickLocaleMeta(
+      locale,
+      service.metaDescription,
+      service.shortDescription,
+      stripHtml(service.description || ""),
+      defaults.description,
+    ),
+  ).slice(0, 320);
   const m = getMessages(locale);
   const scripts: Array<{ type: string; children: string }> = [
     jsonLdScript({
-      ...serviceSchema(service, slug),
+      ...serviceSchema({ ...service, title: name, metaDescription: description }, slug, locale),
       url: absoluteUrl(path),
     }),
     jsonLdScript(
       breadcrumbSchema([
         { name: m.nav.home, path: withLocalePrefix(locale, "/") },
         { name: m.nav.services, path: withLocalePrefix(locale, "/services") },
-        { name: service.title, path },
+        { name, path },
       ]),
     ),
   ];
@@ -653,9 +724,26 @@ export function buildPortfolioItemHead(
 ) {
   const slug = portfolioItemSlug({ slug: item.slug, id: slugParam });
   const path = withLocalePrefix(locale, `/portfolio/${slug}`);
-  const displayName = flattenTitle(item.title);
-  const title = item.metaTitle?.trim() || `${displayName} | ${SITE_NAME}`;
-  const description = item.metaDescription?.trim() || item.description || item.category;
+  const defaults = staticSeoFor(locale).portfolio;
+  const displayName = pickLocaleMeta(
+    locale,
+    flattenTitle(item.title),
+    titleFromSlug(slug),
+    defaults.title,
+  );
+  const title = pickLocaleMeta(
+    locale,
+    item.metaTitle,
+    `${flattenTitle(item.title)} | ${SITE_NAME}`,
+    `${displayName} | ${SITE_NAME}`,
+  );
+  const description = pickLocaleMeta(
+    locale,
+    item.metaDescription,
+    item.description,
+    item.category,
+    defaults.description,
+  );
   const m = getMessages(locale);
   return buildPageHead({
     title,
@@ -667,7 +755,14 @@ export function buildPortfolioItemHead(
     scripts: [
       jsonLdScript({
         "@context": "https://schema.org",
-        ...creativeWorkSchemaForHead(item, path),
+        ...creativeWorkSchemaForHead(
+          {
+            ...item,
+            title: displayName,
+            description: pickLocaleMeta(locale, item.description, description),
+          },
+          path,
+        ),
       }),
       jsonLdScript(
         breadcrumbSchema([

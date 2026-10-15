@@ -38,6 +38,22 @@ export const loadHomeHeroSettingsFn = createServerFn({ method: "GET", strict: fa
   },
 );
 
+export type HomeBundleSsr = Awaited<
+  ReturnType<typeof import("@/lib/seo/static-page-loaders").loadHomeBundleForSsr>
+>;
+
+/** Homepage CMS sections for SSR; `null` keeps the page on its client fetch path. */
+export const loadHomeBundleFn = createServerFn({ method: "GET", strict: false }).handler(
+  async (): Promise<HomeBundleSsr | null> => {
+    try {
+      const { loadHomeBundleForSsr } = await import("@/lib/seo/static-page-loaders");
+      return await loadHomeBundleForSsr();
+    } catch {
+      return null;
+    }
+  },
+);
+
 export const loadServicesRouteSeoFn = createServerFn({ method: "GET", strict: false }).handler(
   async (): Promise<{
     cms: WithId<CmsPage> | null;

@@ -3,10 +3,12 @@ import {
   getAuthors,
   getBlogPostBySlug,
   getBlogPosts,
+  getBlogPostsStrict,
   getPortfolio,
   getPortfolioItemBySlug,
   getServiceBySlug,
   getServices,
+  getServicesStrict,
 } from "@/lib/cms/content-service";
 import { FALLBACK_BLOG_POSTS, FALLBACK_SERVICES } from "@/lib/cms/fallback-data";
 import { sanitizeCmsHtml } from "@/lib/server/sanitize-cms-html";
@@ -30,35 +32,64 @@ function sanitizeService(service: WithId<Service>): WithId<Service> {
   };
 }
 
+/**
+ * The CMS is the source of truth: when it answers and the slug is not published, return null
+ * (a real 404). Demo fallback content is only used when the CMS throws (unconfigured / network /
+ * timeout) or returns no items at all — the same rule the sitemap uses.
+ */
+export async function resolvePublishedOrFallback<T>(
+  listPublishedStrict: () => Promise<T[]>,
+  matches: (item: T) => boolean,
+  fallback: () => T | null,
+): Promise<T | null> {
+  let published: T[];
+  try {
+    published = await listPublishedStrict();
+  } catch {
+    return fallback();
+  }
+  if (published.length === 0) return fallback();
+  return published.find(matches) ?? null;
+}
+
 export async function loadServiceForSeo(slug: string): Promise<WithId<Service> | null> {
   const candidates = serviceSlugCandidates(slug);
+  const matches = (s: WithId<Service>) =>
+    candidates.includes(s.slug) || candidates.includes(s.id) || s.slug === slug || s.id === slug;
 
   for (const candidate of candidates) {
     const fromDb = await getServiceBySlug(candidate);
     if (fromDb) return sanitizeService(fromDb);
   }
 
-  const published = await getServices();
-  const byIdOrSlug = published.find(
-    (s) =>
-      candidates.includes(s.slug) || candidates.includes(s.id) || s.slug === slug || s.id === slug,
-  );
-  if (byIdOrSlug) return sanitizeService(byIdOrSlug);
-
-  const fallback = FALLBACK_SERVICES.find(
-    (s) =>
-      candidates.includes(s.slug) || candidates.includes(s.id) || s.slug === slug || s.id === slug,
-  );
-  return fallback ? sanitizeService({ ...fallback }) : null;
+  const resolved = await resolvePublishedOrFallback(getServicesStrict, matches, () => {
+    const fallback = FALLBACK_SERVICES.find(matches);
+    return fallback ? { ...fallback } : null;
+  });
+  return resolved ? sanitizeService(resolved) : null;
 }
 
 export async function loadBlogPostForSeo(slug: string): Promise<WithId<BlogPost> | null> {
   const fromDb = await getBlogPostBySlug(slug);
   if (fromDb) return fromDb;
-  const fallback = FALLBACK_BLOG_POSTS.find(
-    (p) => blogPostSlug(p) === slug || p.id === slug || p.slug === slug,
+
+  let normalized = slug;
+  try {
+    normalized = decodeURIComponent(slug).trim();
+  } catch {
+    normalized = slug.trim();
+  }
+  return resolvePublishedOrFallback(
+    getBlogPostsStrict,
+    (p) =>
+      p.slug === normalized || p.id === normalized || (!!p.slug && encodeURIComponent(p.slug) === slug),
+    () => {
+      const fallback = FALLBACK_BLOG_POSTS.find(
+        (p) => blogPostSlug(p) === slug || p.id === slug || p.slug === slug,
+      );
+      return fallback ? sanitizeFallbackPost({ ...fallback }) : null;
+    },
   );
-  return fallback ? sanitizeFallbackPost({ ...fallback }) : null;
 }
 
 export async function loadPortfolioItemForSeo(slug: string): Promise<WithId<PortfolioItem> | null> {

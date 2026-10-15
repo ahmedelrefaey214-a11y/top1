@@ -144,14 +144,30 @@ function sanitizeServicePublic(service: WithId<Service>): WithId<Service> {
     imageUrl: sanitizePublicImageUrl(service.imageUrl) || undefined,
     ogImage: sanitizePublicImageUrl(service.ogImage) || undefined,
   };
-  if (!withImages.description || !/<[a-z][\s\S]*>/i.test(withImages.description)) {
-    return withImages;
-  }
-  return { ...withImages, description: sanitizeCmsHtml(withImages.description) };
+  const hasHtml = (value?: string) => !!value && /<[a-z][\s\S]*>/i.test(value);
+  return {
+    ...withImages,
+    description: hasHtml(withImages.description)
+      ? sanitizeCmsHtml(withImages.description)
+      : withImages.description,
+    descriptionEn: hasHtml(withImages.descriptionEn)
+      ? sanitizeCmsHtml(withImages.descriptionEn!)
+      : withImages.descriptionEn,
+  };
 }
 
 export async function getServices(): Promise<WithId<Service>[]> {
   const items = await safeList(() => getPublished<Service>(COLLECTIONS.services), "services");
+  return items.map(sanitizeServicePublic);
+}
+
+/**
+ * Published services, throwing when the CMS is not configured or unreachable — lets callers
+ * tell "CMS unavailable" apart from "confirmed not published".
+ */
+export async function getServicesStrict(): Promise<WithId<Service>[]> {
+  if (!isFirebaseConfigured()) throw new Error("[cms] Firebase not configured");
+  const items = await getPublished<Service>(COLLECTIONS.services);
   return items.map(sanitizeServicePublic);
 }
 
@@ -228,11 +244,13 @@ export async function getPortfolioItemBySlug(slug: string): Promise<WithId<Portf
 function normalizeBlogPost(docId: string, post: BlogPost): WithId<BlogPost> {
   const slug = post.slug?.trim() || docId;
   const content = post.content ? sanitizeCmsHtml(post.content) : post.content;
+  const contentEn = post.contentEn ? sanitizeCmsHtml(post.contentEn) : post.contentEn;
   return {
     ...post,
     id: docId,
     slug,
     content,
+    contentEn,
     category: normalizeBlogCategory(post.category),
     featuredImage: sanitizePublicImageUrl(post.featuredImage) || undefined,
     ogImage: sanitizePublicImageUrl(post.ogImage) || undefined,
@@ -256,34 +274,42 @@ function normalizeBlogSlugParam(slug: string): string {
 }
 
 export async function getBlogPosts(max?: number): Promise<WithId<BlogPost>[]> {
-  return safeList(async () => {
-    try {
-      const q = query(
-        collection(getDb(), COLLECTIONS.blogPosts),
-        where("status", "==", "published"),
-      );
-      const snap = await withFirestoreTimeout(getDocs(q), READ_MS);
-      if (snap.docs.length > 0) {
-        let items = snap.docs.map((d) => normalizeBlogPost(d.id, mapDoc<BlogPost>(d)));
-        items = sortByField(items, "publishedAt", "desc");
-        if (max) items = items.slice(0, max);
-        return items;
-      }
-    } catch (err) {
-      console.error("[cms] blog published query failed:", err);
-    }
+  return safeList(() => fetchPublishedBlogPosts(max), "blog");
+}
 
-    const snap = await withFirestoreTimeout(
-      getDocs(collection(getDb(), COLLECTIONS.blogPosts)),
-      READ_MS,
+/** Like `getBlogPosts`, but throws when the CMS is not configured or unreachable. */
+export async function getBlogPostsStrict(): Promise<WithId<BlogPost>[]> {
+  if (!isFirebaseConfigured()) throw new Error("[cms] Firebase not configured");
+  return fetchPublishedBlogPosts();
+}
+
+async function fetchPublishedBlogPosts(max?: number): Promise<WithId<BlogPost>[]> {
+  try {
+    const q = query(
+      collection(getDb(), COLLECTIONS.blogPosts),
+      where("status", "==", "published"),
     );
-    let items = snap.docs
-      .map((d) => normalizeBlogPost(d.id, mapDoc<BlogPost>(d)))
-      .filter((item) => isPublicCmsItem(item as unknown as Record<string, unknown>));
-    items = sortByField(items, "publishedAt", "desc");
-    if (max) items = items.slice(0, max);
-    return items;
-  }, "blog");
+    const snap = await withFirestoreTimeout(getDocs(q), READ_MS);
+    if (snap.docs.length > 0) {
+      let items = snap.docs.map((d) => normalizeBlogPost(d.id, mapDoc<BlogPost>(d)));
+      items = sortByField(items, "publishedAt", "desc");
+      if (max) items = items.slice(0, max);
+      return items;
+    }
+  } catch (err) {
+    console.error("[cms] blog published query failed:", err);
+  }
+
+  const snap = await withFirestoreTimeout(
+    getDocs(collection(getDb(), COLLECTIONS.blogPosts)),
+    READ_MS,
+  );
+  let items = snap.docs
+    .map((d) => normalizeBlogPost(d.id, mapDoc<BlogPost>(d)))
+    .filter((item) => isPublicCmsItem(item as unknown as Record<string, unknown>));
+  items = sortByField(items, "publishedAt", "desc");
+  if (max) items = items.slice(0, max);
+  return items;
 }
 
 export async function getBlogPostBySlug(slug: string): Promise<WithId<BlogPost> | null> {

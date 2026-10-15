@@ -23,19 +23,30 @@ export const Route = createFileRoute("/blog")({
   },
 });
 
+/** True when the blog layout is rendering a child article (`/ar/blog/x`, `/en/blog/x`). */
+export function isBlogPostPathname(pathname: string): boolean {
+  const basePath = stripLocalePrefix(pathname).replace(/\/+$/, "");
+  return basePath.startsWith("/blog/") && basePath !== "/blog";
+}
+
 export function Blog() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const basePath = stripLocalePrefix(pathname);
-  const isPost = basePath.startsWith("/blog/") && basePath !== "/blog";
+  const isPost = isBlogPostPathname(pathname);
   const [q, setQ] = useState("");
   const allKey = "__all__";
   const [cat, setCat] = useState(allKey);
   const { posts: loaderPosts = [] } = (useLoaderData({ strict: false }) ?? {}) as {
     posts?: Awaited<ReturnType<typeof loadBlogRouteSeoFn>>["posts"];
   };
-  const { data: queryPosts = [], isLoading, isError, isSuccess, refetch } = useBlogPosts();
+  const { data: queryPosts = [], isLoading, isError, isSuccess, isPlaceholderData, refetch } =
+    useBlogPosts();
   const { m, t, locale } = useLocale();
-  const rawPosts = isSuccess ? queryPosts : loaderPosts.length > 0 ? loaderPosts : queryPosts;
+  const rawPosts =
+    isSuccess && !isPlaceholderData
+      ? queryPosts
+      : loaderPosts.length > 0
+        ? loaderPosts
+        : queryPosts;
   const posts = useMemo(
     () => rawPosts.map((item) => localizeBlogPost(item, locale)),
     [rawPosts, locale],
