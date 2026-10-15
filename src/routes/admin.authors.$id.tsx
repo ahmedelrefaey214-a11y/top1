@@ -239,6 +239,25 @@ function AdminAuthorEdit() {
             }}
             hint={a.authorAvatarHint}
           />
+          <ImageUploadField
+            id="avatarUrlEn"
+            label={a.authorAvatarEn}
+            folder="authors"
+            value={form.avatarUrlEn ?? ""}
+            onChange={(avatarUrlEn) => patch({ avatarUrlEn: avatarUrlEn || undefined })}
+            onUploaded={async (avatarUrlEn) => {
+              if (isNew) return;
+              await save.mutateAsync({
+                id,
+                data: {
+                  ...form,
+                  avatarUrlEn,
+                  slug: form.slug || id,
+                  updatedAt: nowIso(),
+                },
+              });
+            }}
+          />
           <AdminField label="Meta Title" id="metaTitle">
             <input
               id="metaTitle"

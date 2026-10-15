@@ -133,6 +133,23 @@ function AdminSettingsPage() {
                 className={adminInputClass()}
               />
             </AdminField>
+            <ImageUploadField
+              id="heroImageUrlEn"
+              label={a.settingsHeroEn}
+              folder="hero"
+              value={form.heroImageUrlEn ?? ""}
+              onChange={(heroImageUrlEn) => patch({ heroImageUrlEn })}
+            />
+            <AdminField label={a.settingsHeroAltEn} id="heroImageAltEn">
+              <input
+                id="heroImageAltEn"
+                dir="ltr"
+                value={form.heroImageAltEn ?? ""}
+                onChange={(e) => patch({ heroImageAltEn: e.target.value })}
+                placeholder="English alt text for the hero image"
+                className={adminInputClass("text-start")}
+              />
+            </AdminField>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-2">

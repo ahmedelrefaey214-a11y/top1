@@ -21,9 +21,16 @@ export const loadPublishedPageSeoFn = createServerFn({ method: "GET", strict: fa
     return loadPublishedPageSeo(data.slug);
   });
 
+export type HomeHeroSettings = {
+  heroImageUrl: string;
+  heroImageAlt: string;
+  heroImageUrlEn: string;
+  heroImageAltEn: string;
+};
+
 /** Home hero image from site settings — SSR so the slot does not pop in after client fetch (CLS). */
 export const loadHomeHeroSettingsFn = createServerFn({ method: "GET", strict: false }).handler(
-  async (): Promise<{ heroImageUrl: string; heroImageAlt: string }> => {
+  async (): Promise<HomeHeroSettings> => {
     try {
       const { getSiteSettings } = await import("@/lib/cms/content-service");
       const { sanitizePublicImageUrl } = await import("@/lib/security/image-url");
@@ -31,9 +38,11 @@ export const loadHomeHeroSettingsFn = createServerFn({ method: "GET", strict: fa
       return {
         heroImageUrl: sanitizePublicImageUrl(settings?.heroImageUrl),
         heroImageAlt: settings?.heroImageAlt?.trim() || "",
+        heroImageUrlEn: sanitizePublicImageUrl(settings?.heroImageUrlEn),
+        heroImageAltEn: settings?.heroImageAltEn?.trim() || "",
       };
     } catch {
-      return { heroImageUrl: "", heroImageAlt: "" };
+      return { heroImageUrl: "", heroImageAlt: "", heroImageUrlEn: "", heroImageAltEn: "" };
     }
   },
 );

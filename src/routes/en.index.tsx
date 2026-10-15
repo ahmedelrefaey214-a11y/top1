@@ -20,7 +20,8 @@ export const Route = createFileRoute("/en/")({
     }),
   head: ({ loaderData }) => {
     const cms = loaderData?.cms;
-    const heroUrl = loaderData?.hero?.heroImageUrl?.trim() || "";
+    const heroUrl =
+      loaderData?.hero?.heroImageUrlEn?.trim() || loaderData?.hero?.heroImageUrl?.trim() || "";
     const image = resolveStaticPageOgImage("home", cms);
     const preloadHref =
       heroUrl && !heroUrl.startsWith("data:") ? absoluteImageUrl(heroUrl) : absoluteImageUrl(image);

@@ -122,5 +122,6 @@ export function normalizePublicSiteSettings(
     address: needsDualMarketAddress(raw.address) ? SITE_ADDRESS : raw.address.trim(),
     robotsTxt,
     heroImageUrl: sanitizePublicImageUrl(raw.heroImageUrl),
+    heroImageUrlEn: sanitizePublicImageUrl(raw.heroImageUrlEn),
   };
 }

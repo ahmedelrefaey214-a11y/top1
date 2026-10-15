@@ -13,7 +13,11 @@ import { preferredServiceSlug } from "@/lib/seo/service-slug-aliases";
 import { SITE_NAME } from "@/lib/site-config";
 import { siteImages } from "@/lib/site-images";
 import { absoluteImageUrl, buildStaticPageHead, resolveStaticPageOgImage } from "@/lib/seo";
-import { loadHomeHeroSettingsFn, loadPublishedPageSeoFn } from "@/lib/seo/cms-seo.functions";
+import {
+  loadHomeHeroSettingsFn,
+  loadPublishedPageSeoFn,
+  type HomeHeroSettings,
+} from "@/lib/seo/cms-seo.functions";
 import { SectionIntro } from "@/components/site/SectionIntro";
 import { MarketsServeStrip } from "@/components/site/MarketsContact";
 import { useLocale } from "@/providers/LocaleProvider";
@@ -70,20 +74,23 @@ export function Home() {
 
 function Hero() {
   const { hero } = (useLoaderData({ strict: false }) ?? {
-    hero: { heroImageUrl: "", heroImageAlt: "" },
+    hero: {},
   }) as {
-    hero: { heroImageUrl?: string; heroImageAlt?: string };
+    hero: Partial<HomeHeroSettings>;
   };
   const { data: home } = useHomeBundle();
-  const { m, t } = useLocale();
+  const { m, t, locale } = useLocale();
   const settings = home?.settings;
-  const cmsSrc = (settings?.heroImageUrl?.trim() || hero.heroImageUrl || "").trim();
+  const isEn = locale === "en";
+  const enSrc = isEn ? settings?.heroImageUrlEn?.trim() || hero.heroImageUrlEn?.trim() : "";
+  const cmsSrc = (enSrc || settings?.heroImageUrl?.trim() || hero.heroImageUrl || "").trim();
   const usableCmsSrc = cmsSrc && !cmsSrc.startsWith("data:") ? cmsSrc : "";
   const [cmsFailed, setCmsFailed] = useState(false);
   const heroSrc = !cmsFailed && usableCmsSrc ? usableCmsSrc : siteImages.hero.main;
   const heroAlt =
-    settings?.heroImageAlt?.trim() ||
-    hero.heroImageAlt ||
+    (isEn
+      ? settings?.heroImageAltEn?.trim() || hero.heroImageAltEn
+      : settings?.heroImageAlt?.trim() || hero.heroImageAlt) ||
     t(m.common.heroImageAlt, { name: SITE_NAME });
 
   return (

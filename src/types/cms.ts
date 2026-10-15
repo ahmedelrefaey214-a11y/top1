@@ -45,6 +45,9 @@ export interface SiteSettings {
   footerNav: NavItem[];
   heroImageUrl?: string;
   heroImageAlt?: string;
+  /** Optional English hero — falls back to `heroImageUrl` when empty. */
+  heroImageUrlEn?: string;
+  heroImageAltEn?: string;
 }
 
 export interface NavItem {
@@ -190,6 +193,8 @@ export interface Author extends SeoFields, Timestamps {
   bio: string;
   bioEn?: string;
   avatarUrl?: string;
+  /** Optional English photo — falls back to `avatarUrl` when empty. */
+  avatarUrlEn?: string;
   expertise: string[];
   expertiseEn?: string[];
   linkedinUrl?: string;

@@ -351,6 +351,7 @@ export function localizeAuthorProfile<T extends Author>(item: T, locale: Locale)
   const overlay = AUTHOR_EN[item.slug] ?? AUTHOR_EN[item.id];
   return {
     ...item,
+    avatarUrl: pickLocaleImage(item.avatarUrl, item.avatarUrlEn, locale),
     name:
       pickLocaleText(item.name, item.nameEn, locale) ||
       overlay?.name ||
