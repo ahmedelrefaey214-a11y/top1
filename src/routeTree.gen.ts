@@ -9,248 +9,108 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as WebDesignSharjahRouteImport } from './routes/web-design-sharjah'
-import { Route as WebDesignSaudiArabiaRouteImport } from './routes/web-design-saudi-arabia'
-import { Route as WebDesignRiyadhRouteImport } from './routes/web-design-riyadh'
-import { Route as WebDesignQassimRouteImport } from './routes/web-design-qassim'
-import { Route as WebDesignKhobarRouteImport } from './routes/web-design-khobar'
-import { Route as WebDesignJeddahRouteImport } from './routes/web-design-jeddah'
-import { Route as WebDesignEgyptRouteImport } from './routes/web-design-egypt'
-import { Route as WebDesignDubaiRouteImport } from './routes/web-design-dubai'
-import { Route as WebDesignDammamRouteImport } from './routes/web-design-dammam'
-import { Route as WebDesignBuraidahRouteImport } from './routes/web-design-buraidah'
-import { Route as WebDesignAbuDhabiRouteImport } from './routes/web-design-abu-dhabi'
-import { Route as TermsRouteImport } from './routes/terms'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as ServicesRouteImport } from './routes/services'
-import { Route as SeoServicesRouteImport } from './routes/seo-services'
-import { Route as SeoRiyadhRouteImport } from './routes/seo-riyadh'
-import { Route as SeoQassimRouteImport } from './routes/seo-qassim'
-import { Route as SeoDubaiRouteImport } from './routes/seo-dubai'
-import { Route as SeoBuraidahRouteImport } from './routes/seo-buraidah'
-import { Route as SeoAbuDhabiRouteImport } from './routes/seo-abu-dhabi'
-import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
-import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as PortfolioRouteImport } from './routes/portfolio'
-import { Route as EcommerceDevelopmentRouteImport } from './routes/ecommerce-development'
-import { Route as DigitalMarketingRouteImport } from './routes/digital-marketing'
-import { Route as ContactRouteImport } from './routes/contact'
-import { Route as BlogRouteImport } from './routes/blog'
-import { Route as AdminRouteImport } from './routes/admin'
-import { Route as AboutRouteImport } from './routes/about'
-import { Route as SplatRouteImport } from './routes/$'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as EnIndexRouteImport } from './routes/en.index'
-import { Route as ArIndexRouteImport } from './routes/ar.index'
+import { Route as SplatRouteImport } from './routes/$'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as BlogRouteImport } from './routes/blog'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DigitalMarketingRouteImport } from './routes/digital-marketing'
+import { Route as EcommerceDevelopmentRouteImport } from './routes/ecommerce-development'
+import { Route as PortfolioRouteImport } from './routes/portfolio'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as SeoAbuDhabiRouteImport } from './routes/seo-abu-dhabi'
+import { Route as SeoBuraidahRouteImport } from './routes/seo-buraidah'
+import { Route as SeoDubaiRouteImport } from './routes/seo-dubai'
+import { Route as SeoQassimRouteImport } from './routes/seo-qassim'
+import { Route as SeoRiyadhRouteImport } from './routes/seo-riyadh'
+import { Route as SeoServicesRouteImport } from './routes/seo-services'
+import { Route as ServicesRouteImport } from './routes/services'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as WebDesignAbuDhabiRouteImport } from './routes/web-design-abu-dhabi'
+import { Route as WebDesignBuraidahRouteImport } from './routes/web-design-buraidah'
+import { Route as WebDesignDammamRouteImport } from './routes/web-design-dammam'
+import { Route as WebDesignDubaiRouteImport } from './routes/web-design-dubai'
+import { Route as WebDesignEgyptRouteImport } from './routes/web-design-egypt'
+import { Route as WebDesignJeddahRouteImport } from './routes/web-design-jeddah'
+import { Route as WebDesignKhobarRouteImport } from './routes/web-design-khobar'
+import { Route as WebDesignQassimRouteImport } from './routes/web-design-qassim'
+import { Route as WebDesignRiyadhRouteImport } from './routes/web-design-riyadh'
+import { Route as WebDesignSaudiArabiaRouteImport } from './routes/web-design-saudi-arabia'
+import { Route as WebDesignSharjahRouteImport } from './routes/web-design-sharjah'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
-import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
-import { Route as PortfolioSlugRouteImport } from './routes/portfolio.$slug'
-import { Route as MediaIdRouteImport } from './routes/media.$id'
-import { Route as EnTermsRouteImport } from './routes/en.terms'
-import { Route as EnServicesRouteImport } from './routes/en.services'
-import { Route as EnPrivacyRouteImport } from './routes/en.privacy'
-import { Route as EnPortfolioRouteImport } from './routes/en.portfolio'
-import { Route as EnContactRouteImport } from './routes/en.contact'
-import { Route as EnBlogRouteImport } from './routes/en.blog'
-import { Route as EnAboutRouteImport } from './routes/en.about'
-import { Route as EnSplatRouteImport } from './routes/en.$'
-import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
-import { Route as AuthorsSlugRouteImport } from './routes/authors.$slug'
-import { Route as ArTermsRouteImport } from './routes/ar.terms'
-import { Route as ArServicesRouteImport } from './routes/ar.services'
-import { Route as ArPrivacyRouteImport } from './routes/ar.privacy'
-import { Route as ArPortfolioRouteImport } from './routes/ar.portfolio'
-import { Route as ArContactRouteImport } from './routes/ar.contact'
-import { Route as ArBlogRouteImport } from './routes/ar.blog'
-import { Route as ArAboutRouteImport } from './routes/ar.about'
-import { Route as ArSplatRouteImport } from './routes/ar.$'
-import { Route as ApiUploadImageRouteImport } from './routes/api/upload-image'
-import { Route as ApiLeadsRouteImport } from './routes/api/leads'
-import { Route as ApiFirebaseConfigRouteImport } from './routes/api/firebase-config'
-import { Route as AdminTestimonialsRouteImport } from './routes/admin.testimonials'
-import { Route as AdminStatsRouteImport } from './routes/admin.stats'
-import { Route as AdminSettingsRouteImport } from './routes/admin.settings'
-import { Route as AdminServicesRouteImport } from './routes/admin.services'
-import { Route as AdminSeoAiRouteImport } from './routes/admin.seo-ai'
-import { Route as AdminSeoRouteImport } from './routes/admin.seo'
-import { Route as AdminPortfolioRouteImport } from './routes/admin.portfolio'
-import { Route as AdminPagesRouteImport } from './routes/admin.pages'
-import { Route as AdminLoginRouteImport } from './routes/admin.login'
-import { Route as AdminLeadsRouteImport } from './routes/admin.leads'
-import { Route as AdminFaqsRouteImport } from './routes/admin.faqs'
-import { Route as AdminBlogRouteImport } from './routes/admin.blog'
 import { Route as AdminAuthorsRouteImport } from './routes/admin.authors'
-import { Route as EnServicesSlugRouteImport } from './routes/en.services.$slug'
-import { Route as EnPortfolioSlugRouteImport } from './routes/en.portfolio.$slug'
-import { Route as EnBlogSlugRouteImport } from './routes/en.blog.$slug'
-import { Route as EnAuthorsSlugRouteImport } from './routes/en.authors.$slug'
-import { Route as ArServicesSlugRouteImport } from './routes/ar.services.$slug'
-import { Route as ArPortfolioSlugRouteImport } from './routes/ar.portfolio.$slug'
-import { Route as ArBlogSlugRouteImport } from './routes/ar.blog.$slug'
-import { Route as ArAuthorsSlugRouteImport } from './routes/ar.authors.$slug'
-import { Route as ApiSeoLogsRouteImport } from './routes/api/seo.logs'
-import { Route as ApiSeoInsightsRouteImport } from './routes/api/seo.insights'
-import { Route as ApiSeoGscRouteImport } from './routes/api/seo.gsc'
-import { Route as ApiSeoGenerateDraftRouteImport } from './routes/api/seo.generate-draft'
-import { Route as ApiSeoCreateDraftRouteImport } from './routes/api/seo.create-draft'
-import { Route as ApiSeoAnalyzeRouteImport } from './routes/api/seo.analyze'
-import { Route as ApiCmsResourceRouteImport } from './routes/api/cms.$resource'
-import { Route as AdminTestimonialsIdRouteImport } from './routes/admin.testimonials.$id'
-import { Route as AdminStatsIdRouteImport } from './routes/admin.stats.$id'
-import { Route as AdminServicesIdRouteImport } from './routes/admin.services.$id'
-import { Route as AdminPortfolioIdRouteImport } from './routes/admin.portfolio.$id'
-import { Route as AdminPagesIdRouteImport } from './routes/admin.pages.$id'
-import { Route as AdminFaqsIdRouteImport } from './routes/admin.faqs.$id'
-import { Route as AdminBlogIdRouteImport } from './routes/admin.blog.$id'
+import { Route as AdminBlogRouteImport } from './routes/admin.blog'
+import { Route as AdminFaqsRouteImport } from './routes/admin.faqs'
+import { Route as AdminLeadsRouteImport } from './routes/admin.leads'
+import { Route as AdminLoginRouteImport } from './routes/admin.login'
+import { Route as AdminPagesRouteImport } from './routes/admin.pages'
+import { Route as AdminPortfolioRouteImport } from './routes/admin.portfolio'
+import { Route as AdminSeoRouteImport } from './routes/admin.seo'
+import { Route as AdminSeoAiRouteImport } from './routes/admin.seo-ai'
+import { Route as AdminServicesRouteImport } from './routes/admin.services'
+import { Route as AdminSettingsRouteImport } from './routes/admin.settings'
+import { Route as AdminStatsRouteImport } from './routes/admin.stats'
+import { Route as AdminTestimonialsRouteImport } from './routes/admin.testimonials'
+import { Route as ApiFirebaseConfigRouteImport } from './routes/api/firebase-config'
+import { Route as ApiLeadsRouteImport } from './routes/api/leads'
+import { Route as ApiUploadImageRouteImport } from './routes/api/upload-image'
+import { Route as ArIndexRouteImport } from './routes/ar.index'
+import { Route as ArSplatRouteImport } from './routes/ar.$'
+import { Route as ArAboutRouteImport } from './routes/ar.about'
+import { Route as ArBlogRouteImport } from './routes/ar.blog'
+import { Route as ArContactRouteImport } from './routes/ar.contact'
+import { Route as ArPortfolioRouteImport } from './routes/ar.portfolio'
+import { Route as ArPrivacyRouteImport } from './routes/ar.privacy'
+import { Route as ArServicesRouteImport } from './routes/ar.services'
+import { Route as ArTermsRouteImport } from './routes/ar.terms'
+import { Route as AuthorsSlugRouteImport } from './routes/authors.$slug'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as EnIndexRouteImport } from './routes/en.index'
+import { Route as EnSplatRouteImport } from './routes/en.$'
+import { Route as EnAboutRouteImport } from './routes/en.about'
+import { Route as EnBlogRouteImport } from './routes/en.blog'
+import { Route as EnContactRouteImport } from './routes/en.contact'
+import { Route as EnPortfolioRouteImport } from './routes/en.portfolio'
+import { Route as EnPrivacyRouteImport } from './routes/en.privacy'
+import { Route as EnServicesRouteImport } from './routes/en.services'
+import { Route as EnTermsRouteImport } from './routes/en.terms'
+import { Route as MediaIdRouteImport } from './routes/media.$id'
+import { Route as PortfolioSlugRouteImport } from './routes/portfolio.$slug'
+import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as AdminAuthorsIdRouteImport } from './routes/admin.authors.$id'
-import { Route as ApiSeoGscSyncRouteImport } from './routes/api/seo.gsc.sync'
-import { Route as ApiSeoGscStatusRouteImport } from './routes/api/seo.gsc.status'
-import { Route as ApiSeoGscConnectRouteImport } from './routes/api/seo.gsc.connect'
+import { Route as AdminBlogIdRouteImport } from './routes/admin.blog.$id'
+import { Route as AdminFaqsIdRouteImport } from './routes/admin.faqs.$id'
+import { Route as AdminPagesIdRouteImport } from './routes/admin.pages.$id'
+import { Route as AdminPortfolioIdRouteImport } from './routes/admin.portfolio.$id'
+import { Route as AdminServicesIdRouteImport } from './routes/admin.services.$id'
+import { Route as AdminStatsIdRouteImport } from './routes/admin.stats.$id'
+import { Route as AdminTestimonialsIdRouteImport } from './routes/admin.testimonials.$id'
+import { Route as ApiCmsResourceRouteImport } from './routes/api/cms.$resource'
+import { Route as ApiSeoAnalyzeRouteImport } from './routes/api/seo.analyze'
+import { Route as ApiSeoCreateDraftRouteImport } from './routes/api/seo.create-draft'
+import { Route as ApiSeoGenerateDraftRouteImport } from './routes/api/seo.generate-draft'
+import { Route as ApiSeoGscRouteImport } from './routes/api/seo.gsc'
+import { Route as ApiSeoInsightsRouteImport } from './routes/api/seo.insights'
+import { Route as ApiSeoLogsRouteImport } from './routes/api/seo.logs'
+import { Route as ArAuthorsSlugRouteImport } from './routes/ar.authors.$slug'
+import { Route as ArBlogSlugRouteImport } from './routes/ar.blog.$slug'
+import { Route as ArPortfolioSlugRouteImport } from './routes/ar.portfolio.$slug'
+import { Route as ArServicesSlugRouteImport } from './routes/ar.services.$slug'
+import { Route as EnAuthorsSlugRouteImport } from './routes/en.authors.$slug'
+import { Route as EnBlogSlugRouteImport } from './routes/en.blog.$slug'
+import { Route as EnPortfolioSlugRouteImport } from './routes/en.portfolio.$slug'
+import { Route as EnServicesSlugRouteImport } from './routes/en.services.$slug'
 import { Route as ApiSeoGscCallbackRouteImport } from './routes/api/seo.gsc.callback'
+import { Route as ApiSeoGscConnectRouteImport } from './routes/api/seo.gsc.connect'
+import { Route as ApiSeoGscStatusRouteImport } from './routes/api/seo.gsc.status'
+import { Route as ApiSeoGscSyncRouteImport } from './routes/api/seo.gsc.sync'
 
-const WebDesignSharjahRoute = WebDesignSharjahRouteImport.update({
-  id: '/web-design-sharjah',
-  path: '/web-design-sharjah',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WebDesignSaudiArabiaRoute = WebDesignSaudiArabiaRouteImport.update({
-  id: '/web-design-saudi-arabia',
-  path: '/web-design-saudi-arabia',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WebDesignRiyadhRoute = WebDesignRiyadhRouteImport.update({
-  id: '/web-design-riyadh',
-  path: '/web-design-riyadh',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WebDesignQassimRoute = WebDesignQassimRouteImport.update({
-  id: '/web-design-qassim',
-  path: '/web-design-qassim',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WebDesignKhobarRoute = WebDesignKhobarRouteImport.update({
-  id: '/web-design-khobar',
-  path: '/web-design-khobar',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WebDesignJeddahRoute = WebDesignJeddahRouteImport.update({
-  id: '/web-design-jeddah',
-  path: '/web-design-jeddah',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WebDesignEgyptRoute = WebDesignEgyptRouteImport.update({
-  id: '/web-design-egypt',
-  path: '/web-design-egypt',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WebDesignDubaiRoute = WebDesignDubaiRouteImport.update({
-  id: '/web-design-dubai',
-  path: '/web-design-dubai',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WebDesignDammamRoute = WebDesignDammamRouteImport.update({
-  id: '/web-design-dammam',
-  path: '/web-design-dammam',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WebDesignBuraidahRoute = WebDesignBuraidahRouteImport.update({
-  id: '/web-design-buraidah',
-  path: '/web-design-buraidah',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WebDesignAbuDhabiRoute = WebDesignAbuDhabiRouteImport.update({
-  id: '/web-design-abu-dhabi',
-  path: '/web-design-abu-dhabi',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TermsRoute = TermsRouteImport.update({
-  id: '/terms',
-  path: '/terms',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ServicesRoute = ServicesRouteImport.update({
-  id: '/services',
-  path: '/services',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SeoServicesRoute = SeoServicesRouteImport.update({
-  id: '/seo-services',
-  path: '/seo-services',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SeoRiyadhRoute = SeoRiyadhRouteImport.update({
-  id: '/seo-riyadh',
-  path: '/seo-riyadh',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SeoQassimRoute = SeoQassimRouteImport.update({
-  id: '/seo-qassim',
-  path: '/seo-qassim',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SeoDubaiRoute = SeoDubaiRouteImport.update({
-  id: '/seo-dubai',
-  path: '/seo-dubai',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SeoBuraidahRoute = SeoBuraidahRouteImport.update({
-  id: '/seo-buraidah',
-  path: '/seo-buraidah',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SeoAbuDhabiRoute = SeoAbuDhabiRouteImport.update({
-  id: '/seo-abu-dhabi',
-  path: '/seo-abu-dhabi',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
-  id: '/robots.txt',
-  path: '/robots.txt',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PrivacyRoute = PrivacyRouteImport.update({
-  id: '/privacy',
-  path: '/privacy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PortfolioRoute = PortfolioRouteImport.update({
-  id: '/portfolio',
-  path: '/portfolio',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EcommerceDevelopmentRoute = EcommerceDevelopmentRouteImport.update({
-  id: '/ecommerce-development',
-  path: '/ecommerce-development',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DigitalMarketingRoute = DigitalMarketingRouteImport.update({
-  id: '/digital-marketing',
-  path: '/digital-marketing',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContactRoute = ContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BlogRoute = BlogRouteImport.update({
-  id: '/blog',
-  path: '/blog',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminRoute = AdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AboutRoute = AboutRouteImport.update({
-  id: '/about',
-  path: '/about',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SplatRoute = SplatRouteImport.update({
@@ -258,19 +118,149 @@ const SplatRoute = SplatRouteImport.update({
   path: '/$',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const EnIndexRoute = EnIndexRouteImport.update({
-  id: '/en/',
-  path: '/en/',
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ArIndexRoute = ArIndexRouteImport.update({
-  id: '/ar/',
-  path: '/ar/',
+const BlogRoute = BlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DigitalMarketingRoute = DigitalMarketingRouteImport.update({
+  id: '/digital-marketing',
+  path: '/digital-marketing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EcommerceDevelopmentRoute = EcommerceDevelopmentRouteImport.update({
+  id: '/ecommerce-development',
+  path: '/ecommerce-development',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortfolioRoute = PortfolioRouteImport.update({
+  id: '/portfolio',
+  path: '/portfolio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
+  id: '/robots.txt',
+  path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SeoAbuDhabiRoute = SeoAbuDhabiRouteImport.update({
+  id: '/seo-abu-dhabi',
+  path: '/seo-abu-dhabi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SeoBuraidahRoute = SeoBuraidahRouteImport.update({
+  id: '/seo-buraidah',
+  path: '/seo-buraidah',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SeoDubaiRoute = SeoDubaiRouteImport.update({
+  id: '/seo-dubai',
+  path: '/seo-dubai',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SeoQassimRoute = SeoQassimRouteImport.update({
+  id: '/seo-qassim',
+  path: '/seo-qassim',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SeoRiyadhRoute = SeoRiyadhRouteImport.update({
+  id: '/seo-riyadh',
+  path: '/seo-riyadh',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SeoServicesRoute = SeoServicesRouteImport.update({
+  id: '/seo-services',
+  path: '/seo-services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesRoute = ServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WebDesignAbuDhabiRoute = WebDesignAbuDhabiRouteImport.update({
+  id: '/web-design-abu-dhabi',
+  path: '/web-design-abu-dhabi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WebDesignBuraidahRoute = WebDesignBuraidahRouteImport.update({
+  id: '/web-design-buraidah',
+  path: '/web-design-buraidah',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WebDesignDammamRoute = WebDesignDammamRouteImport.update({
+  id: '/web-design-dammam',
+  path: '/web-design-dammam',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WebDesignDubaiRoute = WebDesignDubaiRouteImport.update({
+  id: '/web-design-dubai',
+  path: '/web-design-dubai',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WebDesignEgyptRoute = WebDesignEgyptRouteImport.update({
+  id: '/web-design-egypt',
+  path: '/web-design-egypt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WebDesignJeddahRoute = WebDesignJeddahRouteImport.update({
+  id: '/web-design-jeddah',
+  path: '/web-design-jeddah',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WebDesignKhobarRoute = WebDesignKhobarRouteImport.update({
+  id: '/web-design-khobar',
+  path: '/web-design-khobar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WebDesignQassimRoute = WebDesignQassimRouteImport.update({
+  id: '/web-design-qassim',
+  path: '/web-design-qassim',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WebDesignRiyadhRoute = WebDesignRiyadhRouteImport.update({
+  id: '/web-design-riyadh',
+  path: '/web-design-riyadh',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WebDesignSaudiArabiaRoute = WebDesignSaudiArabiaRouteImport.update({
+  id: '/web-design-saudi-arabia',
+  path: '/web-design-saudi-arabia',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WebDesignSharjahRoute = WebDesignSharjahRouteImport.update({
+  id: '/web-design-sharjah',
+  path: '/web-design-sharjah',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
@@ -278,179 +268,9 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AdminRoute,
 } as any)
-const ServicesSlugRoute = ServicesSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => ServicesRoute,
-} as any)
-const PortfolioSlugRoute = PortfolioSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => PortfolioRoute,
-} as any)
-const MediaIdRoute = MediaIdRouteImport.update({
-  id: '/media/$id',
-  path: '/media/$id',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EnTermsRoute = EnTermsRouteImport.update({
-  id: '/en/terms',
-  path: '/en/terms',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EnServicesRoute = EnServicesRouteImport.update({
-  id: '/en/services',
-  path: '/en/services',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EnPrivacyRoute = EnPrivacyRouteImport.update({
-  id: '/en/privacy',
-  path: '/en/privacy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EnPortfolioRoute = EnPortfolioRouteImport.update({
-  id: '/en/portfolio',
-  path: '/en/portfolio',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EnContactRoute = EnContactRouteImport.update({
-  id: '/en/contact',
-  path: '/en/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EnBlogRoute = EnBlogRouteImport.update({
-  id: '/en/blog',
-  path: '/en/blog',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EnAboutRoute = EnAboutRouteImport.update({
-  id: '/en/about',
-  path: '/en/about',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EnSplatRoute = EnSplatRouteImport.update({
-  id: '/en/$',
-  path: '/en/$',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BlogSlugRoute = BlogSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => BlogRoute,
-} as any)
-const AuthorsSlugRoute = AuthorsSlugRouteImport.update({
-  id: '/authors/$slug',
-  path: '/authors/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ArTermsRoute = ArTermsRouteImport.update({
-  id: '/ar/terms',
-  path: '/ar/terms',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ArServicesRoute = ArServicesRouteImport.update({
-  id: '/ar/services',
-  path: '/ar/services',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ArPrivacyRoute = ArPrivacyRouteImport.update({
-  id: '/ar/privacy',
-  path: '/ar/privacy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ArPortfolioRoute = ArPortfolioRouteImport.update({
-  id: '/ar/portfolio',
-  path: '/ar/portfolio',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ArContactRoute = ArContactRouteImport.update({
-  id: '/ar/contact',
-  path: '/ar/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ArBlogRoute = ArBlogRouteImport.update({
-  id: '/ar/blog',
-  path: '/ar/blog',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ArAboutRoute = ArAboutRouteImport.update({
-  id: '/ar/about',
-  path: '/ar/about',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ArSplatRoute = ArSplatRouteImport.update({
-  id: '/ar/$',
-  path: '/ar/$',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiUploadImageRoute = ApiUploadImageRouteImport.update({
-  id: '/api/upload-image',
-  path: '/api/upload-image',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiLeadsRoute = ApiLeadsRouteImport.update({
-  id: '/api/leads',
-  path: '/api/leads',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiFirebaseConfigRoute = ApiFirebaseConfigRouteImport.update({
-  id: '/api/firebase-config',
-  path: '/api/firebase-config',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminTestimonialsRoute = AdminTestimonialsRouteImport.update({
-  id: '/testimonials',
-  path: '/testimonials',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminStatsRoute = AdminStatsRouteImport.update({
-  id: '/stats',
-  path: '/stats',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminSettingsRoute = AdminSettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminServicesRoute = AdminServicesRouteImport.update({
-  id: '/services',
-  path: '/services',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminSeoAiRoute = AdminSeoAiRouteImport.update({
-  id: '/seo-ai',
-  path: '/seo-ai',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminSeoRoute = AdminSeoRouteImport.update({
-  id: '/seo',
-  path: '/seo',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminPortfolioRoute = AdminPortfolioRouteImport.update({
-  id: '/portfolio',
-  path: '/portfolio',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminPagesRoute = AdminPagesRouteImport.update({
-  id: '/pages',
-  path: '/pages',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminLoginRoute = AdminLoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminLeadsRoute = AdminLeadsRouteImport.update({
-  id: '/leads',
-  path: '/leads',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminFaqsRoute = AdminFaqsRouteImport.update({
-  id: '/faqs',
-  path: '/faqs',
+const AdminAuthorsRoute = AdminAuthorsRouteImport.update({
+  id: '/authors',
+  path: '/authors',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminBlogRoute = AdminBlogRouteImport.update({
@@ -458,74 +278,234 @@ const AdminBlogRoute = AdminBlogRouteImport.update({
   path: '/blog',
   getParentRoute: () => AdminRoute,
 } as any)
-const AdminAuthorsRoute = AdminAuthorsRouteImport.update({
-  id: '/authors',
-  path: '/authors',
+const AdminFaqsRoute = AdminFaqsRouteImport.update({
+  id: '/faqs',
+  path: '/faqs',
   getParentRoute: () => AdminRoute,
 } as any)
-const EnServicesSlugRoute = EnServicesSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => EnServicesRoute,
+const AdminLeadsRoute = AdminLeadsRouteImport.update({
+  id: '/leads',
+  path: '/leads',
+  getParentRoute: () => AdminRoute,
 } as any)
-const EnPortfolioSlugRoute = EnPortfolioSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => EnPortfolioRoute,
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => AdminRoute,
 } as any)
-const EnBlogSlugRoute = EnBlogSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => EnBlogRoute,
+const AdminPagesRoute = AdminPagesRouteImport.update({
+  id: '/pages',
+  path: '/pages',
+  getParentRoute: () => AdminRoute,
 } as any)
-const EnAuthorsSlugRoute = EnAuthorsSlugRouteImport.update({
-  id: '/en/authors/$slug',
-  path: '/en/authors/$slug',
+const AdminPortfolioRoute = AdminPortfolioRouteImport.update({
+  id: '/portfolio',
+  path: '/portfolio',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSeoRoute = AdminSeoRouteImport.update({
+  id: '/seo',
+  path: '/seo',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSeoAiRoute = AdminSeoAiRouteImport.update({
+  id: '/seo-ai',
+  path: '/seo-ai',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminServicesRoute = AdminServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSettingsRoute = AdminSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminStatsRoute = AdminStatsRouteImport.update({
+  id: '/stats',
+  path: '/stats',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminTestimonialsRoute = AdminTestimonialsRouteImport.update({
+  id: '/testimonials',
+  path: '/testimonials',
+  getParentRoute: () => AdminRoute,
+} as any)
+const ApiFirebaseConfigRoute = ApiFirebaseConfigRouteImport.update({
+  id: '/api/firebase-config',
+  path: '/api/firebase-config',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ArServicesSlugRoute = ArServicesSlugRouteImport.update({
+const ApiLeadsRoute = ApiLeadsRouteImport.update({
+  id: '/api/leads',
+  path: '/api/leads',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiUploadImageRoute = ApiUploadImageRouteImport.update({
+  id: '/api/upload-image',
+  path: '/api/upload-image',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArIndexRoute = ArIndexRouteImport.update({
+  id: '/ar/',
+  path: '/ar/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArSplatRoute = ArSplatRouteImport.update({
+  id: '/ar/$',
+  path: '/ar/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArAboutRoute = ArAboutRouteImport.update({
+  id: '/ar/about',
+  path: '/ar/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArBlogRoute = ArBlogRouteImport.update({
+  id: '/ar/blog',
+  path: '/ar/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArContactRoute = ArContactRouteImport.update({
+  id: '/ar/contact',
+  path: '/ar/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArPortfolioRoute = ArPortfolioRouteImport.update({
+  id: '/ar/portfolio',
+  path: '/ar/portfolio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArPrivacyRoute = ArPrivacyRouteImport.update({
+  id: '/ar/privacy',
+  path: '/ar/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArServicesRoute = ArServicesRouteImport.update({
+  id: '/ar/services',
+  path: '/ar/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArTermsRoute = ArTermsRouteImport.update({
+  id: '/ar/terms',
+  path: '/ar/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthorsSlugRoute = AuthorsSlugRouteImport.update({
+  id: '/authors/$slug',
+  path: '/authors/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
-  getParentRoute: () => ArServicesRoute,
+  getParentRoute: () => BlogRoute,
 } as any)
-const ArPortfolioSlugRoute = ArPortfolioSlugRouteImport.update({
+const EnIndexRoute = EnIndexRouteImport.update({
+  id: '/en/',
+  path: '/en/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnSplatRoute = EnSplatRouteImport.update({
+  id: '/en/$',
+  path: '/en/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnAboutRoute = EnAboutRouteImport.update({
+  id: '/en/about',
+  path: '/en/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnBlogRoute = EnBlogRouteImport.update({
+  id: '/en/blog',
+  path: '/en/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnContactRoute = EnContactRouteImport.update({
+  id: '/en/contact',
+  path: '/en/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnPortfolioRoute = EnPortfolioRouteImport.update({
+  id: '/en/portfolio',
+  path: '/en/portfolio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnPrivacyRoute = EnPrivacyRouteImport.update({
+  id: '/en/privacy',
+  path: '/en/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnServicesRoute = EnServicesRouteImport.update({
+  id: '/en/services',
+  path: '/en/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnTermsRoute = EnTermsRouteImport.update({
+  id: '/en/terms',
+  path: '/en/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MediaIdRoute = MediaIdRouteImport.update({
+  id: '/media/$id',
+  path: '/media/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortfolioSlugRoute = PortfolioSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
-  getParentRoute: () => ArPortfolioRoute,
+  getParentRoute: () => PortfolioRoute,
 } as any)
-const ArBlogSlugRoute = ArBlogSlugRouteImport.update({
+const ServicesSlugRoute = ServicesSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
-  getParentRoute: () => ArBlogRoute,
+  getParentRoute: () => ServicesRoute,
 } as any)
-const ArAuthorsSlugRoute = ArAuthorsSlugRouteImport.update({
-  id: '/ar/authors/$slug',
-  path: '/ar/authors/$slug',
-  getParentRoute: () => rootRouteImport,
+const AdminAuthorsIdRoute = AdminAuthorsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => AdminAuthorsRoute,
 } as any)
-const ApiSeoLogsRoute = ApiSeoLogsRouteImport.update({
-  id: '/api/seo/logs',
-  path: '/api/seo/logs',
-  getParentRoute: () => rootRouteImport,
+const AdminBlogIdRoute = AdminBlogIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => AdminBlogRoute,
 } as any)
-const ApiSeoInsightsRoute = ApiSeoInsightsRouteImport.update({
-  id: '/api/seo/insights',
-  path: '/api/seo/insights',
-  getParentRoute: () => rootRouteImport,
+const AdminFaqsIdRoute = AdminFaqsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => AdminFaqsRoute,
 } as any)
-const ApiSeoGscRoute = ApiSeoGscRouteImport.update({
-  id: '/api/seo/gsc',
-  path: '/api/seo/gsc',
-  getParentRoute: () => rootRouteImport,
+const AdminPagesIdRoute = AdminPagesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => AdminPagesRoute,
 } as any)
-const ApiSeoGenerateDraftRoute = ApiSeoGenerateDraftRouteImport.update({
-  id: '/api/seo/generate-draft',
-  path: '/api/seo/generate-draft',
-  getParentRoute: () => rootRouteImport,
+const AdminPortfolioIdRoute = AdminPortfolioIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => AdminPortfolioRoute,
 } as any)
-const ApiSeoCreateDraftRoute = ApiSeoCreateDraftRouteImport.update({
-  id: '/api/seo/create-draft',
-  path: '/api/seo/create-draft',
+const AdminServicesIdRoute = AdminServicesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => AdminServicesRoute,
+} as any)
+const AdminStatsIdRoute = AdminStatsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => AdminStatsRoute,
+} as any)
+const AdminTestimonialsIdRoute = AdminTestimonialsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => AdminTestimonialsRoute,
+} as any)
+const ApiCmsResourceRoute = ApiCmsResourceRouteImport.update({
+  id: '/api/cms/$resource',
+  path: '/api/cms/$resource',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiSeoAnalyzeRoute = ApiSeoAnalyzeRouteImport.update({
@@ -533,59 +513,74 @@ const ApiSeoAnalyzeRoute = ApiSeoAnalyzeRouteImport.update({
   path: '/api/seo/analyze',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiCmsResourceRoute = ApiCmsResourceRouteImport.update({
-  id: '/api/cms/$resource',
-  path: '/api/cms/$resource',
+const ApiSeoCreateDraftRoute = ApiSeoCreateDraftRouteImport.update({
+  id: '/api/seo/create-draft',
+  path: '/api/seo/create-draft',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminTestimonialsIdRoute = AdminTestimonialsIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => AdminTestimonialsRoute,
+const ApiSeoGenerateDraftRoute = ApiSeoGenerateDraftRouteImport.update({
+  id: '/api/seo/generate-draft',
+  path: '/api/seo/generate-draft',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AdminStatsIdRoute = AdminStatsIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => AdminStatsRoute,
+const ApiSeoGscRoute = ApiSeoGscRouteImport.update({
+  id: '/api/seo/gsc',
+  path: '/api/seo/gsc',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AdminServicesIdRoute = AdminServicesIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => AdminServicesRoute,
+const ApiSeoInsightsRoute = ApiSeoInsightsRouteImport.update({
+  id: '/api/seo/insights',
+  path: '/api/seo/insights',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AdminPortfolioIdRoute = AdminPortfolioIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => AdminPortfolioRoute,
+const ApiSeoLogsRoute = ApiSeoLogsRouteImport.update({
+  id: '/api/seo/logs',
+  path: '/api/seo/logs',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AdminPagesIdRoute = AdminPagesIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => AdminPagesRoute,
+const ArAuthorsSlugRoute = ArAuthorsSlugRouteImport.update({
+  id: '/ar/authors/$slug',
+  path: '/ar/authors/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AdminFaqsIdRoute = AdminFaqsIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => AdminFaqsRoute,
+const ArBlogSlugRoute = ArBlogSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => ArBlogRoute,
 } as any)
-const AdminBlogIdRoute = AdminBlogIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => AdminBlogRoute,
+const ArPortfolioSlugRoute = ArPortfolioSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => ArPortfolioRoute,
 } as any)
-const AdminAuthorsIdRoute = AdminAuthorsIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => AdminAuthorsRoute,
+const ArServicesSlugRoute = ArServicesSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => ArServicesRoute,
 } as any)
-const ApiSeoGscSyncRoute = ApiSeoGscSyncRouteImport.update({
-  id: '/sync',
-  path: '/sync',
-  getParentRoute: () => ApiSeoGscRoute,
+const EnAuthorsSlugRoute = EnAuthorsSlugRouteImport.update({
+  id: '/en/authors/$slug',
+  path: '/en/authors/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const ApiSeoGscStatusRoute = ApiSeoGscStatusRouteImport.update({
-  id: '/status',
-  path: '/status',
+const EnBlogSlugRoute = EnBlogSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => EnBlogRoute,
+} as any)
+const EnPortfolioSlugRoute = EnPortfolioSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => EnPortfolioRoute,
+} as any)
+const EnServicesSlugRoute = EnServicesSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => EnServicesRoute,
+} as any)
+const ApiSeoGscCallbackRoute = ApiSeoGscCallbackRouteImport.update({
+  id: '/callback',
+  path: '/callback',
   getParentRoute: () => ApiSeoGscRoute,
 } as any)
 const ApiSeoGscConnectRoute = ApiSeoGscConnectRouteImport.update({
@@ -593,9 +588,14 @@ const ApiSeoGscConnectRoute = ApiSeoGscConnectRouteImport.update({
   path: '/connect',
   getParentRoute: () => ApiSeoGscRoute,
 } as any)
-const ApiSeoGscCallbackRoute = ApiSeoGscCallbackRouteImport.update({
-  id: '/callback',
-  path: '/callback',
+const ApiSeoGscStatusRoute = ApiSeoGscStatusRouteImport.update({
+  id: '/status',
+  path: '/status',
+  getParentRoute: () => ApiSeoGscRoute,
+} as any)
+const ApiSeoGscSyncRoute = ApiSeoGscSyncRouteImport.update({
+  id: '/sync',
+  path: '/sync',
   getParentRoute: () => ApiSeoGscRoute,
 } as any)
 
@@ -1269,207 +1269,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/web-design-sharjah': {
-      id: '/web-design-sharjah'
-      path: '/web-design-sharjah'
-      fullPath: '/web-design-sharjah'
-      preLoaderRoute: typeof WebDesignSharjahRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/web-design-saudi-arabia': {
-      id: '/web-design-saudi-arabia'
-      path: '/web-design-saudi-arabia'
-      fullPath: '/web-design-saudi-arabia'
-      preLoaderRoute: typeof WebDesignSaudiArabiaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/web-design-riyadh': {
-      id: '/web-design-riyadh'
-      path: '/web-design-riyadh'
-      fullPath: '/web-design-riyadh'
-      preLoaderRoute: typeof WebDesignRiyadhRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/web-design-qassim': {
-      id: '/web-design-qassim'
-      path: '/web-design-qassim'
-      fullPath: '/web-design-qassim'
-      preLoaderRoute: typeof WebDesignQassimRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/web-design-khobar': {
-      id: '/web-design-khobar'
-      path: '/web-design-khobar'
-      fullPath: '/web-design-khobar'
-      preLoaderRoute: typeof WebDesignKhobarRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/web-design-jeddah': {
-      id: '/web-design-jeddah'
-      path: '/web-design-jeddah'
-      fullPath: '/web-design-jeddah'
-      preLoaderRoute: typeof WebDesignJeddahRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/web-design-egypt': {
-      id: '/web-design-egypt'
-      path: '/web-design-egypt'
-      fullPath: '/web-design-egypt'
-      preLoaderRoute: typeof WebDesignEgyptRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/web-design-dubai': {
-      id: '/web-design-dubai'
-      path: '/web-design-dubai'
-      fullPath: '/web-design-dubai'
-      preLoaderRoute: typeof WebDesignDubaiRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/web-design-dammam': {
-      id: '/web-design-dammam'
-      path: '/web-design-dammam'
-      fullPath: '/web-design-dammam'
-      preLoaderRoute: typeof WebDesignDammamRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/web-design-buraidah': {
-      id: '/web-design-buraidah'
-      path: '/web-design-buraidah'
-      fullPath: '/web-design-buraidah'
-      preLoaderRoute: typeof WebDesignBuraidahRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/web-design-abu-dhabi': {
-      id: '/web-design-abu-dhabi'
-      path: '/web-design-abu-dhabi'
-      fullPath: '/web-design-abu-dhabi'
-      preLoaderRoute: typeof WebDesignAbuDhabiRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/terms': {
-      id: '/terms'
-      path: '/terms'
-      fullPath: '/terms'
-      preLoaderRoute: typeof TermsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/services': {
-      id: '/services'
-      path: '/services'
-      fullPath: '/services'
-      preLoaderRoute: typeof ServicesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/seo-services': {
-      id: '/seo-services'
-      path: '/seo-services'
-      fullPath: '/seo-services'
-      preLoaderRoute: typeof SeoServicesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/seo-riyadh': {
-      id: '/seo-riyadh'
-      path: '/seo-riyadh'
-      fullPath: '/seo-riyadh'
-      preLoaderRoute: typeof SeoRiyadhRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/seo-qassim': {
-      id: '/seo-qassim'
-      path: '/seo-qassim'
-      fullPath: '/seo-qassim'
-      preLoaderRoute: typeof SeoQassimRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/seo-dubai': {
-      id: '/seo-dubai'
-      path: '/seo-dubai'
-      fullPath: '/seo-dubai'
-      preLoaderRoute: typeof SeoDubaiRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/seo-buraidah': {
-      id: '/seo-buraidah'
-      path: '/seo-buraidah'
-      fullPath: '/seo-buraidah'
-      preLoaderRoute: typeof SeoBuraidahRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/seo-abu-dhabi': {
-      id: '/seo-abu-dhabi'
-      path: '/seo-abu-dhabi'
-      fullPath: '/seo-abu-dhabi'
-      preLoaderRoute: typeof SeoAbuDhabiRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/robots.txt': {
-      id: '/robots.txt'
-      path: '/robots.txt'
-      fullPath: '/robots.txt'
-      preLoaderRoute: typeof RobotsDottxtRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/privacy': {
-      id: '/privacy'
-      path: '/privacy'
-      fullPath: '/privacy'
-      preLoaderRoute: typeof PrivacyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/portfolio': {
-      id: '/portfolio'
-      path: '/portfolio'
-      fullPath: '/portfolio'
-      preLoaderRoute: typeof PortfolioRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ecommerce-development': {
-      id: '/ecommerce-development'
-      path: '/ecommerce-development'
-      fullPath: '/ecommerce-development'
-      preLoaderRoute: typeof EcommerceDevelopmentRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/digital-marketing': {
-      id: '/digital-marketing'
-      path: '/digital-marketing'
-      fullPath: '/digital-marketing'
-      preLoaderRoute: typeof DigitalMarketingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contact': {
-      id: '/contact'
-      path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog': {
-      id: '/blog'
-      path: '/blog'
-      fullPath: '/blog'
-      preLoaderRoute: typeof BlogRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin': {
-      id: '/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AdminRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/about': {
-      id: '/about'
-      path: '/about'
-      fullPath: '/about'
-      preLoaderRoute: typeof AboutRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$': {
@@ -1479,25 +1283,207 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SplatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/en/': {
-      id: '/en/'
-      path: '/en'
-      fullPath: '/en/'
-      preLoaderRoute: typeof EnIndexRouteImport
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/ar/': {
-      id: '/ar/'
-      path: '/ar'
-      fullPath: '/ar/'
-      preLoaderRoute: typeof ArIndexRouteImport
+    '/blog': {
+      id: '/blog'
+      path: '/blog'
+      fullPath: '/blog'
+      preLoaderRoute: typeof BlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/digital-marketing': {
+      id: '/digital-marketing'
+      path: '/digital-marketing'
+      fullPath: '/digital-marketing'
+      preLoaderRoute: typeof DigitalMarketingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ecommerce-development': {
+      id: '/ecommerce-development'
+      path: '/ecommerce-development'
+      fullPath: '/ecommerce-development'
+      preLoaderRoute: typeof EcommerceDevelopmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portfolio': {
+      id: '/portfolio'
+      path: '/portfolio'
+      fullPath: '/portfolio'
+      preLoaderRoute: typeof PortfolioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/robots.txt': {
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/seo-abu-dhabi': {
+      id: '/seo-abu-dhabi'
+      path: '/seo-abu-dhabi'
+      fullPath: '/seo-abu-dhabi'
+      preLoaderRoute: typeof SeoAbuDhabiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/seo-buraidah': {
+      id: '/seo-buraidah'
+      path: '/seo-buraidah'
+      fullPath: '/seo-buraidah'
+      preLoaderRoute: typeof SeoBuraidahRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/seo-dubai': {
+      id: '/seo-dubai'
+      path: '/seo-dubai'
+      fullPath: '/seo-dubai'
+      preLoaderRoute: typeof SeoDubaiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/seo-qassim': {
+      id: '/seo-qassim'
+      path: '/seo-qassim'
+      fullPath: '/seo-qassim'
+      preLoaderRoute: typeof SeoQassimRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/seo-riyadh': {
+      id: '/seo-riyadh'
+      path: '/seo-riyadh'
+      fullPath: '/seo-riyadh'
+      preLoaderRoute: typeof SeoRiyadhRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/seo-services': {
+      id: '/seo-services'
+      path: '/seo-services'
+      fullPath: '/seo-services'
+      preLoaderRoute: typeof SeoServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services': {
+      id: '/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/web-design-abu-dhabi': {
+      id: '/web-design-abu-dhabi'
+      path: '/web-design-abu-dhabi'
+      fullPath: '/web-design-abu-dhabi'
+      preLoaderRoute: typeof WebDesignAbuDhabiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/web-design-buraidah': {
+      id: '/web-design-buraidah'
+      path: '/web-design-buraidah'
+      fullPath: '/web-design-buraidah'
+      preLoaderRoute: typeof WebDesignBuraidahRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/web-design-dammam': {
+      id: '/web-design-dammam'
+      path: '/web-design-dammam'
+      fullPath: '/web-design-dammam'
+      preLoaderRoute: typeof WebDesignDammamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/web-design-dubai': {
+      id: '/web-design-dubai'
+      path: '/web-design-dubai'
+      fullPath: '/web-design-dubai'
+      preLoaderRoute: typeof WebDesignDubaiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/web-design-egypt': {
+      id: '/web-design-egypt'
+      path: '/web-design-egypt'
+      fullPath: '/web-design-egypt'
+      preLoaderRoute: typeof WebDesignEgyptRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/web-design-jeddah': {
+      id: '/web-design-jeddah'
+      path: '/web-design-jeddah'
+      fullPath: '/web-design-jeddah'
+      preLoaderRoute: typeof WebDesignJeddahRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/web-design-khobar': {
+      id: '/web-design-khobar'
+      path: '/web-design-khobar'
+      fullPath: '/web-design-khobar'
+      preLoaderRoute: typeof WebDesignKhobarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/web-design-qassim': {
+      id: '/web-design-qassim'
+      path: '/web-design-qassim'
+      fullPath: '/web-design-qassim'
+      preLoaderRoute: typeof WebDesignQassimRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/web-design-riyadh': {
+      id: '/web-design-riyadh'
+      path: '/web-design-riyadh'
+      fullPath: '/web-design-riyadh'
+      preLoaderRoute: typeof WebDesignRiyadhRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/web-design-saudi-arabia': {
+      id: '/web-design-saudi-arabia'
+      path: '/web-design-saudi-arabia'
+      fullPath: '/web-design-saudi-arabia'
+      preLoaderRoute: typeof WebDesignSaudiArabiaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/web-design-sharjah': {
+      id: '/web-design-sharjah'
+      path: '/web-design-sharjah'
+      fullPath: '/web-design-sharjah'
+      preLoaderRoute: typeof WebDesignSharjahRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/': {
@@ -1507,249 +1493,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminIndexRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/services/$slug': {
-      id: '/services/$slug'
-      path: '/$slug'
-      fullPath: '/services/$slug'
-      preLoaderRoute: typeof ServicesSlugRouteImport
-      parentRoute: typeof ServicesRoute
-    }
-    '/portfolio/$slug': {
-      id: '/portfolio/$slug'
-      path: '/$slug'
-      fullPath: '/portfolio/$slug'
-      preLoaderRoute: typeof PortfolioSlugRouteImport
-      parentRoute: typeof PortfolioRoute
-    }
-    '/media/$id': {
-      id: '/media/$id'
-      path: '/media/$id'
-      fullPath: '/media/$id'
-      preLoaderRoute: typeof MediaIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/en/terms': {
-      id: '/en/terms'
-      path: '/en/terms'
-      fullPath: '/en/terms'
-      preLoaderRoute: typeof EnTermsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/en/services': {
-      id: '/en/services'
-      path: '/en/services'
-      fullPath: '/en/services'
-      preLoaderRoute: typeof EnServicesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/en/privacy': {
-      id: '/en/privacy'
-      path: '/en/privacy'
-      fullPath: '/en/privacy'
-      preLoaderRoute: typeof EnPrivacyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/en/portfolio': {
-      id: '/en/portfolio'
-      path: '/en/portfolio'
-      fullPath: '/en/portfolio'
-      preLoaderRoute: typeof EnPortfolioRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/en/contact': {
-      id: '/en/contact'
-      path: '/en/contact'
-      fullPath: '/en/contact'
-      preLoaderRoute: typeof EnContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/en/blog': {
-      id: '/en/blog'
-      path: '/en/blog'
-      fullPath: '/en/blog'
-      preLoaderRoute: typeof EnBlogRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/en/about': {
-      id: '/en/about'
-      path: '/en/about'
-      fullPath: '/en/about'
-      preLoaderRoute: typeof EnAboutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/en/$': {
-      id: '/en/$'
-      path: '/en/$'
-      fullPath: '/en/$'
-      preLoaderRoute: typeof EnSplatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/$slug': {
-      id: '/blog/$slug'
-      path: '/$slug'
-      fullPath: '/blog/$slug'
-      preLoaderRoute: typeof BlogSlugRouteImport
-      parentRoute: typeof BlogRoute
-    }
-    '/authors/$slug': {
-      id: '/authors/$slug'
-      path: '/authors/$slug'
-      fullPath: '/authors/$slug'
-      preLoaderRoute: typeof AuthorsSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ar/terms': {
-      id: '/ar/terms'
-      path: '/ar/terms'
-      fullPath: '/ar/terms'
-      preLoaderRoute: typeof ArTermsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ar/services': {
-      id: '/ar/services'
-      path: '/ar/services'
-      fullPath: '/ar/services'
-      preLoaderRoute: typeof ArServicesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ar/privacy': {
-      id: '/ar/privacy'
-      path: '/ar/privacy'
-      fullPath: '/ar/privacy'
-      preLoaderRoute: typeof ArPrivacyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ar/portfolio': {
-      id: '/ar/portfolio'
-      path: '/ar/portfolio'
-      fullPath: '/ar/portfolio'
-      preLoaderRoute: typeof ArPortfolioRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ar/contact': {
-      id: '/ar/contact'
-      path: '/ar/contact'
-      fullPath: '/ar/contact'
-      preLoaderRoute: typeof ArContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ar/blog': {
-      id: '/ar/blog'
-      path: '/ar/blog'
-      fullPath: '/ar/blog'
-      preLoaderRoute: typeof ArBlogRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ar/about': {
-      id: '/ar/about'
-      path: '/ar/about'
-      fullPath: '/ar/about'
-      preLoaderRoute: typeof ArAboutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ar/$': {
-      id: '/ar/$'
-      path: '/ar/$'
-      fullPath: '/ar/$'
-      preLoaderRoute: typeof ArSplatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/upload-image': {
-      id: '/api/upload-image'
-      path: '/api/upload-image'
-      fullPath: '/api/upload-image'
-      preLoaderRoute: typeof ApiUploadImageRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/leads': {
-      id: '/api/leads'
-      path: '/api/leads'
-      fullPath: '/api/leads'
-      preLoaderRoute: typeof ApiLeadsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/firebase-config': {
-      id: '/api/firebase-config'
-      path: '/api/firebase-config'
-      fullPath: '/api/firebase-config'
-      preLoaderRoute: typeof ApiFirebaseConfigRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/testimonials': {
-      id: '/admin/testimonials'
-      path: '/testimonials'
-      fullPath: '/admin/testimonials'
-      preLoaderRoute: typeof AdminTestimonialsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/stats': {
-      id: '/admin/stats'
-      path: '/stats'
-      fullPath: '/admin/stats'
-      preLoaderRoute: typeof AdminStatsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/settings': {
-      id: '/admin/settings'
-      path: '/settings'
-      fullPath: '/admin/settings'
-      preLoaderRoute: typeof AdminSettingsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/services': {
-      id: '/admin/services'
-      path: '/services'
-      fullPath: '/admin/services'
-      preLoaderRoute: typeof AdminServicesRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/seo-ai': {
-      id: '/admin/seo-ai'
-      path: '/seo-ai'
-      fullPath: '/admin/seo-ai'
-      preLoaderRoute: typeof AdminSeoAiRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/seo': {
-      id: '/admin/seo'
-      path: '/seo'
-      fullPath: '/admin/seo'
-      preLoaderRoute: typeof AdminSeoRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/portfolio': {
-      id: '/admin/portfolio'
-      path: '/portfolio'
-      fullPath: '/admin/portfolio'
-      preLoaderRoute: typeof AdminPortfolioRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/pages': {
-      id: '/admin/pages'
-      path: '/pages'
-      fullPath: '/admin/pages'
-      preLoaderRoute: typeof AdminPagesRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/login': {
-      id: '/admin/login'
-      path: '/login'
-      fullPath: '/admin/login'
-      preLoaderRoute: typeof AdminLoginRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/leads': {
-      id: '/admin/leads'
-      path: '/leads'
-      fullPath: '/admin/leads'
-      preLoaderRoute: typeof AdminLeadsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/faqs': {
-      id: '/admin/faqs'
-      path: '/faqs'
-      fullPath: '/admin/faqs'
-      preLoaderRoute: typeof AdminFaqsRouteImport
+    '/admin/authors': {
+      id: '/admin/authors'
+      path: '/authors'
+      fullPath: '/admin/authors'
+      preLoaderRoute: typeof AdminAuthorsRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/blog': {
@@ -1759,102 +1507,326 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminBlogRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/admin/authors': {
-      id: '/admin/authors'
-      path: '/authors'
-      fullPath: '/admin/authors'
-      preLoaderRoute: typeof AdminAuthorsRouteImport
+    '/admin/faqs': {
+      id: '/admin/faqs'
+      path: '/faqs'
+      fullPath: '/admin/faqs'
+      preLoaderRoute: typeof AdminFaqsRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/en/services/$slug': {
-      id: '/en/services/$slug'
-      path: '/$slug'
-      fullPath: '/en/services/$slug'
-      preLoaderRoute: typeof EnServicesSlugRouteImport
-      parentRoute: typeof EnServicesRoute
+    '/admin/leads': {
+      id: '/admin/leads'
+      path: '/leads'
+      fullPath: '/admin/leads'
+      preLoaderRoute: typeof AdminLeadsRouteImport
+      parentRoute: typeof AdminRoute
     }
-    '/en/portfolio/$slug': {
-      id: '/en/portfolio/$slug'
-      path: '/$slug'
-      fullPath: '/en/portfolio/$slug'
-      preLoaderRoute: typeof EnPortfolioSlugRouteImport
-      parentRoute: typeof EnPortfolioRoute
+    '/admin/login': {
+      id: '/admin/login'
+      path: '/login'
+      fullPath: '/admin/login'
+      preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof AdminRoute
     }
-    '/en/blog/$slug': {
-      id: '/en/blog/$slug'
-      path: '/$slug'
-      fullPath: '/en/blog/$slug'
-      preLoaderRoute: typeof EnBlogSlugRouteImport
-      parentRoute: typeof EnBlogRoute
+    '/admin/pages': {
+      id: '/admin/pages'
+      path: '/pages'
+      fullPath: '/admin/pages'
+      preLoaderRoute: typeof AdminPagesRouteImport
+      parentRoute: typeof AdminRoute
     }
-    '/en/authors/$slug': {
-      id: '/en/authors/$slug'
-      path: '/en/authors/$slug'
-      fullPath: '/en/authors/$slug'
-      preLoaderRoute: typeof EnAuthorsSlugRouteImport
+    '/admin/portfolio': {
+      id: '/admin/portfolio'
+      path: '/portfolio'
+      fullPath: '/admin/portfolio'
+      preLoaderRoute: typeof AdminPortfolioRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/seo': {
+      id: '/admin/seo'
+      path: '/seo'
+      fullPath: '/admin/seo'
+      preLoaderRoute: typeof AdminSeoRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/seo-ai': {
+      id: '/admin/seo-ai'
+      path: '/seo-ai'
+      fullPath: '/admin/seo-ai'
+      preLoaderRoute: typeof AdminSeoAiRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/services': {
+      id: '/admin/services'
+      path: '/services'
+      fullPath: '/admin/services'
+      preLoaderRoute: typeof AdminServicesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/settings': {
+      id: '/admin/settings'
+      path: '/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AdminSettingsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/stats': {
+      id: '/admin/stats'
+      path: '/stats'
+      fullPath: '/admin/stats'
+      preLoaderRoute: typeof AdminStatsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/testimonials': {
+      id: '/admin/testimonials'
+      path: '/testimonials'
+      fullPath: '/admin/testimonials'
+      preLoaderRoute: typeof AdminTestimonialsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/api/firebase-config': {
+      id: '/api/firebase-config'
+      path: '/api/firebase-config'
+      fullPath: '/api/firebase-config'
+      preLoaderRoute: typeof ApiFirebaseConfigRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/ar/services/$slug': {
-      id: '/ar/services/$slug'
+    '/api/leads': {
+      id: '/api/leads'
+      path: '/api/leads'
+      fullPath: '/api/leads'
+      preLoaderRoute: typeof ApiLeadsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/upload-image': {
+      id: '/api/upload-image'
+      path: '/api/upload-image'
+      fullPath: '/api/upload-image'
+      preLoaderRoute: typeof ApiUploadImageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/': {
+      id: '/ar/'
+      path: '/ar'
+      fullPath: '/ar/'
+      preLoaderRoute: typeof ArIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/$': {
+      id: '/ar/$'
+      path: '/ar/$'
+      fullPath: '/ar/$'
+      preLoaderRoute: typeof ArSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/about': {
+      id: '/ar/about'
+      path: '/ar/about'
+      fullPath: '/ar/about'
+      preLoaderRoute: typeof ArAboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/blog': {
+      id: '/ar/blog'
+      path: '/ar/blog'
+      fullPath: '/ar/blog'
+      preLoaderRoute: typeof ArBlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/contact': {
+      id: '/ar/contact'
+      path: '/ar/contact'
+      fullPath: '/ar/contact'
+      preLoaderRoute: typeof ArContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/portfolio': {
+      id: '/ar/portfolio'
+      path: '/ar/portfolio'
+      fullPath: '/ar/portfolio'
+      preLoaderRoute: typeof ArPortfolioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/privacy': {
+      id: '/ar/privacy'
+      path: '/ar/privacy'
+      fullPath: '/ar/privacy'
+      preLoaderRoute: typeof ArPrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/services': {
+      id: '/ar/services'
+      path: '/ar/services'
+      fullPath: '/ar/services'
+      preLoaderRoute: typeof ArServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/terms': {
+      id: '/ar/terms'
+      path: '/ar/terms'
+      fullPath: '/ar/terms'
+      preLoaderRoute: typeof ArTermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/authors/$slug': {
+      id: '/authors/$slug'
+      path: '/authors/$slug'
+      fullPath: '/authors/$slug'
+      preLoaderRoute: typeof AuthorsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
       path: '/$slug'
-      fullPath: '/ar/services/$slug'
-      preLoaderRoute: typeof ArServicesSlugRouteImport
-      parentRoute: typeof ArServicesRoute
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof BlogRoute
     }
-    '/ar/portfolio/$slug': {
-      id: '/ar/portfolio/$slug'
+    '/en/': {
+      id: '/en/'
+      path: '/en'
+      fullPath: '/en/'
+      preLoaderRoute: typeof EnIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/$': {
+      id: '/en/$'
+      path: '/en/$'
+      fullPath: '/en/$'
+      preLoaderRoute: typeof EnSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/about': {
+      id: '/en/about'
+      path: '/en/about'
+      fullPath: '/en/about'
+      preLoaderRoute: typeof EnAboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/blog': {
+      id: '/en/blog'
+      path: '/en/blog'
+      fullPath: '/en/blog'
+      preLoaderRoute: typeof EnBlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/contact': {
+      id: '/en/contact'
+      path: '/en/contact'
+      fullPath: '/en/contact'
+      preLoaderRoute: typeof EnContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/portfolio': {
+      id: '/en/portfolio'
+      path: '/en/portfolio'
+      fullPath: '/en/portfolio'
+      preLoaderRoute: typeof EnPortfolioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/privacy': {
+      id: '/en/privacy'
+      path: '/en/privacy'
+      fullPath: '/en/privacy'
+      preLoaderRoute: typeof EnPrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/services': {
+      id: '/en/services'
+      path: '/en/services'
+      fullPath: '/en/services'
+      preLoaderRoute: typeof EnServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/terms': {
+      id: '/en/terms'
+      path: '/en/terms'
+      fullPath: '/en/terms'
+      preLoaderRoute: typeof EnTermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/media/$id': {
+      id: '/media/$id'
+      path: '/media/$id'
+      fullPath: '/media/$id'
+      preLoaderRoute: typeof MediaIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portfolio/$slug': {
+      id: '/portfolio/$slug'
       path: '/$slug'
-      fullPath: '/ar/portfolio/$slug'
-      preLoaderRoute: typeof ArPortfolioSlugRouteImport
-      parentRoute: typeof ArPortfolioRoute
+      fullPath: '/portfolio/$slug'
+      preLoaderRoute: typeof PortfolioSlugRouteImport
+      parentRoute: typeof PortfolioRoute
     }
-    '/ar/blog/$slug': {
-      id: '/ar/blog/$slug'
+    '/services/$slug': {
+      id: '/services/$slug'
       path: '/$slug'
-      fullPath: '/ar/blog/$slug'
-      preLoaderRoute: typeof ArBlogSlugRouteImport
-      parentRoute: typeof ArBlogRoute
+      fullPath: '/services/$slug'
+      preLoaderRoute: typeof ServicesSlugRouteImport
+      parentRoute: typeof ServicesRoute
     }
-    '/ar/authors/$slug': {
-      id: '/ar/authors/$slug'
-      path: '/ar/authors/$slug'
-      fullPath: '/ar/authors/$slug'
-      preLoaderRoute: typeof ArAuthorsSlugRouteImport
-      parentRoute: typeof rootRouteImport
+    '/admin/authors/$id': {
+      id: '/admin/authors/$id'
+      path: '/$id'
+      fullPath: '/admin/authors/$id'
+      preLoaderRoute: typeof AdminAuthorsIdRouteImport
+      parentRoute: typeof AdminAuthorsRoute
     }
-    '/api/seo/logs': {
-      id: '/api/seo/logs'
-      path: '/api/seo/logs'
-      fullPath: '/api/seo/logs'
-      preLoaderRoute: typeof ApiSeoLogsRouteImport
-      parentRoute: typeof rootRouteImport
+    '/admin/blog/$id': {
+      id: '/admin/blog/$id'
+      path: '/$id'
+      fullPath: '/admin/blog/$id'
+      preLoaderRoute: typeof AdminBlogIdRouteImport
+      parentRoute: typeof AdminBlogRoute
     }
-    '/api/seo/insights': {
-      id: '/api/seo/insights'
-      path: '/api/seo/insights'
-      fullPath: '/api/seo/insights'
-      preLoaderRoute: typeof ApiSeoInsightsRouteImport
-      parentRoute: typeof rootRouteImport
+    '/admin/faqs/$id': {
+      id: '/admin/faqs/$id'
+      path: '/$id'
+      fullPath: '/admin/faqs/$id'
+      preLoaderRoute: typeof AdminFaqsIdRouteImport
+      parentRoute: typeof AdminFaqsRoute
     }
-    '/api/seo/gsc': {
-      id: '/api/seo/gsc'
-      path: '/api/seo/gsc'
-      fullPath: '/api/seo/gsc'
-      preLoaderRoute: typeof ApiSeoGscRouteImport
-      parentRoute: typeof rootRouteImport
+    '/admin/pages/$id': {
+      id: '/admin/pages/$id'
+      path: '/$id'
+      fullPath: '/admin/pages/$id'
+      preLoaderRoute: typeof AdminPagesIdRouteImport
+      parentRoute: typeof AdminPagesRoute
     }
-    '/api/seo/generate-draft': {
-      id: '/api/seo/generate-draft'
-      path: '/api/seo/generate-draft'
-      fullPath: '/api/seo/generate-draft'
-      preLoaderRoute: typeof ApiSeoGenerateDraftRouteImport
-      parentRoute: typeof rootRouteImport
+    '/admin/portfolio/$id': {
+      id: '/admin/portfolio/$id'
+      path: '/$id'
+      fullPath: '/admin/portfolio/$id'
+      preLoaderRoute: typeof AdminPortfolioIdRouteImport
+      parentRoute: typeof AdminPortfolioRoute
     }
-    '/api/seo/create-draft': {
-      id: '/api/seo/create-draft'
-      path: '/api/seo/create-draft'
-      fullPath: '/api/seo/create-draft'
-      preLoaderRoute: typeof ApiSeoCreateDraftRouteImport
+    '/admin/services/$id': {
+      id: '/admin/services/$id'
+      path: '/$id'
+      fullPath: '/admin/services/$id'
+      preLoaderRoute: typeof AdminServicesIdRouteImport
+      parentRoute: typeof AdminServicesRoute
+    }
+    '/admin/stats/$id': {
+      id: '/admin/stats/$id'
+      path: '/$id'
+      fullPath: '/admin/stats/$id'
+      preLoaderRoute: typeof AdminStatsIdRouteImport
+      parentRoute: typeof AdminStatsRoute
+    }
+    '/admin/testimonials/$id': {
+      id: '/admin/testimonials/$id'
+      path: '/$id'
+      fullPath: '/admin/testimonials/$id'
+      preLoaderRoute: typeof AdminTestimonialsIdRouteImport
+      parentRoute: typeof AdminTestimonialsRoute
+    }
+    '/api/cms/$resource': {
+      id: '/api/cms/$resource'
+      path: '/api/cms/$resource'
+      fullPath: '/api/cms/$resource'
+      preLoaderRoute: typeof ApiCmsResourceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/seo/analyze': {
@@ -1864,81 +1836,102 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiSeoAnalyzeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/cms/$resource': {
-      id: '/api/cms/$resource'
-      path: '/api/cms/$resource'
-      fullPath: '/api/cms/$resource'
-      preLoaderRoute: typeof ApiCmsResourceRouteImport
+    '/api/seo/create-draft': {
+      id: '/api/seo/create-draft'
+      path: '/api/seo/create-draft'
+      fullPath: '/api/seo/create-draft'
+      preLoaderRoute: typeof ApiSeoCreateDraftRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/testimonials/$id': {
-      id: '/admin/testimonials/$id'
-      path: '/$id'
-      fullPath: '/admin/testimonials/$id'
-      preLoaderRoute: typeof AdminTestimonialsIdRouteImport
-      parentRoute: typeof AdminTestimonialsRoute
+    '/api/seo/generate-draft': {
+      id: '/api/seo/generate-draft'
+      path: '/api/seo/generate-draft'
+      fullPath: '/api/seo/generate-draft'
+      preLoaderRoute: typeof ApiSeoGenerateDraftRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/admin/stats/$id': {
-      id: '/admin/stats/$id'
-      path: '/$id'
-      fullPath: '/admin/stats/$id'
-      preLoaderRoute: typeof AdminStatsIdRouteImport
-      parentRoute: typeof AdminStatsRoute
+    '/api/seo/gsc': {
+      id: '/api/seo/gsc'
+      path: '/api/seo/gsc'
+      fullPath: '/api/seo/gsc'
+      preLoaderRoute: typeof ApiSeoGscRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/admin/services/$id': {
-      id: '/admin/services/$id'
-      path: '/$id'
-      fullPath: '/admin/services/$id'
-      preLoaderRoute: typeof AdminServicesIdRouteImport
-      parentRoute: typeof AdminServicesRoute
+    '/api/seo/insights': {
+      id: '/api/seo/insights'
+      path: '/api/seo/insights'
+      fullPath: '/api/seo/insights'
+      preLoaderRoute: typeof ApiSeoInsightsRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/admin/portfolio/$id': {
-      id: '/admin/portfolio/$id'
-      path: '/$id'
-      fullPath: '/admin/portfolio/$id'
-      preLoaderRoute: typeof AdminPortfolioIdRouteImport
-      parentRoute: typeof AdminPortfolioRoute
+    '/api/seo/logs': {
+      id: '/api/seo/logs'
+      path: '/api/seo/logs'
+      fullPath: '/api/seo/logs'
+      preLoaderRoute: typeof ApiSeoLogsRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/admin/pages/$id': {
-      id: '/admin/pages/$id'
-      path: '/$id'
-      fullPath: '/admin/pages/$id'
-      preLoaderRoute: typeof AdminPagesIdRouteImport
-      parentRoute: typeof AdminPagesRoute
+    '/ar/authors/$slug': {
+      id: '/ar/authors/$slug'
+      path: '/ar/authors/$slug'
+      fullPath: '/ar/authors/$slug'
+      preLoaderRoute: typeof ArAuthorsSlugRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/admin/faqs/$id': {
-      id: '/admin/faqs/$id'
-      path: '/$id'
-      fullPath: '/admin/faqs/$id'
-      preLoaderRoute: typeof AdminFaqsIdRouteImport
-      parentRoute: typeof AdminFaqsRoute
+    '/ar/blog/$slug': {
+      id: '/ar/blog/$slug'
+      path: '/$slug'
+      fullPath: '/ar/blog/$slug'
+      preLoaderRoute: typeof ArBlogSlugRouteImport
+      parentRoute: typeof ArBlogRoute
     }
-    '/admin/blog/$id': {
-      id: '/admin/blog/$id'
-      path: '/$id'
-      fullPath: '/admin/blog/$id'
-      preLoaderRoute: typeof AdminBlogIdRouteImport
-      parentRoute: typeof AdminBlogRoute
+    '/ar/portfolio/$slug': {
+      id: '/ar/portfolio/$slug'
+      path: '/$slug'
+      fullPath: '/ar/portfolio/$slug'
+      preLoaderRoute: typeof ArPortfolioSlugRouteImport
+      parentRoute: typeof ArPortfolioRoute
     }
-    '/admin/authors/$id': {
-      id: '/admin/authors/$id'
-      path: '/$id'
-      fullPath: '/admin/authors/$id'
-      preLoaderRoute: typeof AdminAuthorsIdRouteImport
-      parentRoute: typeof AdminAuthorsRoute
+    '/ar/services/$slug': {
+      id: '/ar/services/$slug'
+      path: '/$slug'
+      fullPath: '/ar/services/$slug'
+      preLoaderRoute: typeof ArServicesSlugRouteImport
+      parentRoute: typeof ArServicesRoute
     }
-    '/api/seo/gsc/sync': {
-      id: '/api/seo/gsc/sync'
-      path: '/sync'
-      fullPath: '/api/seo/gsc/sync'
-      preLoaderRoute: typeof ApiSeoGscSyncRouteImport
-      parentRoute: typeof ApiSeoGscRoute
+    '/en/authors/$slug': {
+      id: '/en/authors/$slug'
+      path: '/en/authors/$slug'
+      fullPath: '/en/authors/$slug'
+      preLoaderRoute: typeof EnAuthorsSlugRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/api/seo/gsc/status': {
-      id: '/api/seo/gsc/status'
-      path: '/status'
-      fullPath: '/api/seo/gsc/status'
-      preLoaderRoute: typeof ApiSeoGscStatusRouteImport
+    '/en/blog/$slug': {
+      id: '/en/blog/$slug'
+      path: '/$slug'
+      fullPath: '/en/blog/$slug'
+      preLoaderRoute: typeof EnBlogSlugRouteImport
+      parentRoute: typeof EnBlogRoute
+    }
+    '/en/portfolio/$slug': {
+      id: '/en/portfolio/$slug'
+      path: '/$slug'
+      fullPath: '/en/portfolio/$slug'
+      preLoaderRoute: typeof EnPortfolioSlugRouteImport
+      parentRoute: typeof EnPortfolioRoute
+    }
+    '/en/services/$slug': {
+      id: '/en/services/$slug'
+      path: '/$slug'
+      fullPath: '/en/services/$slug'
+      preLoaderRoute: typeof EnServicesSlugRouteImport
+      parentRoute: typeof EnServicesRoute
+    }
+    '/api/seo/gsc/callback': {
+      id: '/api/seo/gsc/callback'
+      path: '/callback'
+      fullPath: '/api/seo/gsc/callback'
+      preLoaderRoute: typeof ApiSeoGscCallbackRouteImport
       parentRoute: typeof ApiSeoGscRoute
     }
     '/api/seo/gsc/connect': {
@@ -1948,11 +1941,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiSeoGscConnectRouteImport
       parentRoute: typeof ApiSeoGscRoute
     }
-    '/api/seo/gsc/callback': {
-      id: '/api/seo/gsc/callback'
-      path: '/callback'
-      fullPath: '/api/seo/gsc/callback'
-      preLoaderRoute: typeof ApiSeoGscCallbackRouteImport
+    '/api/seo/gsc/status': {
+      id: '/api/seo/gsc/status'
+      path: '/status'
+      fullPath: '/api/seo/gsc/status'
+      preLoaderRoute: typeof ApiSeoGscStatusRouteImport
+      parentRoute: typeof ApiSeoGscRoute
+    }
+    '/api/seo/gsc/sync': {
+      id: '/api/seo/gsc/sync'
+      path: '/sync'
+      fullPath: '/api/seo/gsc/sync'
+      preLoaderRoute: typeof ApiSeoGscSyncRouteImport
       parentRoute: typeof ApiSeoGscRoute
     }
   }

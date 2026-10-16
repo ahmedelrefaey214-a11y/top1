@@ -22,7 +22,12 @@ import { ToastProvider } from "../components/site/Toast";
 import { SITE_NAME } from "@/lib/site-config";
 import { rootJsonLdScripts } from "@/lib/seo";
 import { LocaleProvider, useT } from "@/providers/LocaleProvider";
-import { applyDocumentLocale, LOCALE_BOOTSTRAP_SCRIPT, readStoredLocale } from "@/lib/i18n/locale";
+import {
+  applyDocumentLocale,
+  DEFAULT_LOCALE,
+  LOCALE_BOOTSTRAP_SCRIPT,
+  readStoredLocale,
+} from "@/lib/i18n/locale";
 import { resolveRequestLocale } from "@/lib/i18n/request-locale";
 
 function NotFoundComponent() {
@@ -149,7 +154,7 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const { locale: initialLocale } = Route.useLoaderData();
+  const initialLocale = Route.useLoaderData()?.locale ?? DEFAULT_LOCALE;
   const isAdminRoute = useRouterState({ select: (s) => s.location.pathname.startsWith("/admin") });
 
   useEffect(() => {
