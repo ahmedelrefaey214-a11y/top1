@@ -101,7 +101,7 @@ const ar = {
       "مواقع احترافية، تحسين محركات البحث، وتسويق رقمي — لعلامات تريد نتائج واضحة وقابلة للقياس في السعودية والإمارات.",
     trustReply: "رد خلال 24 ساعة",
     trustConsult: "استشارة مجانية",
-    trustNoCommit: "لا التزام",
+    trustNoCommit: "دقة عالية",
     marquee: [
       "تصميم مواقع",
       "SEO السعودية",
@@ -521,7 +521,7 @@ const en: typeof ar = {
       "Professional websites, search, and digital marketing — for brands that want clear, measurable results in Saudi Arabia and the UAE.",
     trustReply: "Reply within 24 hours",
     trustConsult: "Free consultation",
-    trustNoCommit: "No obligation",
+    trustNoCommit: "High precision",
     marquee: [
       "Web design",
       "SEO Saudi Arabia",
