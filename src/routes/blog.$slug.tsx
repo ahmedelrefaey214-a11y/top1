@@ -75,7 +75,7 @@ export function Post() {
 
       {/* ─── Header ─── */}
       <header className="hero-bg">
-        <div className="container-page pt-14 pb-10 max-w-3xl">
+        <div className="container-page mobile-center pt-14 pb-10 max-w-3xl">
           <BreadcrumbNav items={breadcrumbs} className="mb-8" />
 
           {/* Category badge */}

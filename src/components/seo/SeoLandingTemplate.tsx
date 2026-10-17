@@ -23,7 +23,7 @@ export function SeoLandingTemplate({ page: rawPage }: SeoLandingTemplateProps) {
     <>
       {/* ─── Hero ─── */}
       <section className="hero-bg relative overflow-hidden">
-        <div className="container-page relative pt-8 pb-14">
+        <div className="container-page mobile-center relative pt-8 pb-14">
           <BreadcrumbNav items={breadcrumbs} className="mb-8" />
 
           <div className="max-w-3xl">

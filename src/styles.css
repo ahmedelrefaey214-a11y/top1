@@ -688,6 +688,43 @@
   }
 }
 
+/* موبايل: العناوين والنصوص الافتتاحية في النص */
+@media (max-width: 767px) {
+  .hero-studio-copy {
+    margin-inline: auto;
+    text-align: center;
+  }
+  .hero-studio-desc {
+    margin-inline: auto;
+  }
+  .hero-studio-copy .markets-serve-wrap {
+    align-items: center;
+  }
+  .hero-studio-copy .markets-serve {
+    justify-content: center;
+  }
+
+  .page-intro-block {
+    margin-inline: auto;
+    text-align: center;
+  }
+  .page-intro-desc {
+    margin-inline: auto;
+  }
+  .section-intro-row {
+    align-items: center;
+  }
+
+  .mobile-center {
+    text-align: center;
+  }
+  .mobile-center .flex,
+  .mobile-center .author-profile-meta,
+  .mobile-center .author-profile-actions {
+    justify-content: center;
+  }
+}
+
 .home-marquee-wrap {
   border-block: 1px solid color-mix(in srgb, var(--primary) 18%, var(--border));
   background:
@@ -2230,6 +2267,15 @@
   background: var(--surface);
   color: var(--foreground);
   box-shadow: var(--shadow-soft);
+}
+
+.markets-serve-flag {
+  width: 1.2rem;
+  height: 0.8rem;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08);
 }
 
 .markets-serve-dot {

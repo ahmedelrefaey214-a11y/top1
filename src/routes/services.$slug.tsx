@@ -108,7 +108,7 @@ export function ServiceDetail() {
             )}
 
             {/* Copy */}
-            <div className="order-2 lg:order-1">
+            <div className="mobile-center order-2 lg:order-1">
               {s.tagline && (
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold text-primary bg-primary/10 rounded-full px-3 py-1 mb-5">
                   <Sparkles className="h-3 w-3" aria-hidden /> {s.tagline}

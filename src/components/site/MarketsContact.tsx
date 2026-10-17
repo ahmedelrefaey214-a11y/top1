@@ -11,7 +11,15 @@ type Props = {
   className?: string;
 };
 
-function MarketFlag({ code, className = "" }: { code: "sa" | "ae"; className?: string }) {
+function MarketFlag({
+  code,
+  className = "",
+  eager = false,
+}: {
+  code: "sa" | "ae";
+  className?: string;
+  eager?: boolean;
+}) {
   const src = code === "sa" ? "/flags/sa.png" : "/flags/ae.svg";
   return (
     <img
@@ -21,7 +29,7 @@ function MarketFlag({ code, className = "" }: { code: "sa" | "ae"; className?: s
       height={24}
       alt=""
       decoding="async"
-      loading="lazy"
+      loading={eager ? "eager" : "lazy"}
     />
   );
 }
@@ -81,11 +89,11 @@ export function MarketsServeStrip({ className = "" }: { className?: string }) {
     <div className={`markets-serve-wrap ${className}`.trim()}>
       <ul className="markets-serve" aria-label={m.common.serveAria}>
         <li className="markets-serve-item markets-serve-item--sa">
-          <span className="markets-serve-dot" aria-hidden />
+          <MarketFlag code="sa" className="markets-serve-flag" eager />
           {m.common.saudi}
         </li>
         <li className="markets-serve-item markets-serve-item--ae">
-          <span className="markets-serve-dot" aria-hidden />
+          <MarketFlag code="ae" className="markets-serve-flag" eager />
           {m.common.uae}
         </li>
       </ul>

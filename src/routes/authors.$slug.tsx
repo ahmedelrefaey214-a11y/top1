@@ -83,7 +83,7 @@ export function AuthorProfile() {
               )}
             </div>
 
-            <div className="author-profile-copy">
+            <div className="author-profile-copy mobile-center">
               <p className="author-profile-role">{author.role}</p>
               <h1 id="author-heading" className="author-profile-name">
                 {author.name}
