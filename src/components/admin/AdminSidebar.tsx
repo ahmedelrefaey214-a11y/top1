@@ -14,6 +14,7 @@ import {
   Sparkles,
   LogOut,
   BarChart3,
+  Wallet,
   X,
   UserRound,
   ExternalLink,
@@ -38,6 +39,7 @@ function buildNavGroups(a: AdminMessages): Array<{
       items: [
         { to: "/admin", label: a.dashboard, icon: LayoutDashboard, exact: true },
         { to: "/admin/leads", label: a.leads, icon: Inbox },
+        { to: "/admin/accounts", label: a.accounts, icon: Wallet },
       ],
     },
     {

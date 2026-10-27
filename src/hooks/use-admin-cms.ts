@@ -16,10 +16,12 @@ import {
   getAdminSiteSettings,
   getAdminSiteStat,
   getAdminTestimonial,
+  deleteAdminLedgerEntry,
   listAdminAuthors,
   listAdminBlogPosts,
   listAdminFaqs,
   listAdminLeads,
+  listAdminLedgerEntries,
   listAdminPages,
   listAdminPortfolio,
   listAdminServices,
@@ -28,6 +30,7 @@ import {
   saveAdminAuthor,
   saveAdminBlogPost,
   saveAdminFaq,
+  saveAdminLedgerEntry,
   saveAdminPage,
   saveAdminPortfolioItem,
   saveAdminService,
@@ -41,6 +44,7 @@ import type {
   BlogPost,
   CmsPage,
   FaqItem,
+  LedgerEntry,
   PortfolioItem,
   Service,
   SiteSettings,
@@ -68,6 +72,7 @@ export const adminKeys = {
   page: (id: string) => [...adminKeys.all, "page", id] as const,
   settings: () => [...adminKeys.all, "settings"] as const,
   leads: () => [...adminKeys.all, "leads"] as const,
+  ledger: () => [...adminKeys.all, "ledger"] as const,
 };
 
 function invalidatePublic(queryClient: ReturnType<typeof useQueryClient>) {
@@ -410,5 +415,36 @@ export function useAdminLeads() {
     queryFn: listAdminLeads,
     placeholderData: [],
     ...adminQueryOptions,
+  });
+}
+
+// Ledger (accounts)
+export function useAdminLedgerEntries() {
+  return useQuery({
+    queryKey: adminKeys.ledger(),
+    queryFn: listAdminLedgerEntries,
+    placeholderData: [],
+    ...adminQueryOptions,
+  });
+}
+
+export function useSaveLedgerEntry() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, data }: { id: string; data: Omit<LedgerEntry, "id"> }) =>
+      saveAdminLedgerEntry(id, data),
+    onSuccess: async () => {
+      await qc.invalidateQueries({ queryKey: adminKeys.ledger() });
+    },
+  });
+}
+
+export function useDeleteLedgerEntry() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => deleteAdminLedgerEntry(id),
+    onSuccess: async () => {
+      await qc.invalidateQueries({ queryKey: adminKeys.ledger() });
+    },
   });
 }

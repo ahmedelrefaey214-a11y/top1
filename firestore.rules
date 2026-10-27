@@ -115,6 +115,11 @@ service cloud.firestore {
       allow read, update, delete: if isEditor();
     }
 
+    // Private accounting ledger — editors only; never public.
+    match /ledger_entries/{docId} {
+      allow read, write: if isEditor();
+    }
+
     // AI SEO Growth — client cannot create/delete; Admin REST (service account) bypasses rules.
     // Editors may read for Admin SEO AI UI; insights status can be updated for workflow.
     match /seo_insights/{docId} {

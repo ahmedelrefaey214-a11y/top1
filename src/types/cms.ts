@@ -254,6 +254,22 @@ export interface Lead extends Timestamps {
   status: "new" | "contacted" | "closed";
 }
 
+/** Admin-only ledger (income / expense). Not public. */
+export type LedgerEntryType = "income" | "expense" | "withdrawal";
+
+export interface LedgerEntry extends Timestamps {
+  id: string;
+  /** YYYY-MM-DD */
+  date: string;
+  type: LedgerEntryType;
+  /** e.g. كابتن عبد الله — موقع بوتبرو */
+  title: string;
+  amount: number;
+  /** Always EGP for v1 */
+  currency: "EGP";
+  note?: string;
+}
+
 export interface MediaAsset extends Timestamps {
   id: string;
   name: string;

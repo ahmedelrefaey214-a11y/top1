@@ -11,6 +11,7 @@ import type {
   CmsPage,
   FaqItem,
   Lead,
+  LedgerEntry,
   PortfolioItem,
   Service,
   SiteSettings,
@@ -349,6 +350,16 @@ export const deleteAdminPage = (id: string) => deleteAdminDoc(COLLECTIONS.pages,
 
 // ── Leads ──
 export const listAdminLeads = () => listCollection<Lead>(COLLECTIONS.leads, "createdAt", "desc");
+
+// ── Ledger (accounts) ──
+export const listAdminLedgerEntries = () =>
+  listCollection<LedgerEntry>(COLLECTIONS.ledgerEntries, "date", "desc");
+export const getAdminLedgerEntry = (id: string) =>
+  getAdminDoc<LedgerEntry>(COLLECTIONS.ledgerEntries, id);
+export const saveAdminLedgerEntry = (id: string, data: Omit<LedgerEntry, "id">) =>
+  saveAdminDoc(COLLECTIONS.ledgerEntries, id, data);
+export const deleteAdminLedgerEntry = (id: string) =>
+  deleteAdminDoc(COLLECTIONS.ledgerEntries, id);
 
 // ── Settings ──
 export async function getAdminSiteSettings(): Promise<SiteSettings | null> {

@@ -41,6 +41,7 @@ import { Route as WebDesignRiyadhRouteImport } from './routes/web-design-riyadh'
 import { Route as WebDesignSaudiArabiaRouteImport } from './routes/web-design-saudi-arabia'
 import { Route as WebDesignSharjahRouteImport } from './routes/web-design-sharjah'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminAccountsRouteImport } from './routes/admin.accounts'
 import { Route as AdminAuthorsRouteImport } from './routes/admin.authors'
 import { Route as AdminBlogRouteImport } from './routes/admin.blog'
 import { Route as AdminFaqsRouteImport } from './routes/admin.faqs'
@@ -266,6 +267,11 @@ const WebDesignSharjahRoute = WebDesignSharjahRouteImport.update({
 const AdminIndexRoute = AdminIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAccountsRoute = AdminAccountsRouteImport.update({
+  id: '/accounts',
+  path: '/accounts',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminAuthorsRoute = AdminAuthorsRouteImport.update({
@@ -631,6 +637,7 @@ export interface FileRoutesByFullPath {
   '/web-design-riyadh': typeof WebDesignRiyadhRoute
   '/web-design-saudi-arabia': typeof WebDesignSaudiArabiaRoute
   '/web-design-sharjah': typeof WebDesignSharjahRoute
+  '/admin/accounts': typeof AdminAccountsRoute
   '/admin/authors': typeof AdminAuthorsRouteWithChildren
   '/admin/blog': typeof AdminBlogRouteWithChildren
   '/admin/faqs': typeof AdminFaqsRouteWithChildren
@@ -730,6 +737,7 @@ export interface FileRoutesByTo {
   '/web-design-riyadh': typeof WebDesignRiyadhRoute
   '/web-design-saudi-arabia': typeof WebDesignSaudiArabiaRoute
   '/web-design-sharjah': typeof WebDesignSharjahRoute
+  '/admin/accounts': typeof AdminAccountsRoute
   '/admin/authors': typeof AdminAuthorsRouteWithChildren
   '/admin/blog': typeof AdminBlogRouteWithChildren
   '/admin/faqs': typeof AdminFaqsRouteWithChildren
@@ -831,6 +839,7 @@ export interface FileRoutesById {
   '/web-design-riyadh': typeof WebDesignRiyadhRoute
   '/web-design-saudi-arabia': typeof WebDesignSaudiArabiaRoute
   '/web-design-sharjah': typeof WebDesignSharjahRoute
+  '/admin/accounts': typeof AdminAccountsRoute
   '/admin/authors': typeof AdminAuthorsRouteWithChildren
   '/admin/blog': typeof AdminBlogRouteWithChildren
   '/admin/faqs': typeof AdminFaqsRouteWithChildren
@@ -933,6 +942,7 @@ export interface FileRouteTypes {
     | '/web-design-riyadh'
     | '/web-design-saudi-arabia'
     | '/web-design-sharjah'
+    | '/admin/accounts'
     | '/admin/authors'
     | '/admin/blog'
     | '/admin/faqs'
@@ -1032,6 +1042,7 @@ export interface FileRouteTypes {
     | '/web-design-riyadh'
     | '/web-design-saudi-arabia'
     | '/web-design-sharjah'
+    | '/admin/accounts'
     | '/admin/authors'
     | '/admin/blog'
     | '/admin/faqs'
@@ -1132,6 +1143,7 @@ export interface FileRouteTypes {
     | '/web-design-riyadh'
     | '/web-design-saudi-arabia'
     | '/web-design-sharjah'
+    | '/admin/accounts'
     | '/admin/authors'
     | '/admin/blog'
     | '/admin/faqs'
@@ -1491,6 +1503,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/admin/'
       preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/accounts': {
+      id: '/admin/accounts'
+      path: '/accounts'
+      fullPath: '/admin/accounts'
+      preLoaderRoute: typeof AdminAccountsRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/authors': {
@@ -2054,6 +2073,7 @@ const AdminTestimonialsRouteWithChildren =
   AdminTestimonialsRoute._addFileChildren(AdminTestimonialsRouteChildren)
 
 interface AdminRouteChildren {
+  AdminAccountsRoute: typeof AdminAccountsRoute
   AdminAuthorsRoute: typeof AdminAuthorsRouteWithChildren
   AdminBlogRoute: typeof AdminBlogRouteWithChildren
   AdminFaqsRoute: typeof AdminFaqsRouteWithChildren
@@ -2071,6 +2091,7 @@ interface AdminRouteChildren {
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
+  AdminAccountsRoute: AdminAccountsRoute,
   AdminAuthorsRoute: AdminAuthorsRouteWithChildren,
   AdminBlogRoute: AdminBlogRouteWithChildren,
   AdminFaqsRoute: AdminFaqsRouteWithChildren,
