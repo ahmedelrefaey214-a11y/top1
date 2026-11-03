@@ -5,7 +5,7 @@ import { useBlogPosts } from "@/hooks/use-cms";
 import { blogPostSlug } from "@/lib/cms/admin-utils";
 import { localizeBlogPost } from "@/lib/i18n/localize-cms";
 import { stripLocalePrefix } from "@/lib/i18n/locale-path";
-import { formatPostDate } from "@/lib/date-utils";
+import { formatRelativeTime } from "@/lib/date-utils";
 import { SiteImage } from "@/components/site/SiteImage";
 import { ContentError } from "@/components/site/ContentState";
 import { InternalLinksBlock } from "@/components/seo/InternalLinksBlock";
@@ -15,7 +15,6 @@ import { blogListingInternalLinks } from "@/lib/seo/internal-links";
 import { loadBlogRouteSeoFn } from "@/lib/seo/cms-seo.functions";
 import { buildBlogListingHead } from "@/lib/seo/static-page-head";
 import { useLocale } from "@/providers/LocaleProvider";
-import { localeDateTag } from "@/lib/i18n/locale";
 
 export const Route = createFileRoute("/blog")({
   beforeLoad: () => {
@@ -184,7 +183,7 @@ export function Blog() {
                         </span>
                         <span className="opacity-40">·</span>
                         <Calendar className="h-3 w-3 opacity-60" />
-                        <span>{p.publishedAt ? formatPostDate(p.publishedAt, localeDateTag(locale)) : ""}</span>
+                        <span>{p.publishedAt ? formatRelativeTime(p.publishedAt, locale) : ""}</span>
                       </div>
                       <h2 className="text-lg font-bold leading-snug group-hover:text-primary line-clamp-2">
                         {p.title}
@@ -247,7 +246,7 @@ export function Blog() {
                     </span>
                     <span className="opacity-40">·</span>
                     <Calendar className="h-3 w-3 opacity-60" />
-                    <span>{p.publishedAt ? formatPostDate(p.publishedAt, localeDateTag(locale)) : ""}</span>
+                    <span>{p.publishedAt ? formatRelativeTime(p.publishedAt, locale) : ""}</span>
                   </div>
 
                   <h2 className="font-bold text-base leading-snug group-hover:text-primary line-clamp-2">

@@ -2,7 +2,7 @@ import { createFileRoute, notFound, redirect, useLoaderData, useParams } from "@
 import { Twitter, Linkedin, Facebook, Link2, Clock, Calendar, ArrowUpLeft } from "lucide-react";
 import { useBlogPost, useBlogPosts } from "@/hooks/use-cms";
 import { blogPostSlug } from "@/lib/cms/admin-utils";
-import { formatPostDate } from "@/lib/date-utils";
+import { formatRelativeTime } from "@/lib/date-utils";
 import { SiteImage } from "@/components/site/SiteImage";
 import { LocaleLink } from "@/components/site/LocaleLink";
 import { BreadcrumbNav } from "@/components/seo/BreadcrumbNav";
@@ -18,7 +18,6 @@ import { serviceLinksForBlogPost } from "@/lib/seo/internal-links";
 import { buildBlogPostHead, notFoundHead } from "@/lib/seo";
 import { SITE_NAME } from "@/lib/site-config";
 import { localizeBlogPost } from "@/lib/i18n/localize-cms";
-import { localeDateTag } from "@/lib/i18n/locale";
 import { useLocale } from "@/providers/LocaleProvider";
 
 const NOINDEX_HEADERS = { "X-Robots-Tag": "noindex, nofollow" };
@@ -56,8 +55,8 @@ export function Post() {
   const showToc = toc.length >= 3;
   const related = getRelatedPosts(post, allPosts, 3);
   const serviceLinks = serviceLinksForBlogPost(post);
-  const dateLabel = post.publishedAt ? formatPostDate(post.publishedAt, localeDateTag(locale)) : "";
-  const modifiedLabel = post.updatedAt ? formatPostDate(post.updatedAt, localeDateTag(locale)) : "";
+  const dateLabel = post.publishedAt ? formatRelativeTime(post.publishedAt, locale) : "";
+  const modifiedLabel = post.updatedAt ? formatRelativeTime(post.updatedAt, locale) : "";
   const breadcrumbs = [
     { name: m.nav.home, path: "/" },
     { name: m.nav.blog, path: "/blog" },

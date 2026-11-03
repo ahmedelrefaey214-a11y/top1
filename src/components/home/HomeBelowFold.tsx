@@ -14,9 +14,8 @@ import { SectionIntro } from "@/components/site/SectionIntro";
 import { ContentError, Skeleton } from "@/components/site/ContentState";
 import { useHomeBundle } from "@/hooks/use-cms";
 import { blogPostSlug } from "@/lib/cms/admin-utils";
-import { formatPostDate } from "@/lib/date-utils";
+import { formatRelativeTime } from "@/lib/date-utils";
 import { useLocale } from "@/providers/LocaleProvider";
-import { localeDateTag } from "@/lib/i18n/locale";
 
 /**
  * false on SSR and on the first client render — flips true only after hydration.
@@ -268,7 +267,7 @@ function BlogPreview() {
                     {p.category}
                   </span>
                   <span className="opacity-40">·</span>
-                  <span>{p.publishedAt ? formatPostDate(p.publishedAt, localeDateTag(locale)) : ""}</span>
+                  <span>{p.publishedAt ? formatRelativeTime(p.publishedAt, locale) : ""}</span>
                 </div>
                 <h3 className="font-bold text-sm leading-snug group-hover:text-primary transition-colors line-clamp-2">
                   {p.title}
