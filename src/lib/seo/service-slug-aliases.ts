@@ -7,10 +7,11 @@
  */
 
 const SERVICE_SLUG_GROUPS: ReadonlyArray<readonly string[]> = [
-  ["web-design", "web-design-saudi", "web-design-development"],
+  // Legacy `web-apps` resolves to the live web-design service, then canonicalizes to `web-design`.
+  ["web-design", "web-design-saudi", "web-design-development", "web-apps"],
   ["seo", "seo-saudi", "seo-optimization"],
-  // Keep ecommerce landing `/ecommerce-development` separate from CMS service `/services/web-apps`
-  ["web-apps"],
+  // Live CMS slug is `ecommerce-development`; short `ecommerce` is a legacy alias.
+  ["ecommerce-development", "ecommerce"],
   ["ui-ux", "ui-ux-design"],
   ["digital-solutions"],
 ];

@@ -9,6 +9,7 @@ import { localizePortfolio } from "@/lib/i18n/localize-cms";
 import { loadPortfolioItemForSeoFn } from "@/lib/seo/cms-seo.functions";
 import { serviceLinksForPortfolio } from "@/lib/seo/internal-links";
 import { buildPortfolioItemHead, notFoundHead } from "@/lib/seo";
+import { plainTextFromCms } from "@/lib/seo/blog-utils";
 import { SITE_NAME } from "@/lib/site-config";
 import { useLocale } from "@/providers/LocaleProvider";
 
@@ -132,7 +133,7 @@ export function PortfolioDetail() {
             <div className="portfolio-detail-copy">
               <h2 className="portfolio-detail-section-label">{m.portfolioDetail.about}</h2>
               <p className="portfolio-detail-desc" itemProp="description">
-                {item.description}
+                {plainTextFromCms(item.description)}
               </p>
             </div>
             {tags.length > 0 && (

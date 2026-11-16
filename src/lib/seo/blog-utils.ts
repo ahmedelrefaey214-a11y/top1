@@ -10,6 +10,22 @@ export function stripHtml(html: string): string {
     .trim();
 }
 
+/** Removes common Markdown emphasis markers while keeping the inner words. */
+export function stripMarkdownArtifacts(text: string): string {
+  return text
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/__([^_]+)__/g, "$1")
+    .replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,!?]|$)/g, "$1$2")
+    .replace(/(^|[\s(])_([^_\n]+)_(?=[\s).,!?]|$)/g, "$1$2")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/** Plain text for cards/excerpts: strip HTML then Markdown leftovers from CMS copy. */
+export function plainTextFromCms(value: string): string {
+  return stripMarkdownArtifacts(stripHtml(value));
+}
+
 export function estimateReadTimeMinutes(html: string, fallback = 5): number {
   const text = stripHtml(html);
   if (!text) return fallback;

@@ -20,6 +20,7 @@ import type {
 } from "@/types/cms";
 import { normalizePublicSiteSettings } from "@/lib/cms/normalize-settings";
 import { normalizeBlogCategory } from "@/lib/cms/blog-categories";
+import { dedupeFaqDocs } from "@/lib/cms/faq-utils";
 import { sanitizeCmsHtml } from "@/lib/server/sanitize-cms-html";
 import { sanitizePublicImageUrl } from "@/lib/security/image-url";
 
@@ -355,7 +356,7 @@ export async function getTestimonials(): Promise<WithId<Testimonial>[]> {
 
 export async function getFaqs(): Promise<WithId<FaqItem>[]> {
   const items = await safeList(() => getPublished<FaqItem>(COLLECTIONS.faqs));
-  return items.map(sanitizeFaqItem);
+  return dedupeFaqDocs(items.map(sanitizeFaqItem));
 }
 
 export async function getSiteStats(): Promise<WithId<SiteStat>[]> {

@@ -11,7 +11,7 @@ import { InternalLinksBlock } from "@/components/seo/InternalLinksBlock";
 import { usePortfolio } from "@/hooks/use-cms";
 import { flattenTitle, portfolioItemSlug, splitDisplayTitle } from "@/lib/cms/admin-utils";
 import { portfolioPageInternalLinks } from "@/lib/seo/internal-links";
-import { stripHtml } from "@/lib/seo/blog-utils";
+import { plainTextFromCms } from "@/lib/seo/blog-utils";
 import { SITE_NAME } from "@/lib/site-config";
 import { loadPortfolioRouteSeoFn } from "@/lib/seo/cms-seo.functions";
 import { buildPortfolioListingHead } from "@/lib/seo/static-page-head";
@@ -27,7 +27,7 @@ export const Route = createFileRoute("/portfolio")({
 });
 
 function projectExcerpt(description: string, max = 140) {
-  const text = stripHtml(description);
+  const text = plainTextFromCms(description);
   if (text.length <= max) return text;
   return `${text.slice(0, max).trim()}…`;
 }

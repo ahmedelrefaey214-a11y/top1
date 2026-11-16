@@ -546,7 +546,7 @@ const ar = {
   statBasics: "أساسيات الإحصائية",
   statBasicsDesc: "الرقم والوصف والأيقونة يظهرون في شريط الإحصائيات.",
   statValue: "الرقم / القيمة",
-  statValuePh: "120+ أو 98% أو 4.2×",
+  statValuePh: "10+ أو 24/7",
   statLabelPh: "مشروع منجز",
   statIcon: "الأيقونة",
 
@@ -1182,7 +1182,7 @@ const en: { [K in keyof typeof ar]: string } = {
   statBasics: "Stat basics",
   statBasicsDesc: "Value, label, and icon appear in the stats strip.",
   statValue: "Value / number",
-  statValuePh: "120+ or 98% or 4.2×",
+  statValuePh: "10+ or 24/7",
   statLabelPh: "Projects delivered",
   statIcon: "Icon",
 

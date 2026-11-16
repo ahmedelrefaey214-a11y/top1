@@ -16,6 +16,13 @@ export const PERMANENT_REDIRECTS: Readonly<Record<string, string>> = {
   "/services/seo-optimization": "/ar/services/seo",
   "/services/ecommerce-development": "/ar/ecommerce-development",
   "/services/ui-ux-design": "/ar/services/ui-ux",
+  /** Dead legacy service paths observed in Live Audit */
+  "/services/web-apps": "/ar/services/web-design",
+  "/ar/services/web-apps": "/ar/services/web-design",
+  "/en/services/web-apps": "/en/services/web-design",
+  "/services/ecommerce": "/ar/services/ecommerce-development",
+  "/ar/services/ecommerce": "/ar/services/ecommerce-development",
+  "/en/services/ecommerce": "/en/services/ecommerce-development",
   "/saudi-web-design": "/ar/web-design-saudi-arabia",
   "/saudi-seo-services": "/ar/seo-services",
   /** Legacy Riyadh URL → dedicated Riyadh landing (not national) */

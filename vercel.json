@@ -40,6 +40,36 @@
       "permanent": true
     },
     {
+      "source": "/services/web-apps",
+      "destination": "/ar/services/web-design",
+      "permanent": true
+    },
+    {
+      "source": "/ar/services/web-apps",
+      "destination": "/ar/services/web-design",
+      "permanent": true
+    },
+    {
+      "source": "/en/services/web-apps",
+      "destination": "/en/services/web-design",
+      "permanent": true
+    },
+    {
+      "source": "/services/ecommerce",
+      "destination": "/ar/services/ecommerce-development",
+      "permanent": true
+    },
+    {
+      "source": "/ar/services/ecommerce",
+      "destination": "/ar/services/ecommerce-development",
+      "permanent": true
+    },
+    {
+      "source": "/en/services/ecommerce",
+      "destination": "/en/services/ecommerce-development",
+      "permanent": true
+    },
+    {
       "source": "/saudi-web-design",
       "destination": "/ar/web-design-saudi-arabia",
       "permanent": true

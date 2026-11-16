@@ -290,7 +290,7 @@ export const BLOG_EN: Record<string, BlogLocaleCopy> = {
         },
         {
           h: "How we work and what it costs",
-          p: "A discovery call, a written plan, then monthly execution. Pricing follows scope (SEO, ads, social, or a full stack). Call 0549881368 to map the right mix.",
+          p: "A discovery call, a written plan, then monthly execution. Pricing follows scope (SEO, ads, social, or a full stack). Call +966 54 988 1368 to map the right mix.",
         },
       ],
     ),

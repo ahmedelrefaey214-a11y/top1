@@ -78,11 +78,12 @@ export async function loadHomeBundleForSsr() {
       getBlogPosts(3),
       getAuthors(),
     ]);
+  const { alignStatsWithPortfolio } = await import("@/lib/cms/stats-utils");
   return {
     settings,
     services: services.map(slimServiceForCard),
     portfolio,
-    stats,
+    stats: alignStatsWithPortfolio(stats, portfolio),
     testimonials,
     faqs,
     blog: blog.map(slimBlogPostForListing),

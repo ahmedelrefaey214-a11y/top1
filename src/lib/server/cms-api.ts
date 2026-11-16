@@ -83,8 +83,12 @@ export async function handleCmsApiGet(
     }
     case "faqs":
       return getFaqs();
-    case "stats":
-      return getSiteStats();
+    case "stats": {
+      // Public stats must match the home bundle (aligned to published portfolio).
+      const [stats, portfolio] = await Promise.all([getSiteStats(), getPortfolio()]);
+      const { alignStatsWithPortfolio } = await import("@/lib/cms/stats-utils");
+      return alignStatsWithPortfolio(stats, portfolio);
+    }
     case "home": {
       const blogMaxRaw = searchParams.get("blogMax");
       const blogMax = blogMaxRaw ? Number(blogMaxRaw) : 3;
@@ -99,11 +103,12 @@ export async function handleCmsApiGet(
           getBlogPosts(Number.isFinite(blogMax) ? blogMax : 3),
           getAuthors(),
         ]);
+      const { alignStatsWithPortfolio } = await import("@/lib/cms/stats-utils");
       return {
         settings,
         services,
         portfolio,
-        stats,
+        stats: alignStatsWithPortfolio(stats, portfolio),
         testimonials,
         faqs,
         blog,
