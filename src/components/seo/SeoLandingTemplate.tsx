@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, Check, CheckCircle2, ChevronDown, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, ChevronDown, MessageCircle, Sparkles } from "lucide-react";
 import { useState } from "react";
 import type { LandingPageContent } from "@/lib/seo/landing-pages";
 import { BreadcrumbNav } from "@/components/seo/BreadcrumbNav";
@@ -6,6 +6,7 @@ import { InternalLinksBlock } from "@/components/seo/InternalLinksBlock";
 import { LocaleLink } from "@/components/site/LocaleLink";
 import { localizeLanding } from "@/lib/i18n/localize-cms";
 import { withLocalePrefix } from "@/lib/i18n/locale-path";
+import { whatsAppHref } from "@/lib/whatsapp";
 import { useLocale } from "@/providers/LocaleProvider";
 
 type SeoLandingTemplateProps = {
@@ -19,6 +20,15 @@ export function SeoLandingTemplate({ page: rawPage }: SeoLandingTemplateProps) {
     ...crumb,
     path: withLocalePrefix(locale, crumb.path),
   }));
+  const whatsappHref = page.heroWhatsappNumber
+    ? whatsAppHref(
+        page.heroWhatsappNumber,
+        locale === "en"
+          ? "Hello Top1Markting, I need website design in Dubai."
+          : "مرحباً Top1Markting، أحتاج تصميم موقع في دبي.",
+      )
+    : null;
+
   return (
     <>
       {/* ─── Hero ─── */}
@@ -27,7 +37,6 @@ export function SeoLandingTemplate({ page: rawPage }: SeoLandingTemplateProps) {
           <BreadcrumbNav items={breadcrumbs} className="mb-8" />
 
           <div className="max-w-3xl">
-            {/* Eyebrow */}
             <span className="inline-flex items-center gap-1.5 text-xs font-bold text-primary bg-primary/10 rounded-full px-3 py-1 mb-5">
               <Sparkles className="h-3 w-3" aria-hidden />
               {page.tagline}
@@ -50,6 +59,17 @@ export function SeoLandingTemplate({ page: rawPage }: SeoLandingTemplateProps) {
                 {m.landing.consult}
                 <ArrowLeft className="h-4 w-4 rtl-flip" aria-hidden />
               </LocaleLink>
+              {whatsappHref ? (
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-ghost inline-flex items-center gap-2"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden />
+                  {locale === "en" ? "WhatsApp UAE" : "واتساب الإمارات"}
+                </a>
+              ) : null}
               {page.relatedServiceSlug ? (
                 <LocaleLink
                   to="/services/$slug"
@@ -60,6 +80,20 @@ export function SeoLandingTemplate({ page: rawPage }: SeoLandingTemplateProps) {
                 </LocaleLink>
               ) : null}
             </div>
+
+            {page.highlights && page.highlights.length > 0 ? (
+              <ul className="mt-8 flex flex-wrap gap-2 justify-center md:justify-start">
+                {page.highlights.map((item) => (
+                  <li
+                    key={item}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-surface/80 px-3 py-1.5 text-xs font-medium text-foreground/80"
+                  >
+                    <CheckCircle2 className="h-3.5 w-3.5 text-primary shrink-0" aria-hidden />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </div>
         </div>
       </section>
@@ -69,10 +103,10 @@ export function SeoLandingTemplate({ page: rawPage }: SeoLandingTemplateProps) {
         <div className="container-page">
           <div className="text-center max-w-xl mx-auto mb-10">
             <h2 className="text-2xl md:text-3xl font-bold tracking-tight">
-              {m.landing.why}
+              {page.featuresTitle || m.landing.why}
             </h2>
             <p className="mt-2 text-sm text-muted-foreground">
-              {m.landing.whyDesc}
+              {page.featuresDesc || m.landing.whyDesc}
             </p>
           </div>
           <ul className="grid sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
@@ -93,8 +127,12 @@ export function SeoLandingTemplate({ page: rawPage }: SeoLandingTemplateProps) {
       <section className="section">
         <div className="container-page">
           <div className="text-center max-w-xl mx-auto mb-10">
-            <h2 className="text-2xl md:text-3xl font-bold tracking-tight">{m.home.processEyebrow}</h2>
-            <p className="mt-2 text-sm text-muted-foreground">{m.home.processDesc}</p>
+            <h2 className="text-2xl md:text-3xl font-bold tracking-tight">
+              {page.processTitle || m.home.processEyebrow}
+            </h2>
+            <p className="mt-2 text-sm text-muted-foreground">
+              {page.processDesc || m.home.processDesc}
+            </p>
           </div>
 
           <div
@@ -104,7 +142,6 @@ export function SeoLandingTemplate({ page: rawPage }: SeoLandingTemplateProps) {
                 : "md:grid-cols-3"
             }`}
           >
-            {/* connector line — 3-step layouts only */}
             {page.process.length <= 3 ? (
               <div
                 aria-hidden
@@ -132,9 +169,34 @@ export function SeoLandingTemplate({ page: rawPage }: SeoLandingTemplateProps) {
         </div>
       </section>
 
+      {/* ─── Works teaser ─── */}
+      {page.worksTitle ? (
+        <section className="section tone-tinted">
+          <div className="container-page">
+            <div className="mx-auto max-w-2xl text-center">
+              <h2 className="text-2xl md:text-3xl font-bold tracking-tight">{page.worksTitle}</h2>
+              {page.worksDesc ? (
+                <p className="mt-3 text-sm md:text-base text-muted-foreground leading-relaxed">
+                  {page.worksDesc}
+                </p>
+              ) : null}
+              <div className="mt-7 flex flex-wrap justify-center gap-3">
+                <LocaleLink to="/portfolio" className="btn-primary">
+                  {m.common.viewWork}
+                  <ArrowLeft className="h-4 w-4 rtl-flip" aria-hidden />
+                </LocaleLink>
+                <LocaleLink to="/contact" className="btn-ghost">
+                  {m.landing.consult}
+                </LocaleLink>
+              </div>
+            </div>
+          </div>
+        </section>
+      ) : null}
+
       {/* ─── FAQs ─── */}
       {page.faqs.length > 0 && (
-        <section className="section tone-tinted">
+        <section className={`section ${page.worksTitle ? "" : "tone-tinted"}`}>
           <div className="container-page max-w-2xl mx-auto">
             <div className="text-center mb-10">
               <h2 className="text-2xl md:text-3xl font-bold tracking-tight">{m.home.faqEyebrow}</h2>
@@ -147,7 +209,7 @@ export function SeoLandingTemplate({ page: rawPage }: SeoLandingTemplateProps) {
 
       {/* ─── Related links ─── */}
       {page.relatedLinks && page.relatedLinks.length > 0 && (
-        <section className="section">
+        <section className="section tone-tinted">
           <div className="container-page">
             <InternalLinksBlock title={m.common.usefulLinks} links={page.relatedLinks} />
           </div>
@@ -182,7 +244,6 @@ export function SeoLandingTemplate({ page: rawPage }: SeoLandingTemplateProps) {
   );
 }
 
-/* ── FAQ accordion ── */
 function FaqList({ faqs }: { faqs: LandingPageContent["faqs"] }) {
   const [open, setOpen] = useState<number | null>(0);
   return (

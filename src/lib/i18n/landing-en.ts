@@ -175,12 +175,20 @@ export const ALL_LANDING_EN: Record<string, LandingEnCopy> = {
   "web-design-dubai": {
     title: "Web design company in Dubai",
     h1: "Web design company in Dubai — sites that turn visitors into customers",
-    tagline: "A digital presence built for Dubai’s competitive market",
+    tagline: "Website design for companies in Dubai and the UAE",
     intro: [
       "Dubai moves fast online — your site needs speed, a clear value proposition, and an excellent mobile experience. Top1Markting builds websites for Dubai businesses that turn visitors into enquiries and customers.",
       "We cover brochure sites, campaign landing pages, and ecommerce stores with SEO structure suited to search terms across the UAE and Dubai.",
       "We work remotely with flexible meetings, and you can reach us directly from the UAE on WhatsApp at +971 50 766 2114 — we reply within 24 hours.",
     ],
+    highlights: [
+      "Typical delivery: about one week",
+      "Arabic + English",
+      "UAE WhatsApp",
+      "Reply within 24 hours",
+    ],
+    featuresTitle: "What’s included",
+    featuresDesc: "A clear scope before design — so you know what you get and how it supports your Dubai business.",
     features: [
       "Brochure site, campaign landing page, or ecommerce store — matched to your goal",
       "Professional Arabic RTL design with an optional English version",
@@ -189,6 +197,8 @@ export const ALL_LANDING_EN: Record<string, LandingEnCopy> = {
       "WhatsApp and low-friction contact forms",
       "Clear delivery with support after launch",
     ],
+    processTitle: "How we work",
+    processDesc: "Five clear steps from understanding the Dubai market to launch and improvement.",
     process: [
       {
         title: "Market discovery",
@@ -211,6 +221,9 @@ export const ALL_LANDING_EN: Record<string, LandingEnCopy> = {
         description: "We go live, then refine based on enquiries and performance.",
       },
     ],
+    worksTitle: "Our work",
+    worksDesc:
+      "Examples of sites we’ve built — each with a different challenge and solution. Browse the portfolio, and we’ll share cases close to your industry in the consultation.",
     faqs: [
       {
         question: "Do you only serve companies in Dubai?",

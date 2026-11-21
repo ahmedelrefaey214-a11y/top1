@@ -519,6 +519,13 @@ export type LandingEnCopy = {
   process: Array<{ title: string; description: string }>;
   faqs: Array<{ question: string; answer: string }>;
   breadcrumbs: Array<{ name: string; path: string }>;
+  highlights?: string[];
+  featuresTitle?: string;
+  featuresDesc?: string;
+  processTitle?: string;
+  processDesc?: string;
+  worksTitle?: string;
+  worksDesc?: string;
 };
 
 /** National service landings that replace a CMS service URL (e.g. ecommerce redirect). */

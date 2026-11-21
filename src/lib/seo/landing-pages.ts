@@ -25,6 +25,19 @@ export type LandingPageContent = {
   /** Optional city/region targeting for Service JSON-LD */
   areaServed?: LandingAreaServed[];
   relatedLinks?: InternalLink[];
+  /** Trust chips under the hero CTAs (duration, languages, response time…). */
+  highlights?: string[];
+  /** Override the shared “why us” features heading. */
+  featuresTitle?: string;
+  featuresDesc?: string;
+  /** Override the shared process heading. */
+  processTitle?: string;
+  processDesc?: string;
+  /** Optional portfolio teaser without inventing project names. */
+  worksTitle?: string;
+  worksDesc?: string;
+  /** WhatsApp number digits (no +) for a hero CTA — e.g. UAE line on city pages. */
+  heroWhatsappNumber?: string;
 };
 
 const WEB_DESIGN_LOCATION_LINKS: InternalLink[] = [
@@ -713,12 +726,20 @@ export const SEO_LANDING_PAGES: LandingPageContent[] = [
     metaDescription:
       "شركة تصميم مواقع في دبي — مواقع تعريفية ومتاجر إلكترونية سريعة بالعربية والإنجليزية مع هيكل SEO محلي. تواصل واتساب مباشر من الإمارات: +971 50 766 2114. اطلب استشارة مجانية.",
     h1: "شركة تصميم مواقع في دبي — مواقع تحوّل الزوار إلى عملاء",
-    tagline: "حضور رقمي يليق بسوق دبي التنافسي",
+    tagline: "تصميم مواقع للشركات في دبي والإمارات",
     intro: [
       "دبي سوق رقمي سريع الإيقاع — موقعك يحتاج سرعة، وضوح عرض القيمة، وتجربة جوال ممتازة. Top1Markting تبني مواقع للشركات في دبي تحوّل الزوار إلى استفسارات وعملاء.",
       "نغطي المواقع التعريفية، صفحات الهبوط للحملات، والمتاجر الإلكترونية مع هيكل SEO مناسب لكلمات البحث في الإمارات ودبي.",
       "نعمل عن بُعد باجتماعات مرنة، وتواصل معنا مباشرة من الإمارات عبر واتساب على +971 50 766 2114 — نرد خلال 24 ساعة.",
     ],
+    highlights: [
+      "مدة تنفيذ تقريبية: أسبوع",
+      "عربي + إنجليزي",
+      "واتساب الإمارات",
+      "رد خلال 24 ساعة",
+    ],
+    featuresTitle: "ماذا تشمل الخدمة؟",
+    featuresDesc: "نطاق واضح قبل أي تصميم — تعرف ماذا تستلم وكيف يخدم نشاطك في دبي.",
     features: [
       "موقع تعريفي، صفحة هبوط للحملات، أو متجر إلكتروني — حسب هدف نشاطك",
       "تصميم عربي RTL احترافي مع خيار نسخة إنجليزية",
@@ -727,6 +748,8 @@ export const SEO_LANDING_PAGES: LandingPageContent[] = [
       "ربط واتساب ونماذج تواصل منخفضة الاحتكاك",
       "تسليم واضح مع دعم بعد الإطلاق",
     ],
+    processTitle: "مراحل العمل",
+    processDesc: "خمس خطوات مرتبة من فهم السوق في دبي حتى الإطلاق والتحسين.",
     process: [
       {
         title: "اكتشاف السوق",
@@ -749,6 +772,9 @@ export const SEO_LANDING_PAGES: LandingPageContent[] = [
         description: "نطلق الموقع ثم نحسّن بناءً على الاستفسارات والأداء.",
       },
     ],
+    worksTitle: "أعمالنا",
+    worksDesc:
+      "نماذج من مواقع صممناها — كل مشروع بتحدي مختلف وحل مختلف. شاهد التفاصيل في معرض الأعمال، وسنشاركك أمثلة قريبة من نشاطك في الاستشارة.",
     faqs: [
       {
         question: "هل تخدمون شركات في دبي فقط؟",
@@ -781,6 +807,7 @@ export const SEO_LANDING_PAGES: LandingPageContent[] = [
       },
     ],
     relatedServiceSlug: "web-design",
+    heroWhatsappNumber: "971507662114",
     areaServed: [
       { "@type": "Country", name: "United Arab Emirates" },
       { "@type": "City", name: "Dubai" },

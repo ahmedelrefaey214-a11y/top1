@@ -246,6 +246,13 @@ export function localizeLanding<T extends LandingPageContent>(page: T, locale: L
     process: en.process,
     faqs: en.faqs,
     breadcrumbs: en.breadcrumbs,
+    highlights: en.highlights ?? page.highlights,
+    featuresTitle: en.featuresTitle ?? page.featuresTitle,
+    featuresDesc: en.featuresDesc ?? page.featuresDesc,
+    processTitle: en.processTitle ?? page.processTitle,
+    processDesc: en.processDesc ?? page.processDesc,
+    worksTitle: en.worksTitle ?? page.worksTitle,
+    worksDesc: en.worksDesc ?? page.worksDesc,
   };
 }
 
