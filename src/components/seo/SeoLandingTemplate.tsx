@@ -97,12 +97,20 @@ export function SeoLandingTemplate({ page: rawPage }: SeoLandingTemplateProps) {
             <p className="mt-2 text-sm text-muted-foreground">{m.home.processDesc}</p>
           </div>
 
-          <div className="grid gap-5 md:grid-cols-3 relative">
-            {/* connector line */}
-            <div
-              aria-hidden
-              className="hidden md:block absolute top-11 start-[18%] end-[18%] h-px bg-gradient-to-r from-transparent via-border to-transparent"
-            />
+          <div
+            className={`grid gap-5 relative ${
+              page.process.length > 3
+                ? "md:grid-cols-2 xl:grid-cols-5"
+                : "md:grid-cols-3"
+            }`}
+          >
+            {/* connector line — 3-step layouts only */}
+            {page.process.length <= 3 ? (
+              <div
+                aria-hidden
+                className="hidden md:block absolute top-11 start-[18%] end-[18%] h-px bg-gradient-to-r from-transparent via-border to-transparent"
+              />
+            ) : null}
 
             {page.process.map((step, i) => (
               <div

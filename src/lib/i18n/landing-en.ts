@@ -172,12 +172,81 @@ export const ALL_LANDING_EN: Record<string, LandingEnCopy> = {
       { name: "Web design Khobar", path: "/web-design-khobar" },
     ],
   }),
-  "web-design-dubai": webDesignCity("Dubai", "UAE", {
+  "web-design-dubai": {
+    title: "Web design company in Dubai",
+    h1: "Web design company in Dubai — sites that turn visitors into customers",
+    tagline: "A digital presence built for Dubai’s competitive market",
+    intro: [
+      "Dubai moves fast online — your site needs speed, a clear value proposition, and an excellent mobile experience. Top1Markting builds websites for Dubai businesses that turn visitors into enquiries and customers.",
+      "We cover brochure sites, campaign landing pages, and ecommerce stores with SEO structure suited to search terms across the UAE and Dubai.",
+      "We work remotely with flexible meetings, and you can reach us directly from the UAE on WhatsApp at +971 50 766 2114 — we reply within 24 hours.",
+    ],
+    features: [
+      "Brochure site, campaign landing page, or ecommerce store — matched to your goal",
+      "Professional Arabic RTL design with an optional English version",
+      "Strong mobile performance — the main channel for visitors in the UAE",
+      "Local SEO structure targeting Dubai and UAE search terms",
+      "WhatsApp and low-friction contact forms",
+      "Clear delivery with support after launch",
+    ],
+    process: [
+      {
+        title: "Market discovery",
+        description: "We review your offer, Dubai competitors, and the best conversion pages in your sector.",
+      },
+      {
+        title: "Content structure",
+        description: "We define pages and target keywords before any design work.",
+      },
+      {
+        title: "Design",
+        description: "A clear interface that highlights your offer and loads quickly on mobile.",
+      },
+      {
+        title: "Build & conversions",
+        description: "WhatsApp, contact forms, and campaign-ready pages.",
+      },
+      {
+        title: "Launch & improve",
+        description: "We go live, then refine based on enquiries and performance.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Do you only serve companies in Dubai?",
+        answer:
+          "We serve Dubai, Abu Dhabi, and the wider UAE, plus Saudi Arabia. This page focuses on web design in Dubai.",
+      },
+      {
+        question: "Does the site support Arabic and English?",
+        answer: "Yes. We design in Arabic RTL with an English version when needed.",
+      },
+      {
+        question: "How can I contact you from the UAE?",
+        answer:
+          "Message us on WhatsApp at +971 50 766 2114, or leave a note on the contact form — we reply within 24 hours.",
+      },
+      {
+        question: "How long does delivery take?",
+        answer:
+          "A typical brochure site ready to launch takes about one week after content and structure are approved. Stores or larger scopes may take longer.",
+      },
+      {
+        question: "Does the price include SEO?",
+        answer:
+          "Every project includes foundational on-page SEO structure (titles, speed, content architecture). Ongoing SEO campaigns and monthly ranking work are a separate service scoped to your needs.",
+      },
+      {
+        question: "Can I see portfolio examples before signing?",
+        answer:
+          "Yes — browse our portfolio, and we’ll share examples close to your industry in the free consultation.",
+      },
+    ],
     breadcrumbs: [
       { name: "Home", path: "/" },
       { name: "Web design Dubai", path: "/web-design-dubai" },
     ],
-  }),
+  },
   "web-design-abu-dhabi": webDesignCity("Abu Dhabi", "UAE", {
     breadcrumbs: [
       { name: "Home", path: "/" },
