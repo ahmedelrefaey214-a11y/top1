@@ -1,4 +1,11 @@
 import { cn } from "@/lib/utils";
+import {
+  CARD_MEDIA_WIDTHS,
+  HERO_MEDIA_WIDTHS,
+  isMediaPath,
+  mediaSrcSet,
+  mediaVariant,
+} from "@/lib/cms/media-srcset";
 import { useT } from "@/providers/LocaleProvider";
 import { useEffect, useRef, useState } from "react";
 
@@ -31,6 +38,13 @@ function readImgStatus(img: HTMLImageElement): "loading" | "ready" | "error" {
   return img.naturalWidth > 0 ? "ready" : "error";
 }
 
+function isPriorityImage(
+  loading: React.ImgHTMLAttributes<HTMLImageElement>["loading"],
+  fetchPriority: "high" | "low" | "auto" | undefined,
+) {
+  return loading === "eager" || fetchPriority === "high";
+}
+
 export function SiteImage({
   className,
   wrapperClassName,
@@ -49,11 +63,18 @@ export function SiteImage({
 }: SiteImageProps) {
   const m = useT();
   const imgRef = useRef<HTMLImageElement | null>(null);
-  const [status, setStatus] = useState<"loading" | "ready" | "error">(src ? "loading" : "error");
-  const formats = optimizedFormats(typeof src === "string" ? src : undefined);
+  const priority = isPriorityImage(loading, fetchPriority);
+  // Priority/LCP images must be visible in SSR HTML — opacity-0 until JS was delaying LCP.
+  const [status, setStatus] = useState<"loading" | "ready" | "error">(
+    !src ? "error" : priority ? "ready" : "loading",
+  );
+  const unsplash = optimizedFormats(typeof src === "string" ? src : undefined);
+  const media = typeof src === "string" && isMediaPath(src);
+  const widths = priority ? [...HERO_MEDIA_WIDTHS] : [...CARD_MEDIA_WIDTHS];
   const imgClassName = cn(
-    "h-full w-full max-w-full object-cover transition-opacity duration-300",
-    status === "ready" ? "opacity-100" : "opacity-0",
+    "h-full w-full max-w-full object-cover",
+    priority ? null : "transition-opacity duration-300",
+    priority || status === "ready" ? "opacity-100" : "opacity-0",
     className,
   );
   const resolvedSizes =
@@ -64,6 +85,10 @@ export function SiteImage({
       setStatus("error");
       return;
     }
+    if (priority) {
+      setStatus("ready");
+      return;
+    }
     setStatus("loading");
     // Cached / SSR-hydrated images often skip `onLoad` — sync from DOM.
     const img = imgRef.current;
@@ -71,11 +96,11 @@ export function SiteImage({
       const next = readImgStatus(img);
       if (next !== "loading") setStatus(next);
     }
-  }, [src]);
+  }, [src, priority]);
 
   const imgProps = {
     ref: imgRef,
-    src,
+    src: media && typeof src === "string" ? mediaVariant(src, widths[widths.length - 1]!, "jpeg") : src,
     alt: alt ?? "",
     loading,
     decoding,
@@ -85,7 +110,7 @@ export function SiteImage({
     sizes: resolvedSizes,
     className: imgClassName,
     onLoad: (e: React.SyntheticEvent<HTMLImageElement>) => {
-      setStatus("ready");
+      if (!priority) setStatus("ready");
       onLoad?.(e);
     },
     onError: (e: React.SyntheticEvent<HTMLImageElement>) => {
@@ -97,7 +122,7 @@ export function SiteImage({
 
   return (
     <div className={cn("relative overflow-hidden bg-muted max-w-full", wrapperClassName)}>
-      {status === "loading" ? (
+      {!priority && status === "loading" ? (
         <div className="skeleton-block absolute inset-0" aria-hidden />
       ) : null}
       {status === "error" ? (
@@ -110,17 +135,34 @@ export function SiteImage({
         </div>
       ) : null}
       {src && status !== "error" ? (
-        formats ? (
+        media && typeof src === "string" ? (
           <picture>
-            {formats.avif ? <source type="image/avif" srcSet={formats.avif} /> : null}
-            {formats.webp ? <source type="image/webp" srcSet={formats.webp} /> : null}
+            <source
+              type="image/avif"
+              srcSet={mediaSrcSet(src, widths, "avif")}
+              sizes={resolvedSizes}
+            />
+            <source
+              type="image/webp"
+              srcSet={mediaSrcSet(src, widths, "webp")}
+              sizes={resolvedSizes}
+            />
+            <img
+              {...imgProps}
+              srcSet={mediaSrcSet(src, widths, "jpeg")}
+            />
+          </picture>
+        ) : unsplash ? (
+          <picture>
+            {unsplash.avif ? <source type="image/avif" srcSet={unsplash.avif} /> : null}
+            {unsplash.webp ? <source type="image/webp" srcSet={unsplash.webp} /> : null}
             <img {...imgProps} />
           </picture>
         ) : (
           <img {...imgProps} />
         )
       ) : null}
-      {overlay && status === "ready" ? (
+      {overlay && (priority || status === "ready") ? (
         <div
           aria-hidden
           className="absolute inset-0 bg-gradient-to-t from-foreground/50 via-foreground/10 to-transparent"

@@ -6,10 +6,23 @@ function unsplash(photoId: string, width = 1200) {
   return `https://images.unsplash.com/${photoId}?auto=format&fm=webp&fit=crop&w=${width}&q=75`;
 }
 
+/** Previous Firestore media id for the homepage hero (replaced by static v3). */
+export const LEGACY_HOME_HERO_MEDIA_ID = "933e529c65864032983cda";
+export const HOME_HERO_IMAGE = "/hero-top1-v3.webp";
+
+export function resolveHomeHeroImageUrl(cmsUrl?: string | null): string {
+  const raw = (cmsUrl || "").trim();
+  if (!raw || raw.startsWith("data:")) return HOME_HERO_IMAGE;
+  if (raw === `/media/${LEGACY_HOME_HERO_MEDIA_ID}` || raw.endsWith(LEGACY_HOME_HERO_MEDIA_ID)) {
+    return HOME_HERO_IMAGE;
+  }
+  return raw;
+}
+
 export const siteImages = {
   hero: {
-    main: "/hero-top1-v2.webp",
-    mainAlt: `فريق ${SITE_NAME} يتعاون على بناء منتج رقمي`,
+    main: HOME_HERO_IMAGE,
+    mainAlt: `${SITE_NAME} — SEO وGEO وتصميم مواقع في السعودية والإمارات`,
   },
   about: {
     studio: "/about-studio.png",

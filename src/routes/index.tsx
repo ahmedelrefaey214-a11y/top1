@@ -11,7 +11,7 @@ import { flattenTitle, portfolioItemSlug, splitDisplayTitle } from "@/lib/cms/ad
 import { serviceIcon } from "@/lib/cms/icons";
 import { preferredServiceSlug } from "@/lib/seo/service-slug-aliases";
 import { SITE_NAME } from "@/lib/site-config";
-import { siteImages } from "@/lib/site-images";
+import { resolveHomeHeroImageUrl, siteImages } from "@/lib/site-images";
 import { absoluteImageUrl, buildStaticPageHead, resolveStaticPageOgImage } from "@/lib/seo";
 import {
   loadHomeHeroSettingsFn,
@@ -83,7 +83,9 @@ function Hero() {
   const settings = home?.settings;
   const isEn = locale === "en";
   const enSrc = isEn ? settings?.heroImageUrlEn?.trim() || hero.heroImageUrlEn?.trim() : "";
-  const cmsSrc = (enSrc || settings?.heroImageUrl?.trim() || hero.heroImageUrl || "").trim();
+  const cmsSrc = resolveHomeHeroImageUrl(
+    enSrc || settings?.heroImageUrl?.trim() || hero.heroImageUrl || "",
+  );
   const usableCmsSrc = cmsSrc && !cmsSrc.startsWith("data:") ? cmsSrc : "";
   const [cmsFailed, setCmsFailed] = useState(false);
   const heroSrc = !cmsFailed && usableCmsSrc ? usableCmsSrc : siteImages.hero.main;
@@ -91,6 +93,7 @@ function Hero() {
     (isEn
       ? settings?.heroImageAltEn?.trim() || hero.heroImageAltEn
       : settings?.heroImageAlt?.trim() || hero.heroImageAlt) ||
+    siteImages.hero.mainAlt ||
     t(m.common.heroImageAlt, { name: SITE_NAME });
 
   return (
@@ -145,9 +148,15 @@ function Hero() {
             alt={heroAlt}
             loading="eager"
             fetchPriority="high"
-            width={960}
-            height={720}
+            width={1024}
+            height={576}
             sizes="(max-width: 1024px) 100vw, 560px"
+            {...(heroSrc.includes("hero-top1-v3")
+              ? {
+                  srcSet:
+                    "/hero-top1-v3-640.webp 640w, /hero-top1-v3-800.webp 800w, /hero-top1-v3.webp 1024w",
+                }
+              : {})}
             wrapperClassName="hero-studio-photo"
             className="hero-studio-photo-img"
             onError={() => {

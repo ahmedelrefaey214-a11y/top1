@@ -89,11 +89,11 @@ export function MarketsServeStrip({ className = "" }: { className?: string }) {
     <div className={`markets-serve-wrap ${className}`.trim()}>
       <ul className="markets-serve" aria-label={m.common.serveAria}>
         <li className="markets-serve-item markets-serve-item--sa">
-          <MarketFlag code="sa" className="markets-serve-flag" eager />
+          <MarketFlag code="sa" className="markets-serve-flag" />
           {m.common.saudi}
         </li>
         <li className="markets-serve-item markets-serve-item--ae">
-          <MarketFlag code="ae" className="markets-serve-flag" eager />
+          <MarketFlag code="ae" className="markets-serve-flag" />
           {m.common.uae}
         </li>
       </ul>
