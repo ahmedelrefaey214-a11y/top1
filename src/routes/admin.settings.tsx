@@ -23,6 +23,7 @@ import {
   SITE_TAGLINE,
 } from "@/lib/site-config";
 import { ImageUploadField } from "@/components/admin/ImageUploadField";
+import { AdminPublishRefreshButton } from "@/components/admin/AdminPublishRefreshButton";
 import { useAdminI18n } from "@/providers/LocaleProvider";
 
 export const Route = createFileRoute("/admin/settings")({
@@ -84,6 +85,9 @@ function AdminSettingsPage() {
   return (
     <div className="w-full max-w-5xl lg:max-w-6xl">
       <AdminFetchingBar show={isFetching && !data} />
+      <div className="mb-4 flex justify-end">
+        <AdminPublishRefreshButton />
+      </div>
       <AdminPageHeader title={a.settingsTitle} description={a.settingsDesc} />
       {saveError && (
         <div className="mb-4 rounded-lg border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive">

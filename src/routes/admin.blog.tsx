@@ -1,5 +1,6 @@
 ﻿import { useMemo } from "react";
 import { createFileRoute, Outlet } from "@tanstack/react-router";
+import { AdminPublishRefreshButton } from "@/components/admin/AdminPublishRefreshButton";
 import {
   AdminEmpty,
   AdminFetchingBar,
@@ -39,6 +40,9 @@ function AdminBlogList() {
 
   return (
     <div>
+      <div className="mb-4 flex justify-end">
+        <AdminPublishRefreshButton />
+      </div>
       <AdminPageHeader
         title={a.blogTitle}
         description={a.blogDesc}

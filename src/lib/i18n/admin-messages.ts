@@ -651,6 +651,12 @@ const ar = {
   oppPage: "تحسين صفحة",
   oppGsc: "فرصة بحث",
   oppDefault: "فرصة SEO",
+  publishRefresh: "Publish & Refresh Site",
+  publishRefreshLoading: "جاري التحديث…",
+  publishRefreshOk: "✅ تم تحديث الموقع ({n} صفحة)",
+  publishRefreshFail: "❌ فشل تحديث الموقع",
+  publishRefreshCooldown: "انتظر {n}ث",
+  publishRefreshMustLogin: "يلزم تسجيل الدخول أولاً",
 } as const;
 
 const en: { [K in keyof typeof ar]: string } = {
@@ -1284,6 +1290,12 @@ const en: { [K in keyof typeof ar]: string } = {
   oppPage: "Page improvement",
   oppGsc: "Search opportunity",
   oppDefault: "SEO opportunity",
+  publishRefresh: "Publish & Refresh Site",
+  publishRefreshLoading: "Refreshing…",
+  publishRefreshOk: "✅ Site refreshed ({n} pages)",
+  publishRefreshFail: "❌ Site refresh failed",
+  publishRefreshCooldown: "Wait {n}s",
+  publishRefreshMustLogin: "Please sign in first",
 };
 
 export type AdminMessages = { [K in keyof typeof ar]: string };

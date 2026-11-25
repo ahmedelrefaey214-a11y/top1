@@ -17,6 +17,7 @@ import { useAuthors } from "@/hooks/use-cms";
 import { SITE_NAME } from "@/lib/site-config";
 import { ImageUploadField } from "@/components/admin/ImageUploadField";
 import { BlogContentEditor } from "@/components/admin/BlogContentEditor";
+import { AdminPublishRefreshButton } from "@/components/admin/AdminPublishRefreshButton";
 import {
   BLOG_CATEGORIES,
   DEFAULT_BLOG_CATEGORY,
@@ -88,9 +89,17 @@ function AdminBlogEdit() {
     navigate({ to: "/admin/blog" });
   }
 
+  const postSlug = (form.slug || (!isNew ? id : "")).trim();
+  const postPaths = postSlug
+    ? [`/ar/blog/${postSlug}`, `/en/blog/${postSlug}`, "/ar/blog", "/en/blog"]
+    : [];
+
   return (
     <div className="mx-auto max-w-3xl">
       <AdminFetchingBar show={!isNew && isFetching && !data} />
+      <div className="mb-4 flex justify-end">
+        <AdminPublishRefreshButton extraPaths={postPaths} />
+      </div>
       <AdminPageHeader
         title={isNew ? a.blogNew : a.blogEdit}
         description={isNew ? a.blogNewDesc : a.blogEditDesc}

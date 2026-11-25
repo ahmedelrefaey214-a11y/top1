@@ -90,6 +90,7 @@ import { Route as AdminPortfolioIdRouteImport } from './routes/admin.portfolio.$
 import { Route as AdminServicesIdRouteImport } from './routes/admin.services.$id'
 import { Route as AdminStatsIdRouteImport } from './routes/admin.stats.$id'
 import { Route as AdminTestimonialsIdRouteImport } from './routes/admin.testimonials.$id'
+import { Route as ApiAdminPublishRouteImport } from './routes/api/admin.publish'
 import { Route as ApiCmsResourceRouteImport } from './routes/api/cms.$resource'
 import { Route as ApiSeoAnalyzeRouteImport } from './routes/api/seo.analyze'
 import { Route as ApiSeoCreateDraftRouteImport } from './routes/api/seo.create-draft'
@@ -515,6 +516,11 @@ const AdminTestimonialsIdRoute = AdminTestimonialsIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => AdminTestimonialsRoute,
 } as any)
+const ApiAdminPublishRoute = ApiAdminPublishRouteImport.update({
+  id: '/api/admin/publish',
+  path: '/api/admin/publish',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiCmsResourceRoute = ApiCmsResourceRouteImport.update({
   id: '/api/cms/$resource',
   path: '/api/cms/$resource',
@@ -693,6 +699,7 @@ export interface FileRoutesByFullPath {
   '/admin/services/$id': typeof AdminServicesIdRoute
   '/admin/stats/$id': typeof AdminStatsIdRoute
   '/admin/testimonials/$id': typeof AdminTestimonialsIdRoute
+  '/api/admin/publish': typeof ApiAdminPublishRoute
   '/api/cms/$resource': typeof ApiCmsResourceRoute
   '/api/seo/analyze': typeof ApiSeoAnalyzeRoute
   '/api/seo/create-draft': typeof ApiSeoCreateDraftRoute
@@ -794,6 +801,7 @@ export interface FileRoutesByTo {
   '/admin/services/$id': typeof AdminServicesIdRoute
   '/admin/stats/$id': typeof AdminStatsIdRoute
   '/admin/testimonials/$id': typeof AdminTestimonialsIdRoute
+  '/api/admin/publish': typeof ApiAdminPublishRoute
   '/api/cms/$resource': typeof ApiCmsResourceRoute
   '/api/seo/analyze': typeof ApiSeoAnalyzeRoute
   '/api/seo/create-draft': typeof ApiSeoCreateDraftRoute
@@ -897,6 +905,7 @@ export interface FileRoutesById {
   '/admin/services/$id': typeof AdminServicesIdRoute
   '/admin/stats/$id': typeof AdminStatsIdRoute
   '/admin/testimonials/$id': typeof AdminTestimonialsIdRoute
+  '/api/admin/publish': typeof ApiAdminPublishRoute
   '/api/cms/$resource': typeof ApiCmsResourceRoute
   '/api/seo/analyze': typeof ApiSeoAnalyzeRoute
   '/api/seo/create-draft': typeof ApiSeoCreateDraftRoute
@@ -1001,6 +1010,7 @@ export interface FileRouteTypes {
     | '/admin/services/$id'
     | '/admin/stats/$id'
     | '/admin/testimonials/$id'
+    | '/api/admin/publish'
     | '/api/cms/$resource'
     | '/api/seo/analyze'
     | '/api/seo/create-draft'
@@ -1102,6 +1112,7 @@ export interface FileRouteTypes {
     | '/admin/services/$id'
     | '/admin/stats/$id'
     | '/admin/testimonials/$id'
+    | '/api/admin/publish'
     | '/api/cms/$resource'
     | '/api/seo/analyze'
     | '/api/seo/create-draft'
@@ -1204,6 +1215,7 @@ export interface FileRouteTypes {
     | '/admin/services/$id'
     | '/admin/stats/$id'
     | '/admin/testimonials/$id'
+    | '/api/admin/publish'
     | '/api/cms/$resource'
     | '/api/seo/analyze'
     | '/api/seo/create-draft'
@@ -1281,6 +1293,7 @@ export interface RootRouteChildren {
   MediaIdRoute: typeof MediaIdRoute
   ArIndexRoute: typeof ArIndexRoute
   EnIndexRoute: typeof EnIndexRoute
+  ApiAdminPublishRoute: typeof ApiAdminPublishRoute
   ApiCmsResourceRoute: typeof ApiCmsResourceRoute
   ApiSeoAnalyzeRoute: typeof ApiSeoAnalyzeRoute
   ApiSeoCreateDraftRoute: typeof ApiSeoCreateDraftRoute
@@ -1861,6 +1874,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminTestimonialsIdRouteImport
       parentRoute: typeof AdminTestimonialsRoute
     }
+    '/api/admin/publish': {
+      id: '/api/admin/publish'
+      path: '/api/admin/publish'
+      fullPath: '/api/admin/publish'
+      preLoaderRoute: typeof ApiAdminPublishRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/cms/$resource': {
       id: '/api/cms/$resource'
       path: '/api/cms/$resource'
@@ -2308,6 +2328,7 @@ const rootRouteChildren: RootRouteChildren = {
   MediaIdRoute: MediaIdRoute,
   ArIndexRoute: ArIndexRoute,
   EnIndexRoute: EnIndexRoute,
+  ApiAdminPublishRoute: ApiAdminPublishRoute,
   ApiCmsResourceRoute: ApiCmsResourceRoute,
   ApiSeoAnalyzeRoute: ApiSeoAnalyzeRoute,
   ApiSeoCreateDraftRoute: ApiSeoCreateDraftRoute,

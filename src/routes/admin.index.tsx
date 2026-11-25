@@ -14,6 +14,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useMemo } from "react";
+import { AdminPublishRefreshButton } from "@/components/admin/AdminPublishRefreshButton";
 import { useAuth } from "@/providers/AuthProvider";
 import { useAdminI18n } from "@/providers/LocaleProvider";
 import {
@@ -358,18 +359,21 @@ function AdminDashboard() {
 
   return (
     <div>
-      <div className="admin-page-hero mb-7">
-        <span className="inline-flex rounded-md bg-[color-mix(in_srgb,var(--admin-primary)_12%,white)] px-2.5 py-1 text-xs font-semibold text-[var(--admin-primary)]">
-          {a.panel}
-        </span>
-        <h1 className="mt-3 text-2xl font-bold tracking-tight text-[var(--admin-text)]">
-          {user?.displayName
-            ? t(a.welcomeBackNamed, { name: user.displayName })
-            : a.welcomeBack}
-        </h1>
-        <p className="mt-1.5 text-sm text-[var(--admin-muted)]">
-          {todayLabel ? t(a.dateStats, { date: todayLabel }) : a.liveStats}
-        </p>
+      <div className="admin-page-hero mb-7 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0">
+          <span className="inline-flex rounded-md bg-[color-mix(in_srgb,var(--admin-primary)_12%,white)] px-2.5 py-1 text-xs font-semibold text-[var(--admin-primary)]">
+            {a.panel}
+          </span>
+          <h1 className="mt-3 text-2xl font-bold tracking-tight text-[var(--admin-text)]">
+            {user?.displayName
+              ? t(a.welcomeBackNamed, { name: user.displayName })
+              : a.welcomeBack}
+          </h1>
+          <p className="mt-1.5 text-sm text-[var(--admin-muted)]">
+            {todayLabel ? t(a.dateStats, { date: todayLabel }) : a.liveStats}
+          </p>
+        </div>
+        <AdminPublishRefreshButton />
       </div>
 
       <div className="mb-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
