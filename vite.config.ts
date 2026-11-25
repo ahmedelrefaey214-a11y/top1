@@ -14,6 +14,41 @@ const nitroPreset =
       ? "static"
       : "vercel";
 
+/** Phase-1 ISR TTL (seconds) — 10 min fallback; on-demand via /api/revalidate. */
+const PUBLIC_ISR_SECONDS = 600;
+
+/**
+ * Hybrid phase 1 (Vercel only): CDN/ISR for public locale pages.
+ * More specific `isr: false` rules win for admin/api/media/contact.
+ * `allowQuery: []` avoids fragmenting cache on utm_* etc.
+ */
+const hybridRouteRules =
+  nitroPreset === "vercel"
+    ? {
+        "/admin/**": { isr: false },
+        "/api/**": { isr: false },
+        "/media/**": { isr: false },
+        "/ar/contact": { isr: false },
+        "/en/contact": { isr: false },
+        "/ar/contact/**": { isr: false },
+        "/en/contact/**": { isr: false },
+        "/contact": { isr: false },
+        "/ar": { isr: { expiration: PUBLIC_ISR_SECONDS, allowQuery: [] } },
+        "/en": { isr: { expiration: PUBLIC_ISR_SECONDS, allowQuery: [] } },
+        "/ar/services": { isr: { expiration: PUBLIC_ISR_SECONDS, allowQuery: [] } },
+        "/en/services": { isr: { expiration: PUBLIC_ISR_SECONDS, allowQuery: [] } },
+        "/ar/services/**": { isr: { expiration: PUBLIC_ISR_SECONDS, allowQuery: [] } },
+        "/en/services/**": { isr: { expiration: PUBLIC_ISR_SECONDS, allowQuery: [] } },
+        "/ar/blog": { isr: { expiration: PUBLIC_ISR_SECONDS, allowQuery: [] } },
+        "/en/blog": { isr: { expiration: PUBLIC_ISR_SECONDS, allowQuery: [] } },
+        "/ar/blog/**": { isr: { expiration: PUBLIC_ISR_SECONDS, allowQuery: [] } },
+        "/en/blog/**": { isr: { expiration: PUBLIC_ISR_SECONDS, allowQuery: [] } },
+        // SEO landings + remaining public pages under /ar|/en (except contact above)
+        "/ar/**": { isr: { expiration: PUBLIC_ISR_SECONDS, allowQuery: [] } },
+        "/en/**": { isr: { expiration: PUBLIC_ISR_SECONDS, allowQuery: [] } },
+      }
+    : {};
+
 export default defineConfig(({ command, mode }) => {
   // Load all env keys (VITE_* + FIREBASE_* etc.) into process.env for SSR/API routes.
   // Dynamic import.meta.env[key] is NOT replaced by Vite `define` — server must use process.env.
@@ -30,6 +65,11 @@ export default defineConfig(({ command, mode }) => {
       envDefine[`import.meta.env.${key}`] = JSON.stringify(value);
     }
   }
+
+  const revalidateSecret =
+    process.env.REVALIDATE_SECRET?.trim() ||
+    process.env.VERCEL_AUTOMATION_BYPASS_SECRET?.trim() ||
+    "";
 
   const plugins = [
     tailwindcss(),
@@ -51,6 +91,16 @@ export default defineConfig(({ command, mode }) => {
     plugins.push(
       nitro({
         preset: nitroPreset,
+        routeRules: hybridRouteRules,
+        ...(nitroPreset === "vercel" && revalidateSecret
+          ? {
+              vercel: {
+                config: {
+                  bypassToken: revalidateSecret,
+                },
+              },
+            }
+          : {}),
       }),
     );
   }

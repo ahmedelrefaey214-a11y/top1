@@ -57,6 +57,7 @@ import { Route as AdminStatsRouteImport } from './routes/admin.stats'
 import { Route as AdminTestimonialsRouteImport } from './routes/admin.testimonials'
 import { Route as ApiFirebaseConfigRouteImport } from './routes/api/firebase-config'
 import { Route as ApiLeadsRouteImport } from './routes/api/leads'
+import { Route as ApiRevalidateRouteImport } from './routes/api/revalidate'
 import { Route as ApiUploadImageRouteImport } from './routes/api/upload-image'
 import { Route as ArIndexRouteImport } from './routes/ar.index'
 import { Route as ArSplatRouteImport } from './routes/ar.$'
@@ -347,6 +348,11 @@ const ApiFirebaseConfigRoute = ApiFirebaseConfigRouteImport.update({
 const ApiLeadsRoute = ApiLeadsRouteImport.update({
   id: '/api/leads',
   path: '/api/leads',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiRevalidateRoute = ApiRevalidateRouteImport.update({
+  id: '/api/revalidate',
+  path: '/api/revalidate',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiUploadImageRoute = ApiUploadImageRouteImport.update({
@@ -653,6 +659,7 @@ export interface FileRoutesByFullPath {
   '/admin/testimonials': typeof AdminTestimonialsRouteWithChildren
   '/api/firebase-config': typeof ApiFirebaseConfigRoute
   '/api/leads': typeof ApiLeadsRoute
+  '/api/revalidate': typeof ApiRevalidateRoute
   '/api/upload-image': typeof ApiUploadImageRoute
   '/ar/$': typeof ArSplatRoute
   '/ar/about': typeof ArAboutRoute
@@ -753,6 +760,7 @@ export interface FileRoutesByTo {
   '/admin/testimonials': typeof AdminTestimonialsRouteWithChildren
   '/api/firebase-config': typeof ApiFirebaseConfigRoute
   '/api/leads': typeof ApiLeadsRoute
+  '/api/revalidate': typeof ApiRevalidateRoute
   '/api/upload-image': typeof ApiUploadImageRoute
   '/ar/$': typeof ArSplatRoute
   '/ar/about': typeof ArAboutRoute
@@ -855,6 +863,7 @@ export interface FileRoutesById {
   '/admin/testimonials': typeof AdminTestimonialsRouteWithChildren
   '/api/firebase-config': typeof ApiFirebaseConfigRoute
   '/api/leads': typeof ApiLeadsRoute
+  '/api/revalidate': typeof ApiRevalidateRoute
   '/api/upload-image': typeof ApiUploadImageRoute
   '/ar/$': typeof ArSplatRoute
   '/ar/about': typeof ArAboutRoute
@@ -958,6 +967,7 @@ export interface FileRouteTypes {
     | '/admin/testimonials'
     | '/api/firebase-config'
     | '/api/leads'
+    | '/api/revalidate'
     | '/api/upload-image'
     | '/ar/$'
     | '/ar/about'
@@ -1058,6 +1068,7 @@ export interface FileRouteTypes {
     | '/admin/testimonials'
     | '/api/firebase-config'
     | '/api/leads'
+    | '/api/revalidate'
     | '/api/upload-image'
     | '/ar/$'
     | '/ar/about'
@@ -1159,6 +1170,7 @@ export interface FileRouteTypes {
     | '/admin/testimonials'
     | '/api/firebase-config'
     | '/api/leads'
+    | '/api/revalidate'
     | '/api/upload-image'
     | '/ar/$'
     | '/ar/about'
@@ -1247,6 +1259,7 @@ export interface RootRouteChildren {
   WebDesignSharjahRoute: typeof WebDesignSharjahRoute
   ApiFirebaseConfigRoute: typeof ApiFirebaseConfigRoute
   ApiLeadsRoute: typeof ApiLeadsRoute
+  ApiRevalidateRoute: typeof ApiRevalidateRoute
   ApiUploadImageRoute: typeof ApiUploadImageRoute
   ArSplatRoute: typeof ArSplatRoute
   ArAboutRoute: typeof ArAboutRoute
@@ -1615,6 +1628,13 @@ declare module '@tanstack/react-router' {
       path: '/api/leads'
       fullPath: '/api/leads'
       preLoaderRoute: typeof ApiLeadsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/revalidate': {
+      id: '/api/revalidate'
+      path: '/api/revalidate'
+      fullPath: '/api/revalidate'
+      preLoaderRoute: typeof ApiRevalidateRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/upload-image': {
@@ -2266,6 +2286,7 @@ const rootRouteChildren: RootRouteChildren = {
   WebDesignSharjahRoute: WebDesignSharjahRoute,
   ApiFirebaseConfigRoute: ApiFirebaseConfigRoute,
   ApiLeadsRoute: ApiLeadsRoute,
+  ApiRevalidateRoute: ApiRevalidateRoute,
   ApiUploadImageRoute: ApiUploadImageRoute,
   ArSplatRoute: ArSplatRoute,
   ArAboutRoute: ArAboutRoute,
