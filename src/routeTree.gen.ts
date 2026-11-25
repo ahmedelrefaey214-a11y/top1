@@ -47,10 +47,7 @@ import { Route as AdminBlogRouteImport } from './routes/admin.blog'
 import { Route as AdminFaqsRouteImport } from './routes/admin.faqs'
 import { Route as AdminLeadsRouteImport } from './routes/admin.leads'
 import { Route as AdminLoginRouteImport } from './routes/admin.login'
-import { Route as AdminPagesRouteImport } from './routes/admin.pages'
 import { Route as AdminPortfolioRouteImport } from './routes/admin.portfolio'
-import { Route as AdminSeoRouteImport } from './routes/admin.seo'
-import { Route as AdminSeoAiRouteImport } from './routes/admin.seo-ai'
 import { Route as AdminServicesRouteImport } from './routes/admin.services'
 import { Route as AdminSettingsRouteImport } from './routes/admin.settings'
 import { Route as AdminStatsRouteImport } from './routes/admin.stats'
@@ -85,7 +82,6 @@ import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as AdminAuthorsIdRouteImport } from './routes/admin.authors.$id'
 import { Route as AdminBlogIdRouteImport } from './routes/admin.blog.$id'
 import { Route as AdminFaqsIdRouteImport } from './routes/admin.faqs.$id'
-import { Route as AdminPagesIdRouteImport } from './routes/admin.pages.$id'
 import { Route as AdminPortfolioIdRouteImport } from './routes/admin.portfolio.$id'
 import { Route as AdminServicesIdRouteImport } from './routes/admin.services.$id'
 import { Route as AdminStatsIdRouteImport } from './routes/admin.stats.$id'
@@ -301,24 +297,9 @@ const AdminLoginRoute = AdminLoginRouteImport.update({
   path: '/login',
   getParentRoute: () => AdminRoute,
 } as any)
-const AdminPagesRoute = AdminPagesRouteImport.update({
-  id: '/pages',
-  path: '/pages',
-  getParentRoute: () => AdminRoute,
-} as any)
 const AdminPortfolioRoute = AdminPortfolioRouteImport.update({
   id: '/portfolio',
   path: '/portfolio',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminSeoRoute = AdminSeoRouteImport.update({
-  id: '/seo',
-  path: '/seo',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminSeoAiRoute = AdminSeoAiRouteImport.update({
-  id: '/seo-ai',
-  path: '/seo-ai',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminServicesRoute = AdminServicesRouteImport.update({
@@ -491,11 +472,6 @@ const AdminFaqsIdRoute = AdminFaqsIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => AdminFaqsRoute,
 } as any)
-const AdminPagesIdRoute = AdminPagesIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => AdminPagesRoute,
-} as any)
 const AdminPortfolioIdRoute = AdminPortfolioIdRouteImport.update({
   id: '/$id',
   path: '/$id',
@@ -655,10 +631,7 @@ export interface FileRoutesByFullPath {
   '/admin/faqs': typeof AdminFaqsRouteWithChildren
   '/admin/leads': typeof AdminLeadsRoute
   '/admin/login': typeof AdminLoginRoute
-  '/admin/pages': typeof AdminPagesRouteWithChildren
   '/admin/portfolio': typeof AdminPortfolioRouteWithChildren
-  '/admin/seo': typeof AdminSeoRoute
-  '/admin/seo-ai': typeof AdminSeoAiRoute
   '/admin/services': typeof AdminServicesRouteWithChildren
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/stats': typeof AdminStatsRouteWithChildren
@@ -694,7 +667,6 @@ export interface FileRoutesByFullPath {
   '/admin/authors/$id': typeof AdminAuthorsIdRoute
   '/admin/blog/$id': typeof AdminBlogIdRoute
   '/admin/faqs/$id': typeof AdminFaqsIdRoute
-  '/admin/pages/$id': typeof AdminPagesIdRoute
   '/admin/portfolio/$id': typeof AdminPortfolioIdRoute
   '/admin/services/$id': typeof AdminServicesIdRoute
   '/admin/stats/$id': typeof AdminStatsIdRoute
@@ -757,10 +729,7 @@ export interface FileRoutesByTo {
   '/admin/faqs': typeof AdminFaqsRouteWithChildren
   '/admin/leads': typeof AdminLeadsRoute
   '/admin/login': typeof AdminLoginRoute
-  '/admin/pages': typeof AdminPagesRouteWithChildren
   '/admin/portfolio': typeof AdminPortfolioRouteWithChildren
-  '/admin/seo': typeof AdminSeoRoute
-  '/admin/seo-ai': typeof AdminSeoAiRoute
   '/admin/services': typeof AdminServicesRouteWithChildren
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/stats': typeof AdminStatsRouteWithChildren
@@ -796,7 +765,6 @@ export interface FileRoutesByTo {
   '/admin/authors/$id': typeof AdminAuthorsIdRoute
   '/admin/blog/$id': typeof AdminBlogIdRoute
   '/admin/faqs/$id': typeof AdminFaqsIdRoute
-  '/admin/pages/$id': typeof AdminPagesIdRoute
   '/admin/portfolio/$id': typeof AdminPortfolioIdRoute
   '/admin/services/$id': typeof AdminServicesIdRoute
   '/admin/stats/$id': typeof AdminStatsIdRoute
@@ -861,10 +829,7 @@ export interface FileRoutesById {
   '/admin/faqs': typeof AdminFaqsRouteWithChildren
   '/admin/leads': typeof AdminLeadsRoute
   '/admin/login': typeof AdminLoginRoute
-  '/admin/pages': typeof AdminPagesRouteWithChildren
   '/admin/portfolio': typeof AdminPortfolioRouteWithChildren
-  '/admin/seo': typeof AdminSeoRoute
-  '/admin/seo-ai': typeof AdminSeoAiRoute
   '/admin/services': typeof AdminServicesRouteWithChildren
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/stats': typeof AdminStatsRouteWithChildren
@@ -900,7 +865,6 @@ export interface FileRoutesById {
   '/admin/authors/$id': typeof AdminAuthorsIdRoute
   '/admin/blog/$id': typeof AdminBlogIdRoute
   '/admin/faqs/$id': typeof AdminFaqsIdRoute
-  '/admin/pages/$id': typeof AdminPagesIdRoute
   '/admin/portfolio/$id': typeof AdminPortfolioIdRoute
   '/admin/services/$id': typeof AdminServicesIdRoute
   '/admin/stats/$id': typeof AdminStatsIdRoute
@@ -966,10 +930,7 @@ export interface FileRouteTypes {
     | '/admin/faqs'
     | '/admin/leads'
     | '/admin/login'
-    | '/admin/pages'
     | '/admin/portfolio'
-    | '/admin/seo'
-    | '/admin/seo-ai'
     | '/admin/services'
     | '/admin/settings'
     | '/admin/stats'
@@ -1005,7 +966,6 @@ export interface FileRouteTypes {
     | '/admin/authors/$id'
     | '/admin/blog/$id'
     | '/admin/faqs/$id'
-    | '/admin/pages/$id'
     | '/admin/portfolio/$id'
     | '/admin/services/$id'
     | '/admin/stats/$id'
@@ -1068,10 +1028,7 @@ export interface FileRouteTypes {
     | '/admin/faqs'
     | '/admin/leads'
     | '/admin/login'
-    | '/admin/pages'
     | '/admin/portfolio'
-    | '/admin/seo'
-    | '/admin/seo-ai'
     | '/admin/services'
     | '/admin/settings'
     | '/admin/stats'
@@ -1107,7 +1064,6 @@ export interface FileRouteTypes {
     | '/admin/authors/$id'
     | '/admin/blog/$id'
     | '/admin/faqs/$id'
-    | '/admin/pages/$id'
     | '/admin/portfolio/$id'
     | '/admin/services/$id'
     | '/admin/stats/$id'
@@ -1171,10 +1127,7 @@ export interface FileRouteTypes {
     | '/admin/faqs'
     | '/admin/leads'
     | '/admin/login'
-    | '/admin/pages'
     | '/admin/portfolio'
-    | '/admin/seo'
-    | '/admin/seo-ai'
     | '/admin/services'
     | '/admin/settings'
     | '/admin/stats'
@@ -1210,7 +1163,6 @@ export interface FileRouteTypes {
     | '/admin/authors/$id'
     | '/admin/blog/$id'
     | '/admin/faqs/$id'
-    | '/admin/pages/$id'
     | '/admin/portfolio/$id'
     | '/admin/services/$id'
     | '/admin/stats/$id'
@@ -1573,32 +1525,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminLoginRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/admin/pages': {
-      id: '/admin/pages'
-      path: '/pages'
-      fullPath: '/admin/pages'
-      preLoaderRoute: typeof AdminPagesRouteImport
-      parentRoute: typeof AdminRoute
-    }
     '/admin/portfolio': {
       id: '/admin/portfolio'
       path: '/portfolio'
       fullPath: '/admin/portfolio'
       preLoaderRoute: typeof AdminPortfolioRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/seo': {
-      id: '/admin/seo'
-      path: '/seo'
-      fullPath: '/admin/seo'
-      preLoaderRoute: typeof AdminSeoRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/seo-ai': {
-      id: '/admin/seo-ai'
-      path: '/seo-ai'
-      fullPath: '/admin/seo-ai'
-      preLoaderRoute: typeof AdminSeoAiRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/services': {
@@ -1839,13 +1770,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminFaqsIdRouteImport
       parentRoute: typeof AdminFaqsRoute
     }
-    '/admin/pages/$id': {
-      id: '/admin/pages/$id'
-      path: '/$id'
-      fullPath: '/admin/pages/$id'
-      preLoaderRoute: typeof AdminPagesIdRouteImport
-      parentRoute: typeof AdminPagesRoute
-    }
     '/admin/portfolio/$id': {
       id: '/admin/portfolio/$id'
       path: '/$id'
@@ -2053,18 +1977,6 @@ const AdminFaqsRouteWithChildren = AdminFaqsRoute._addFileChildren(
   AdminFaqsRouteChildren,
 )
 
-interface AdminPagesRouteChildren {
-  AdminPagesIdRoute: typeof AdminPagesIdRoute
-}
-
-const AdminPagesRouteChildren: AdminPagesRouteChildren = {
-  AdminPagesIdRoute: AdminPagesIdRoute,
-}
-
-const AdminPagesRouteWithChildren = AdminPagesRoute._addFileChildren(
-  AdminPagesRouteChildren,
-)
-
 interface AdminPortfolioRouteChildren {
   AdminPortfolioIdRoute: typeof AdminPortfolioIdRoute
 }
@@ -2119,10 +2031,7 @@ interface AdminRouteChildren {
   AdminFaqsRoute: typeof AdminFaqsRouteWithChildren
   AdminLeadsRoute: typeof AdminLeadsRoute
   AdminLoginRoute: typeof AdminLoginRoute
-  AdminPagesRoute: typeof AdminPagesRouteWithChildren
   AdminPortfolioRoute: typeof AdminPortfolioRouteWithChildren
-  AdminSeoRoute: typeof AdminSeoRoute
-  AdminSeoAiRoute: typeof AdminSeoAiRoute
   AdminServicesRoute: typeof AdminServicesRouteWithChildren
   AdminSettingsRoute: typeof AdminSettingsRoute
   AdminStatsRoute: typeof AdminStatsRouteWithChildren
@@ -2137,10 +2046,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminFaqsRoute: AdminFaqsRouteWithChildren,
   AdminLeadsRoute: AdminLeadsRoute,
   AdminLoginRoute: AdminLoginRoute,
-  AdminPagesRoute: AdminPagesRouteWithChildren,
   AdminPortfolioRoute: AdminPortfolioRouteWithChildren,
-  AdminSeoRoute: AdminSeoRoute,
-  AdminSeoAiRoute: AdminSeoAiRoute,
   AdminServicesRoute: AdminServicesRouteWithChildren,
   AdminSettingsRoute: AdminSettingsRoute,
   AdminStatsRoute: AdminStatsRouteWithChildren,

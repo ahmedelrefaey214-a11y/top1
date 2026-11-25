@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Loader2, RefreshCw, CheckCircle2, XCircle } from "lucide-react";
-import { auth } from "@/lib/firebase/auth";
+import { requestPublishRefresh } from "@/lib/cms/admin-publish-refresh";
 import { useAuth } from "@/providers/AuthProvider";
 import { useAdminI18n } from "@/providers/LocaleProvider";
 
@@ -40,30 +40,8 @@ export function AdminPublishRefreshButton({ extraPaths = [], className = "" }: P
     setMessage("");
 
     try {
-      const user = auth.currentUser;
-      if (!user) throw new Error(a.publishRefreshMustLogin);
-      const token = await user.getIdToken();
-
-      const res = await fetch("/api/admin/publish", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          paths: "phase1",
-          extraPaths: extraPaths.filter(Boolean),
-        }),
-      });
-
-      const data = (await res.json().catch(() => ({}))) as {
-        ok?: boolean;
-        error?: string;
-        revalidated?: number;
-        failed?: number;
-      };
-
-      if (!res.ok || !data.ok) {
+      const data = await requestPublishRefresh(extraPaths, a.publishRefreshMustLogin);
+      if (!data.ok) {
         throw new Error(data.error || a.publishRefreshFail);
       }
 

@@ -2,7 +2,6 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useMemo } from "react";
 import {
   LayoutDashboard,
-  FileText,
   Briefcase,
   Image,
   BookOpen,
@@ -10,8 +9,6 @@ import {
   HelpCircle,
   Inbox,
   Settings,
-  Search,
-  Sparkles,
   LogOut,
   BarChart3,
   Wallet,
@@ -45,7 +42,6 @@ function buildNavGroups(a: AdminMessages): Array<{
     {
       label: a.content,
       items: [
-        { to: "/admin/pages", label: a.pages, icon: FileText },
         { to: "/admin/services", label: a.services, icon: Briefcase },
         { to: "/admin/portfolio", label: a.portfolio, icon: Image },
         { to: "/admin/blog", label: a.blog, icon: BookOpen },
@@ -58,8 +54,6 @@ function buildNavGroups(a: AdminMessages): Array<{
       label: a.growth,
       items: [
         { to: "/admin/stats", label: a.stats, icon: BarChart3 },
-        { to: "/admin/seo", label: a.seo, icon: Search },
-        { to: "/admin/seo-ai", label: a.seoAi, icon: Sparkles },
       ],
     },
     {

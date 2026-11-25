@@ -1,12 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
-  FileText,
   Briefcase,
   BookOpen,
   Image,
   Inbox,
   HelpCircle,
-  Search,
   MessageSquare,
   Pencil,
   Clock,
@@ -21,12 +19,10 @@ import {
   useAdminBlogPosts,
   useAdminFaqs,
   useAdminLeads,
-  useAdminPages,
   useAdminPortfolio,
   useAdminServices,
   useAdminTestimonials,
 } from "@/hooks/use-admin-cms";
-import { SEO_LANDING_PAGES } from "@/lib/seo/landing-pages";
 import type { AdminMessages } from "@/lib/i18n/admin-messages";
 import {
   localizeBlogPost,
@@ -42,18 +38,6 @@ export const Route = createFileRoute("/admin/")({
   component: AdminDashboard,
 });
 
-/** Same inventory as `/admin/pages` (static + legal + SEO landings). */
-const LISTED_SITE_PAGE_SLUGS = [
-  "home",
-  "about",
-  "contact",
-  "services",
-  "portfolio",
-  "blog",
-  "privacy",
-  "terms",
-] as const;
-
 type ActivityItem = {
   id: string;
   title: string;
@@ -64,8 +48,7 @@ type ActivityItem = {
     | "/admin/portfolio/$id"
     | "/admin/services/$id"
     | "/admin/testimonials/$id"
-    | "/admin/faqs/$id"
-    | "/admin/pages/$id";
+    | "/admin/faqs/$id";
   params: { id: string };
 };
 
@@ -97,18 +80,6 @@ function formatRelative(iso: string, a: AdminMessages, locale: Locale): string {
   }
 }
 
-function countListedSitePages(cmsPages: Array<{ id: string; slug: string }>): number {
-  const ids = new Set<string>([
-    ...LISTED_SITE_PAGE_SLUGS,
-    ...SEO_LANDING_PAGES.map((p) => p.slug),
-  ]);
-  for (const p of cmsPages) {
-    const key = (p.slug || p.id || "").trim();
-    if (key) ids.add(key);
-  }
-  return ids.size;
-}
-
 function buildRecentActivity(
   input: {
     blogPosts: WithId<BlogPost>[];
@@ -116,7 +87,6 @@ function buildRecentActivity(
     services: WithId<Service>[];
     testimonials: WithId<Testimonial>[];
     faqs: WithId<FaqItem>[];
-    cmsPages: Array<{ id: string; title: string; slug: string; updatedAt?: string }>;
   },
   a: AdminMessages,
   locale: Locale,
@@ -176,16 +146,6 @@ function buildRecentActivity(
       at: f.updatedAt || "",
       to: "/admin/faqs/$id",
       params: { id: f.id },
-    });
-  }
-  for (const p of input.cmsPages) {
-    items.push({
-      id: `page-${p.id}`,
-      title: p.title || p.slug || p.id,
-      kind: a.kindPage,
-      at: p.updatedAt || "",
-      to: "/admin/pages/$id",
-      params: { id: p.id },
     });
   }
 
@@ -270,7 +230,6 @@ function AdminDashboard() {
   const { data: testimonials = [] } = useAdminTestimonials();
   const { data: faqs = [] } = useAdminFaqs();
   const { data: leads = [] } = useAdminLeads();
-  const { data: cmsPages = [] } = useAdminPages();
 
   const publishedPosts = useMemo(
     () => blogPosts.filter((p) => p.status === "published"),
@@ -281,7 +240,6 @@ function AdminDashboard() {
     [blogPosts],
   );
   const newLeads = useMemo(() => leads.filter((l) => l.status === "new"), [leads]);
-  const pagesCount = useMemo(() => countListedSitePages(cmsPages), [cmsPages]);
 
   const recentActivity = useMemo(
     () =>
@@ -292,12 +250,11 @@ function AdminDashboard() {
           services,
           testimonials,
           faqs,
-          cmsPages,
         },
         a,
         locale,
       ),
-    [blogPosts, portfolio, services, testimonials, faqs, cmsPages, a, locale],
+    [blogPosts, portfolio, services, testimonials, faqs, a, locale],
   );
 
   const attentionItems = useMemo(
@@ -332,7 +289,6 @@ function AdminDashboard() {
       icon: Inbox,
       tone: "sky",
     },
-    { label: a.pages, value: pagesCount, hint: a.pagesHint, icon: FileText, tone: "blue" },
     {
       label: a.publishedPosts,
       value: publishedPosts.length,
@@ -353,8 +309,6 @@ function AdminDashboard() {
     { to: "/admin/blog", label: a.blog, icon: BookOpen, desc: a.qBlog },
     { to: "/admin/portfolio", label: a.portfolio, icon: Image, desc: a.qPortfolio },
     { to: "/admin/faqs", label: a.faqs, icon: HelpCircle, desc: a.qFaqs },
-    { to: "/admin/pages", label: a.pages, icon: FileText, desc: a.qPages },
-    { to: "/admin/seo", label: a.seo, icon: Search, desc: a.qSeo },
   ] as const;
 
   return (

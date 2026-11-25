@@ -23,6 +23,7 @@ import {
   DEFAULT_BLOG_CATEGORY,
   normalizeBlogCategory,
 } from "@/lib/cms/blog-categories";
+import { requestPublishRefresh } from "@/lib/cms/admin-publish-refresh";
 import { useAdminI18n } from "@/providers/LocaleProvider";
 
 export const Route = createFileRoute("/admin/blog/$id")({
@@ -86,6 +87,26 @@ function AdminBlogEdit() {
           form.status === "published" ? (form.publishedAt ?? nowIso()) : form.publishedAt,
       },
     });
+
+    // Published posts: auto-refresh public ISR cache so visitors see the new article.
+    if (form.status === "published") {
+      const extraPaths = [
+        `/ar/blog/${slug}`,
+        `/en/blog/${slug}`,
+        "/ar/blog",
+        "/en/blog",
+      ];
+      const result = await requestPublishRefresh(extraPaths, a.publishRefreshMustLogin);
+      if (result.ok) {
+        window.alert(
+          a.publishRefreshOk.replace("{n}", String(result.revalidated ?? 0)),
+        );
+      } else {
+        // Save already succeeded — don't block leaving; just report refresh failure.
+        window.alert(result.error || a.publishRefreshFail);
+      }
+    }
+
     navigate({ to: "/admin/blog" });
   }
 

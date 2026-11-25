@@ -22,7 +22,7 @@ function adminRedirect(
   extraHeaders?: HeadersInit,
 ): Response {
   const url = new URL(request.url);
-  const target = new URL("/admin/seo-ai", url.origin);
+  const target = new URL("/admin", url.origin);
   for (const [k, v] of Object.entries(params)) target.searchParams.set(k, v);
   const headers = new Headers(extraHeaders);
   headers.set("Location", target.toString());
