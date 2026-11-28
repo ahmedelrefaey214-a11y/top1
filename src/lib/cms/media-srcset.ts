@@ -35,11 +35,14 @@ export function mediaSrcSet(
   return widths.map((w) => `${mediaVariant(src, w, format)} ${w}w`).join(", ");
 }
 
-/** Widths for LCP/hero candidates (mobile full-bleed → desktop ~560px). */
-export const HERO_MEDIA_WIDTHS = [640, 800, 960, 1200] as const;
+/**
+ * Keep width sets small: each (width × format) is a separate /media Function
+ * invocation until the CDN warms. Visual quality stays the same.
+ */
+export const HERO_MEDIA_WIDTHS = [640, 960] as const;
 
 /** Widths for card images (services / portfolio tiles). */
-export const CARD_MEDIA_WIDTHS = [320, 480, 640, 960] as const;
+export const CARD_MEDIA_WIDTHS = [480, 960] as const;
 
 export const HERO_IMAGE_SIZES = "(max-width: 1024px) 100vw, 560px";
 
@@ -55,7 +58,7 @@ export function heroMediaPreloadLinks(
         rel: "preload",
         as: "image",
         type: "image/webp",
-        href: mediaVariant(heroUrl, 800, "webp"),
+        href: mediaVariant(heroUrl, 960, "webp"),
         imageSrcSet: mediaSrcSet(heroUrl, [...HERO_MEDIA_WIDTHS], "webp"),
         imageSizes: HERO_IMAGE_SIZES,
         fetchPriority: "high",

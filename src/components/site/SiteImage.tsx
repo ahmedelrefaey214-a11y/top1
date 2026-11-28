@@ -137,11 +137,7 @@ export function SiteImage({
       {src && status !== "error" ? (
         media && typeof src === "string" ? (
           <picture>
-            <source
-              type="image/avif"
-              srcSet={mediaSrcSet(src, widths, "avif")}
-              sizes={resolvedSizes}
-            />
+            {/* WebP only (+ JPEG fallback): AVIF encode is the heaviest /media CPU path. */}
             <source
               type="image/webp"
               srcSet={mediaSrcSet(src, widths, "webp")}

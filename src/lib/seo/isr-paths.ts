@@ -1,7 +1,7 @@
 import { SEO_LANDING_PAGES } from "@/lib/seo/landing-pages";
 
-/** ISR revalidate interval for phase-1 public pages (seconds). */
-export const PUBLIC_ISR_SECONDS = 600; // 10 minutes
+/** ISR revalidate interval for public pages (seconds). */
+export const PUBLIC_ISR_SECONDS = 1800; // 30 minutes
 
 /**
  * Phase-1 public paths that should be CDN/ISR cached.

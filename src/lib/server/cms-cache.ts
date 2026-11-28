@@ -5,7 +5,8 @@ type CacheEntry = {
 
 const store = new Map<string, CacheEntry>();
 
-const DEFAULT_TTL_MS = 60_000;
+/** Align in-process + CDN TTL with public ISR (10 min). */
+const DEFAULT_TTL_MS = 600_000;
 const MAX_ENTRIES = 200;
 
 function pruneExpired(now: number) {
@@ -47,8 +48,8 @@ export function cmsCacheKey(resource: string, searchParams: URLSearchParams): st
 /** CDN + browser cache headers for public CMS GET responses. */
 export function cmsCacheControlHeaders(): Record<string, string> {
   return {
-    "cache-control": "public, max-age=60, s-maxage=60, stale-while-revalidate=300",
-    "cdn-cache-control": "public, s-maxage=60, stale-while-revalidate=300",
-    "vercel-cdn-cache-control": "public, s-maxage=60, stale-while-revalidate=300",
+    "cache-control": "public, max-age=60, s-maxage=600, stale-while-revalidate=3600",
+    "cdn-cache-control": "public, s-maxage=600, stale-while-revalidate=3600",
+    "vercel-cdn-cache-control": "public, s-maxage=600, stale-while-revalidate=3600",
   };
 }

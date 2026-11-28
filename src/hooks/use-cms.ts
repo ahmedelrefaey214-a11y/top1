@@ -39,9 +39,10 @@ export const cmsKeys = {
 
 const cmsQuery = {
   retry: 1,
-  staleTime: 120_000,
-  gcTime: 10 * 60_000,
+  staleTime: 600_000,
+  gcTime: 30 * 60_000,
   refetchOnWindowFocus: false,
+  refetchOnReconnect: false,
 } as const;
 
 export function useHomeBundle() {
@@ -52,9 +53,10 @@ export function useHomeBundle() {
   )?.homeBundle;
   const query = useQuery({
     queryKey: cmsKeys.homeBundle(),
-    // Loader data renders the sections in SSR; `initialDataUpdatedAt: 0` keeps the client refetch.
+    // Prefer SSR loader data; mark it fresh so the client does NOT immediately
+    // re-hit /api/cms/home (was burning Fluid CPU on every page view).
     initialData: ssrBundle ?? undefined,
-    initialDataUpdatedAt: 0,
+    initialDataUpdatedAt: ssrBundle ? Date.now() : undefined,
     queryFn: async () => {
       const data = await cmsClient.getHomeBundle();
       const result = {

@@ -5,7 +5,7 @@ const FORMAT_ALLOW = new Set<MediaFormat>(["avif", "webp", "jpeg", "png", "origi
 
 /** In-memory transform cache (per server instance). Keyed by id+w+fm. */
 const transformCache = new Map<string, { contentType: string; bytes: Buffer; at: number }>();
-const CACHE_MAX = 48;
+const CACHE_MAX = 96;
 
 export function parseMediaTransform(requestUrl: string): {
   width?: number;

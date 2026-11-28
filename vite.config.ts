@@ -14,8 +14,8 @@ const nitroPreset =
       ? "static"
       : "vercel";
 
-/** Phase-1 ISR TTL (seconds) — 10 min fallback; on-demand via /api/revalidate. */
-const PUBLIC_ISR_SECONDS = 600;
+/** Public ISR TTL (seconds). 30 min fallback; on-demand via Publish & Refresh / blog save. */
+const PUBLIC_ISR_SECONDS = 1800;
 
 /**
  * Hybrid phase 1 (Vercel only): CDN/ISR for public locale pages.
