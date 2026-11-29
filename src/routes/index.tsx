@@ -365,19 +365,27 @@ function Portfolio() {
                 ) : (
                   <div className="portfolio-home-media aspect-[4/3] w-full max-w-full bg-accent" />
                 )}
-                <div className="portfolio-home-card-body p-5 flex items-center justify-between gap-3">
-                  <div className="min-w-0 flex-1">
-                    <h3 className="font-semibold text-[0.9375rem] group-hover:text-primary transition-colors">
-                      {name}
-                    </h3>
-                    {specialty ? (
-                      <p className="mt-0.5 text-sm font-medium text-foreground/80 line-clamp-1">
-                        {specialty}
-                      </p>
-                    ) : null}
-                    <p className="text-sm text-muted-foreground mt-0.5 truncate">{p.category}</p>
+                <div className="portfolio-home-card-body p-5 flex flex-col gap-2">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0 flex-1">
+                      <h3 className="font-semibold text-[0.9375rem] group-hover:text-primary transition-colors">
+                        {name}
+                      </h3>
+                      {specialty ? (
+                        <p className="mt-0.5 text-sm font-medium text-foreground/80 line-clamp-1">
+                          {specialty}
+                        </p>
+                      ) : null}
+                      <p className="text-sm text-muted-foreground mt-0.5 truncate">{p.category}</p>
+                    </div>
+                    <ArrowUpRight className="h-4 w-4 rtl-flip text-muted-foreground group-hover:text-primary transition-colors shrink-0" />
                   </div>
-                  <ArrowUpRight className="h-4 w-4 rtl-flip text-muted-foreground group-hover:text-primary transition-colors shrink-0" />
+                  {p.resultsSummary?.trim() ? (
+                    <p className="text-xs leading-relaxed text-foreground/85 line-clamp-2">
+                      <span className="font-semibold text-primary">{m.portfolioPage.resultLabel}: </span>
+                      {p.resultsSummary.trim()}
+                    </p>
+                  ) : null}
                 </div>
               </LocaleLink>
             </Reveal>

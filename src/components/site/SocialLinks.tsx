@@ -1,5 +1,6 @@
 import { Facebook, Instagram, Linkedin, Twitter } from "lucide-react";
 import { useSiteSettings } from "@/hooks/use-cms";
+import { SITE_SOCIAL } from "@/lib/site-social";
 import { cn } from "@/lib/utils";
 
 const ICONS = [
@@ -17,7 +18,13 @@ export function SocialLinks({
   variant?: "default" | "footer";
 }) {
   const { data: settings } = useSiteSettings();
-  const links = settings?.socialLinks ?? {};
+  const fromCms = settings?.socialLinks ?? {};
+  const links = {
+    facebook: fromCms.facebook?.trim() || SITE_SOCIAL.facebook,
+    instagram: fromCms.instagram?.trim() || SITE_SOCIAL.instagram,
+    twitter: fromCms.twitter?.trim() || SITE_SOCIAL.twitter,
+    linkedin: fromCms.linkedin?.trim() || SITE_SOCIAL.linkedin,
+  };
   const visible = ICONS.filter(({ key }) => links[key]?.trim());
 
   if (visible.length === 0) return null;

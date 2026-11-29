@@ -20,7 +20,8 @@ import type {
 } from "@/types/cms";
 import { normalizePublicSiteSettings } from "@/lib/cms/normalize-settings";
 import { normalizeBlogCategory } from "@/lib/cms/blog-categories";
-import { dedupeFaqDocs } from "@/lib/cms/faq-utils";
+import { enrichPortfolioItem } from "@/lib/cms/portfolio-enrichment";
+import { sanitizePublicFaqs } from "@/lib/cms/public-faq";
 import { sanitizeCmsHtml } from "@/lib/server/sanitize-cms-html";
 import { sanitizePublicImageUrl } from "@/lib/security/image-url";
 
@@ -190,11 +191,29 @@ export async function getServiceBySlug(slug: string): Promise<WithId<Service> | 
 }
 
 function sanitizePortfolioPublic(item: WithId<PortfolioItem>): WithId<PortfolioItem> {
-  return {
+  return enrichPortfolioItem({
     ...item,
     imageUrl: sanitizePublicImageUrl(item.imageUrl),
     ogImage: sanitizePublicImageUrl(item.ogImage) || undefined,
-  };
+  });
+}
+
+function gulfTestimonialRank(city?: string): number {
+  const c = (city || "").trim();
+  if (/دبي|أبوظبي|الرياض|جدة|الدمام|القصيم|الشارقة|Dubai|Riyadh|Jeddah|Abu\s*Dhabi/i.test(c)) {
+    return 0;
+  }
+  if (/القاهرة|المنصورة|مصر|Cairo|Mansoura|Egypt/i.test(c)) return 2;
+  return 1;
+}
+
+function sanitizeTestimonialPublic(item: WithId<Testimonial>): WithId<Testimonial> {
+  const company = (item.company || "").toLowerCase();
+  const isVee = item.id === "t-vee" || company === "vee";
+  if (isVee && /القاهرة|cairo/i.test(item.city || "")) {
+    return { ...item, city: "الرياض" };
+  }
+  return item;
 }
 
 export async function getPortfolio(): Promise<WithId<PortfolioItem>[]> {
@@ -351,12 +370,19 @@ export async function getTrendingPosts(max = 3): Promise<WithId<BlogPost>[]> {
 }
 
 export async function getTestimonials(): Promise<WithId<Testimonial>[]> {
-  return safeList(() => getPublished<Testimonial>(COLLECTIONS.testimonials));
+  const items = await safeList(() => getPublished<Testimonial>(COLLECTIONS.testimonials));
+  return items
+    .map(sanitizeTestimonialPublic)
+    .sort(
+      (a, b) =>
+        gulfTestimonialRank(a.city) - gulfTestimonialRank(b.city) ||
+        (a.order ?? 0) - (b.order ?? 0),
+    );
 }
 
 export async function getFaqs(): Promise<WithId<FaqItem>[]> {
   const items = await safeList(() => getPublished<FaqItem>(COLLECTIONS.faqs));
-  return dedupeFaqDocs(items.map(sanitizeFaqItem));
+  return sanitizePublicFaqs(items.map(sanitizeFaqItem));
 }
 
 export async function getSiteStats(): Promise<WithId<SiteStat>[]> {

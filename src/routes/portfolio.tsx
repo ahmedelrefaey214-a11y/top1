@@ -1,5 +1,5 @@
 import { createFileRoute, Outlet, useLoaderData, useRouterState, redirect } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpLeft, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpLeft, ExternalLink, Sparkles } from "lucide-react";
 import { useMemo, useState } from "react";
 import { CaseHighlightBadge, caseMetricsOf } from "@/components/site/CaseStudy";
 import { SiteImage } from "@/components/site/SiteImage";
@@ -48,16 +48,22 @@ function PortfolioCard({
   const showClient = Boolean(item.client && item.client.trim() !== name);
   const topMetric = caseMetricsOf(item)[0];
 
+  const projectUrl = item.url?.trim();
+  const resultLine = item.resultsSummary?.trim();
+
   return (
-    <LocaleLink
-      to="/portfolio/$slug"
-      params={{ slug }}
+    <div
       className={
         featured
           ? "group grid overflow-hidden rounded-2xl border border-border bg-surface shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)] hover:-translate-y-1 transition-all duration-300 lg:grid-cols-2"
           : "group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)] hover:-translate-y-1.5 transition-all duration-300"
       }
     >
+      <LocaleLink
+        to="/portfolio/$slug"
+        params={{ slug }}
+        className={featured ? "contents" : "flex flex-1 flex-col min-h-0"}
+      >
       {item.imageUrl ? (
         <div className={`relative overflow-hidden ${featured ? "lg:order-2" : ""}`}>
           <SiteImage
@@ -114,15 +120,35 @@ function PortfolioCard({
             {excerpt}
           </p>
         ) : null}
+        {resultLine ? (
+          <p className="text-sm leading-relaxed text-foreground/90">
+            <span className="font-semibold text-primary">{m.portfolioPage.resultLabel}: </span>
+            {resultLine}
+          </p>
+        ) : null}
 
-        <div className="mt-auto pt-3 border-t border-border/50">
+        <div className="mt-auto pt-3 border-t border-border/50 flex flex-wrap items-center gap-3">
           <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary">
             {m.portfolioPage.details}
             <ArrowUpLeft className="h-3.5 w-3.5 rtl-flip group-hover:-translate-x-0.5 transition-transform" />
           </span>
         </div>
       </div>
-    </LocaleLink>
+      </LocaleLink>
+      {projectUrl ? (
+        <div className={`border-t border-border/50 ${featured ? "px-6 pb-6 md:px-8 md:pb-8 lg:px-10" : "px-5 pb-5"}`}>
+          <a
+            href={projectUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-foreground/80 hover:text-primary"
+          >
+            {m.portfolioPage.visitSite}
+            <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+          </a>
+        </div>
+      ) : null}
+    </div>
   );
 }
 

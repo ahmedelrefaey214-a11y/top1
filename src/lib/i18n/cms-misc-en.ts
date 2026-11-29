@@ -15,6 +15,11 @@ export type AuthorEn = {
 };
 
 export const FAQ_EN: Record<string, FaqEn> = {
+  "faq-ai-visibility": {
+    question: "Do you help brands show up in ChatGPT and Gemini answers?",
+    answer:
+      "Yes. We build clear pages that answer real customer questions, with sound structure and schema where needed. That strengthens classic search visibility and improves the chance AI tools cite your brand as a trusted web source.",
+  },
   "faq-1783236315270": {
     question: "How long does a website take to build?",
     answer:
@@ -77,7 +82,7 @@ export const TESTIMONIAL_EN: Record<string, TestimonialEn> = {
     name: "Doaa Mohamed",
     role: "Store owner",
     company: "VEE",
-    city: "Cairo",
+    city: "Riyadh",
     quote:
       "Professional from day one through delivery. The site is fast and modern, matches the brand, and customers order more easily on mobile. Working with Top1 was outstanding.",
   },

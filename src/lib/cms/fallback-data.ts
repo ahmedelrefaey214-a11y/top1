@@ -319,20 +319,6 @@ export const FALLBACK_BLOG_POSTS: BlogPost[] = [
 
 export const FALLBACK_TESTIMONIALS: Testimonial[] = [
   {
-    id: "t-vee",
-    name: "الأستاذة دعاء محمد",
-    role: "مالكة المتجر",
-    company: "VEE",
-    city: "القاهرة",
-    quote:
-      "تعامل احترافي من أول يوم لحد التسليم. الموقع بقى سريع وعصري وبيعكس ستايل البراند، والزبائن بقوا يطلبوا أسهل من الموبايل. تجربة الشغل مع توب ون كانت فوق الممتازة.",
-    rating: 5,
-    order: 1,
-    status: "published",
-    createdAt: ts,
-    updatedAt: ts,
-  },
-  {
     id: "t-al-general",
     name: "الأستاذ محمود رضا",
     role: "مدير العمليات",
@@ -341,7 +327,21 @@ export const FALLBACK_TESTIMONIALS: Testimonial[] = [
     quote:
       "الموقع صار يوضّح الأسطول والأسعار بشكل مرتب، والحجز صار أسهل بكثير. الفريق سريع في التعديلات وفاهمين سوق دبي كويس. أنصح فيهم لأي شركة تأجير.",
     rating: 5,
-    order: 2,
+    order: 1,
+    status: "published",
+    createdAt: ts,
+    updatedAt: ts,
+  },
+  {
+    id: "t-vee",
+    name: "الأستاذة دعاء محمد",
+    role: "مالكة المتجر",
+    company: "VEE",
+    city: "الرياض",
+    quote:
+      "تعامل احترافي من أول يوم لحد التسليم. الموقع بقى سريع وعصري وبيعكس ستايل البراند، والزبائن بقوا يطلبوا أسهل من الموبايل. تجربة الشغل مع توب ون كانت فوق الممتازة.",
+    rating: 5,
+    order: 7,
     status: "published",
     createdAt: ts,
     updatedAt: ts,
@@ -433,10 +433,13 @@ export const FALLBACK_TESTIMONIALS: Testimonial[] = [
 
 export const FALLBACK_FAQS: FaqItem[] = [
   {
-    id: "faq-timeline",
-    question: "كم يستغرق تصميم موقع أو متجر إلكتروني؟",
+    id: "faq-ai-visibility",
+    question: "هل تساعدون في الظهور داخل إجابات ChatGPT وGemini؟",
     answer:
-      "الموقع التعريفي عادةً من ٢ إلى ٤ أسابيع. المتاجر الإلكترونية والمشاريع الأكبر من ٦ إلى ١٢ أسبوعاً حسب النطاق. نعمل بسبرنتات قصيرة مع تحديثات واضحة في كل مرحلة.",
+      "نعم. نبني الموقع بمحتوى واضح يجيب أسئلة العملاء، وبنية صفحات سليمة، وبيانات منظمة (Schema) حيث يلزم. هذا يقوّي ظهورك في البحث التقليدي ويزيد فرص ذكر علامتك كمصدر موثوق في أدوات الذكاء الاصطناعي التي تعتمد على الويب.",
+    questionEn: "Do you help brands show up in ChatGPT and Gemini answers?",
+    answerEn:
+      "Yes. We build clear pages that answer real customer questions, with sound structure and schema where needed. That strengthens classic search visibility and improves the chance AI tools cite your brand as a trusted web source.",
     order: 1,
     status: "published",
     createdAt: ts,

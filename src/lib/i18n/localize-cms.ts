@@ -13,6 +13,7 @@ import { CMS_PHRASE_EN, PORTFOLIO_EN, SERVICE_EN } from "@/lib/i18n/cms-en";
 import { AUTHOR_EN, FAQ_EN, STAT_EN, TESTIMONIAL_EN } from "@/lib/i18n/cms-misc-en";
 import { ALL_LANDING_EN } from "@/lib/i18n/landing-en";
 import { blogPostSlug, portfolioItemSlug } from "@/lib/cms/admin-utils";
+import { enrichPortfolioItem } from "@/lib/cms/portfolio-enrichment";
 import { serviceSlugCandidates } from "@/lib/seo/service-slug-aliases";
 import type { LandingPageContent } from "@/lib/seo/landing-pages";
 
@@ -169,61 +170,68 @@ export function localizeService<T extends Service>(item: T, locale: Locale): T {
 }
 
 export function localizePortfolio<T extends PortfolioItem>(item: T, locale: Locale): T {
-  const imageUrl = pickLocaleImage(item.imageUrl, item.imageUrlEn, locale) ?? item.imageUrl;
-  if (locale !== "en") return { ...item, imageUrl };
+  const base = enrichPortfolioItem(item);
+  const imageUrl = pickLocaleImage(base.imageUrl, base.imageUrlEn, locale) ?? base.imageUrl;
+  if (locale !== "en") {
+    return {
+      ...base,
+      imageUrl,
+    };
+  }
 
-  const slug = portfolioItemSlug(item).trim().toLowerCase();
-  const overlay = PORTFOLIO_EN[slug] ?? PORTFOLIO_EN[item.id];
+  const slug = portfolioItemSlug(base).trim().toLowerCase();
+  const overlay = PORTFOLIO_EN[slug] ?? PORTFOLIO_EN[base.id];
 
   return {
-    ...item,
+    ...base,
     imageUrl,
     title:
-      pickLocaleText(item.title, item.titleEn, locale) ||
+      pickLocaleText(base.title, base.titleEn, locale) ||
       overlay?.title ||
-      item.title
+      base.title
         .split("\n")
         .map((line) => localizePhrase(line, locale))
         .join("\n"),
     category:
-      pickLocaleText(item.category, item.categoryEn, locale) ||
+      pickLocaleText(base.category, base.categoryEn, locale) ||
       overlay?.category ||
-      localizePhrase(item.category, locale),
+      localizePhrase(base.category, locale),
     description:
-      pickLocaleText(item.description, item.descriptionEn, locale) ||
+      pickLocaleText(base.description, base.descriptionEn, locale) ||
       overlay?.description ||
-      item.description,
+      base.description,
     client:
-      pickLocaleText(item.client, item.clientEn, locale) || overlay?.client || item.client,
+      pickLocaleText(base.client, base.clientEn, locale) || overlay?.client || base.client,
     tags:
-      pickLocaleList(item.tags, item.tagsEn, locale) ||
+      pickLocaleList(base.tags, base.tagsEn, locale) ||
       (overlay?.tags.length ? overlay.tags : undefined) ||
-      localizeList(item.tags, locale) ||
-      item.tags,
+      localizeList(base.tags, locale) ||
+      base.tags,
     challenge:
-      pickLocaleText(item.challenge, item.challengeEn, locale) ||
+      pickLocaleText(base.challenge, base.challengeEn, locale) ||
       overlay?.challenge ||
-      item.challenge,
+      base.challenge,
     solution:
-      pickLocaleText(item.solution, item.solutionEn, locale) ||
+      pickLocaleText(base.solution, base.solutionEn, locale) ||
       overlay?.solution ||
-      item.solution,
+      base.solution,
     servicesProvided:
-      pickLocaleList(item.servicesProvided, item.servicesProvidedEn, locale) ||
+      pickLocaleList(base.servicesProvided, base.servicesProvidedEn, locale) ||
       overlay?.servicesProvided ||
-      localizeList(item.servicesProvided, locale),
+      localizeList(base.servicesProvided, locale),
     resultsSummary:
-      pickLocaleText(item.resultsSummary, item.resultsSummaryEn, locale) ||
+      pickLocaleText(base.resultsSummary, base.resultsSummaryEn, locale) ||
       overlay?.resultsSummary ||
-      item.resultsSummary,
-    caseMetrics: item.caseMetrics?.map((metric) => ({
+      base.resultsSummary,
+    url: base.url?.trim() || undefined,
+    caseMetrics: base.caseMetrics?.map((metric) => ({
       ...metric,
       label: pickLocaleText(metric.label, metric.labelEn, locale) || metric.label,
     })),
-    caseDuration: pickLocaleText(item.caseDuration, item.caseDurationEn, locale) || item.caseDuration,
-    metaTitle: pickLocaleText(item.metaTitle, item.metaTitleEn, locale) || item.metaTitle,
+    caseDuration: pickLocaleText(base.caseDuration, base.caseDurationEn, locale) || base.caseDuration,
+    metaTitle: pickLocaleText(base.metaTitle, base.metaTitleEn, locale) || base.metaTitle,
     metaDescription:
-      pickLocaleText(item.metaDescription, item.metaDescriptionEn, locale) || item.metaDescription,
+      pickLocaleText(base.metaDescription, base.metaDescriptionEn, locale) || base.metaDescription,
   };
 }
 

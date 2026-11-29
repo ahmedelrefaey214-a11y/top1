@@ -9,6 +9,7 @@ import {
   SITE_WHATSAPP_NUMBER,
 } from "@/lib/site-config";
 import { sanitizePublicImageUrl } from "@/lib/security/image-url";
+import { SITE_SOCIAL } from "@/lib/site-social";
 
 const STALE_PHONE_FRAGMENTS = ["537309257"];
 
@@ -110,6 +111,14 @@ export function normalizePublicSiteSettings(
       ? DEFAULT_ROBOTS_TXT
       : ensureCrawlBlocksInRobots(robotsRaw);
 
+  const social = raw.socialLinks ?? {};
+  const socialLinks = {
+    facebook: social.facebook?.trim() || SITE_SOCIAL.facebook,
+    instagram: social.instagram?.trim() || SITE_SOCIAL.instagram,
+    twitter: social.twitter?.trim() || SITE_SOCIAL.twitter,
+    linkedin: social.linkedin?.trim() || SITE_SOCIAL.linkedin,
+  };
+
   return {
     ...raw,
     logoUrl: SITE_LOGO_URL,
@@ -121,6 +130,7 @@ export function normalizePublicSiteSettings(
     contactEmail: raw.contactEmail?.trim() || SITE_CONTACT_EMAIL,
     address: needsDualMarketAddress(raw.address) ? SITE_ADDRESS : raw.address.trim(),
     robotsTxt,
+    socialLinks,
     heroImageUrl: sanitizePublicImageUrl(raw.heroImageUrl),
     heroImageUrlEn: sanitizePublicImageUrl(raw.heroImageUrlEn),
   };
