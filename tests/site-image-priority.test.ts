@@ -8,14 +8,14 @@ describe("media-srcset helpers", () => {
     assert.equal(isMediaPath("/logo.png"), false);
   });
 
-  it("builds width+format variants", () => {
+  it("falls back to original /media path without runtime transforms", () => {
     assert.equal(
       mediaVariant("/media/933e529c65864032983cda", 800, "webp"),
-      "/media/933e529c65864032983cda?w=800&fm=webp",
+      "/media/933e529c65864032983cda",
     );
-    assert.match(
+    assert.equal(
       mediaSrcSet("/media/abc", [640, 800], "avif"),
-      /w=640&fm=avif 640w.*w=800&fm=avif 800w/,
+      "/media/abc 640w, /media/abc 800w",
     );
   });
 });

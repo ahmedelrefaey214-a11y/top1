@@ -8,7 +8,9 @@
   },
   "scripts": {
     "dev": "vite dev",
-    "build": "vite build",
+    "prebuild:media": "node scripts/prebuild-media.mjs",
+    "report:build": "node scripts/report-build.mjs",
+    "build": "node scripts/prebuild-media.mjs && vite build",
     "build:hostinger": "node scripts/build-hostinger.mjs",
     "start:hostinger": "node .output/server/index.mjs",
     "preview:hostinger": "node .output/server/index.mjs",

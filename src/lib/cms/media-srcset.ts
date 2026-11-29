@@ -1,4 +1,6 @@
-/** Build responsive /media/ URLs for width + format query transforms. */
+/** Build responsive image URLs — prefer build-time /optimized-media, else original /media. */
+
+import { optimizedMediaUrl } from "@/lib/cms/optimized-media";
 
 const MEDIA_PATH = /^\/media\/[a-zA-Z0-9_-]+$/;
 
@@ -22,9 +24,20 @@ export function mediaPathOnly(src: string): string {
   }
 }
 
+/**
+ * Prefer prebuilt static WebP/JPEG under /optimized-media.
+ * Fall back to original /media/{id} (no runtime sharp / query transforms).
+ */
 export function mediaVariant(src: string, width: number, format: "avif" | "webp" | "jpeg"): string {
   const path = mediaPathOnly(src);
-  return `${path}?w=${width}&fm=${format}`;
+  if (format === "avif") {
+    // AVIF is not prebuilt (CPU-heavy); use WebP static or original.
+    return optimizedMediaUrl(src, width, "webp") ?? path;
+  }
+  if (format === "webp" || format === "jpeg") {
+    return optimizedMediaUrl(src, width, format) ?? path;
+  }
+  return path;
 }
 
 export function mediaSrcSet(
