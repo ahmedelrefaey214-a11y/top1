@@ -6,6 +6,7 @@ import { Reveal } from "@/components/site/Reveal";
 import { SiteImage } from "@/components/site/SiteImage";
 import { CaseMetricCard, caseMetricsOf } from "@/components/site/CaseStudy";
 import { useHomeBundle } from "@/hooks/use-cms";
+import { FALLBACK_SITE_STATS } from "@/lib/cms/fallback-data";
 import { statIcon } from "@/lib/stat-icons";
 import { flattenTitle, portfolioItemSlug, splitDisplayTitle } from "@/lib/cms/admin-utils";
 import { serviceIcon } from "@/lib/cms/icons";
@@ -450,20 +451,29 @@ function CaseStudies() {
 
 function Stats() {
   const { data: home } = useHomeBundle();
-  const items = home?.stats ?? [];
+  const { locale } = useLocale();
+  const cmsItems = home?.stats ?? [];
+  // One lonely tile in a multi-column grid looks "stuck"/broken — pad from fallback.
+  const items =
+    cmsItems.length >= 2
+      ? cmsItems
+      : FALLBACK_SITE_STATS.map((s) => ({
+          ...s,
+          label: locale === "en" && s.labelEn ? s.labelEn : s.label,
+        }));
   if (items.length === 0) return null;
 
   return (
     <section className="section tone-deep">
       <div className="container-page">
         <div className="stats-band">
-          <div className="stats-band-grid">
+          <div className="stats-band-grid" data-count={Math.min(items.length, 4)}>
             {items.map((s) => {
               const Icon = statIcon(s.icon);
               return (
                 <div key={s.id} className="stats-band-item">
                   <span className="stats-band-icon">
-                    <Icon className="h-5 w-5" />
+                    <Icon className="h-5 w-5" aria-hidden />
                   </span>
                   <div className="stats-band-value">{s.value}</div>
                   <div className="stats-band-label">{s.label}</div>

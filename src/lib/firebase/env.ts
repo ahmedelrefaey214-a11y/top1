@@ -10,7 +10,13 @@ export type FirebasePublicConfig = {
 
 function readEnv(key: string): string {
   if (typeof process !== "undefined" && process.env?.[key]) {
-    return process.env[key]!;
+    return String(process.env[key] ?? "");
+  }
+
+  // Server/runtime often sets unprefixed FIREBASE_* (without VITE_).
+  if (typeof process !== "undefined" && key.startsWith("VITE_")) {
+    const bare = key.slice("VITE_".length);
+    if (process.env?.[bare]) return String(process.env[bare] ?? "");
   }
 
   // Static access — Vite only inlines these; dynamic import.meta.env[key] stays empty on SSR.
