@@ -24,6 +24,7 @@ import { enrichPortfolioItem } from "@/lib/cms/portfolio-enrichment";
 import { sanitizePublicFaqs } from "@/lib/cms/public-faq";
 import { sanitizeCmsHtml } from "@/lib/server/sanitize-cms-html";
 import { sanitizePublicImageUrl } from "@/lib/security/image-url";
+import { resolveServiceImageUrl } from "@/lib/site-images";
 
 const READ_MS = getReadTimeoutMs();
 
@@ -141,10 +142,12 @@ export async function getPageById(id: string): Promise<WithId<CmsPage> | null> {
 }
 
 function sanitizeServicePublic(service: WithId<Service>): WithId<Service> {
+  const brandImage = resolveServiceImageUrl(service.slug, service.imageUrl);
   const withImages: WithId<Service> = {
     ...service,
-    imageUrl: sanitizePublicImageUrl(service.imageUrl) || undefined,
-    ogImage: sanitizePublicImageUrl(service.ogImage) || undefined,
+    imageUrl: brandImage || sanitizePublicImageUrl(service.imageUrl) || undefined,
+    imageUrlEn: brandImage || sanitizePublicImageUrl(service.imageUrlEn) || undefined,
+    ogImage: sanitizePublicImageUrl(service.ogImage) || brandImage || undefined,
   };
   const hasHtml = (value?: string) => !!value && /<[a-z][\s\S]*>/i.test(value);
   return {
