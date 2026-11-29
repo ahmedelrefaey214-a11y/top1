@@ -10,7 +10,8 @@ export const Route = createFileRoute("/sitemap.xml")({
       GET: async () => {
         const headers = {
           "Content-Type": "application/xml; charset=utf-8",
-          "Cache-Control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400",
+          // Align with CONTENT_ISR (~6h); Publish & Refresh purges via /sitemap.xml ISR.
+          "Cache-Control": "public, max-age=60, s-maxage=21600, stale-while-revalidate=86400",
         };
         try {
           const data = await loadSitemapEntriesFn();

@@ -53,19 +53,51 @@ const report = {
     : null,
 };
 
-// Nitro/Vercel route hints from vite.config (parsed lightly)
+// Nitro/Vercel route hints from vite.config + built nitro.json when present
 const vitePath = resolve(ROOT, "vite.config.ts");
-let routeHints = { isr: [], dynamic: [] };
+let routeHints = { contentIsr: [], longIsr: [], dynamic: [], byExpiration: {} };
 if (existsSync(vitePath)) {
   const text = readFileSync(vitePath, "utf8");
   for (const m of text.matchAll(/"(\/[^"]+)"\s*:\s*\{\s*isr:\s*false/g)) {
     routeHints.dynamic.push(m[1]);
   }
-  for (const m of text.matchAll(/"(\/[^"]+)"\s*:\s*\{\s*isr:\s*\{\s*expiration/g)) {
-    routeHints.isr.push(m[1]);
+  // contentIsr / longIsr variable references in vite.config
+  for (const m of text.matchAll(/"(\/[^"]+)"\s*:\s*\{\s*isr:\s*contentIsr\s*\}/g)) {
+    routeHints.contentIsr.push(m[1]);
+  }
+  for (const m of text.matchAll(/"(\/[^"]+)"\s*:\s*\{\s*isr:\s*longIsr\s*\}/g)) {
+    routeHints.longIsr.push(m[1]);
+  }
+}
+const nitroJson = resolve(ROOT, ".vercel", "output", "nitro.json");
+if (existsSync(nitroJson)) {
+  try {
+    const nitro = JSON.parse(readFileSync(nitroJson, "utf8"));
+    const rules = nitro?.config?.routeRules || nitro?.routeRules || {};
+    for (const [route, rule] of Object.entries(rules)) {
+      if (!rule || typeof rule !== "object") continue;
+      if (rule.isr === false) {
+        if (!routeHints.dynamic.includes(route)) routeHints.dynamic.push(route);
+        continue;
+      }
+      const exp =
+        typeof rule.isr === "object" && rule.isr && "expiration" in rule.isr
+          ? rule.isr.expiration
+          : typeof rule.isr === "number"
+            ? rule.isr
+            : null;
+      if (exp != null) {
+        const key = String(exp);
+        routeHints.byExpiration[key] = routeHints.byExpiration[key] || [];
+        routeHints.byExpiration[key].push(route);
+      }
+    }
+  } catch {
+    /* ignore */
   }
 }
 report.routeHints = routeHints;
+report.isrTtlSeconds = { content: 21600, long: 86400 };
 
 const manifestPath = resolve(optMedia, "manifest.json");
 if (existsSync(manifestPath)) {
@@ -92,5 +124,9 @@ if (report.optimizedMediaManifest) {
     `manifest ids: ${report.optimizedMediaManifest.count} @ widths ${report.optimizedMediaManifest.widths}`,
   );
 }
-console.log(`ISR route patterns: ${routeHints.isr.join(", ") || "(none)"}`);
+console.log(`Content ISR (~6h) patterns: ${routeHints.contentIsr.join(", ") || "(none)"}`);
+console.log(`Long ISR (~1d) patterns: ${routeHints.longIsr.join(", ") || "(none)"}`);
 console.log(`Dynamic route patterns: ${routeHints.dynamic.join(", ") || "(none)"}`);
+if (Object.keys(routeHints.byExpiration).length) {
+  console.log("Built routeRules by expiration:", JSON.stringify(routeHints.byExpiration));
+}

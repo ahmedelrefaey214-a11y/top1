@@ -5,6 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 import tsConfigPaths from "vite-tsconfig-paths";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import { nitro } from "nitro/vite";
+import { CONTENT_ISR_SECONDS, LONG_ISR_SECONDS } from "./src/lib/seo/isr-ttl";
 
 const deployTarget = process.env.DEPLOY_TARGET?.trim().toLowerCase();
 const nitroPreset =
@@ -14,13 +15,15 @@ const nitroPreset =
       ? "static"
       : "vercel";
 
-/** Public ISR TTL (seconds). 30 min fallback; on-demand via Publish & Refresh / blog save. */
-const PUBLIC_ISR_SECONDS = 1800;
+const contentIsr = { expiration: CONTENT_ISR_SECONDS, allowQuery: [] as string[] };
+const longIsr = { expiration: LONG_ISR_SECONDS, allowQuery: [] as string[] };
 
 /**
- * Hybrid phase 1 (Vercel only): CDN/ISR for public locale pages.
- * More specific `isr: false` rules win for admin/api/media/contact.
- * `allowQuery: []` avoids fragmenting cache on utm_* etc.
+ * Hybrid ISR (Vercel only).
+ * More specific rules win over `/ar/**` and `/en/**` catch-alls.
+ * - Content (~6h): home, services, portfolio, blog, contact, sitemap
+ * - Long (~1d): about, privacy, terms + SEO landings (via catch-all)
+ * - Dynamic: admin, api, media — form POST stays on /api/leads
  */
 const hybridRouteRules =
   nitroPreset === "vercel"
@@ -28,24 +31,38 @@ const hybridRouteRules =
         "/admin/**": { isr: false },
         "/api/**": { isr: false },
         "/media/**": { isr: false },
-        "/ar/contact": { isr: false },
-        "/en/contact": { isr: false },
-        "/ar/contact/**": { isr: false },
-        "/en/contact/**": { isr: false },
-        "/contact": { isr: false },
-        "/ar": { isr: { expiration: PUBLIC_ISR_SECONDS, allowQuery: [] } },
-        "/en": { isr: { expiration: PUBLIC_ISR_SECONDS, allowQuery: [] } },
-        "/ar/services": { isr: { expiration: PUBLIC_ISR_SECONDS, allowQuery: [] } },
-        "/en/services": { isr: { expiration: PUBLIC_ISR_SECONDS, allowQuery: [] } },
-        "/ar/services/**": { isr: { expiration: PUBLIC_ISR_SECONDS, allowQuery: [] } },
-        "/en/services/**": { isr: { expiration: PUBLIC_ISR_SECONDS, allowQuery: [] } },
-        "/ar/blog": { isr: { expiration: PUBLIC_ISR_SECONDS, allowQuery: [] } },
-        "/en/blog": { isr: { expiration: PUBLIC_ISR_SECONDS, allowQuery: [] } },
-        "/ar/blog/**": { isr: { expiration: PUBLIC_ISR_SECONDS, allowQuery: [] } },
-        "/en/blog/**": { isr: { expiration: PUBLIC_ISR_SECONDS, allowQuery: [] } },
-        // SEO landings + remaining public pages under /ar|/en (except contact above)
-        "/ar/**": { isr: { expiration: PUBLIC_ISR_SECONDS, allowQuery: [] } },
-        "/en/**": { isr: { expiration: PUBLIC_ISR_SECONDS, allowQuery: [] } },
+
+        "/ar": { isr: contentIsr },
+        "/en": { isr: contentIsr },
+        "/ar/services": { isr: contentIsr },
+        "/en/services": { isr: contentIsr },
+        "/ar/services/**": { isr: contentIsr },
+        "/en/services/**": { isr: contentIsr },
+        "/ar/portfolio": { isr: contentIsr },
+        "/en/portfolio": { isr: contentIsr },
+        "/ar/portfolio/**": { isr: contentIsr },
+        "/en/portfolio/**": { isr: contentIsr },
+        "/ar/blog": { isr: contentIsr },
+        "/en/blog": { isr: contentIsr },
+        "/ar/blog/**": { isr: contentIsr },
+        "/en/blog/**": { isr: contentIsr },
+        "/ar/contact": { isr: contentIsr },
+        "/en/contact": { isr: contentIsr },
+        "/ar/contact/**": { isr: contentIsr },
+        "/en/contact/**": { isr: contentIsr },
+        "/contact": { isr: contentIsr },
+        "/sitemap.xml": { isr: contentIsr },
+
+        "/ar/about": { isr: longIsr },
+        "/en/about": { isr: longIsr },
+        "/ar/privacy": { isr: longIsr },
+        "/en/privacy": { isr: longIsr },
+        "/ar/terms": { isr: longIsr },
+        "/en/terms": { isr: longIsr },
+
+        // SEO landings + authors + any other public locale pages
+        "/ar/**": { isr: longIsr },
+        "/en/**": { isr: longIsr },
       }
     : {};
 

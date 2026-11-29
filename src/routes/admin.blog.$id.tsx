@@ -24,6 +24,7 @@ import {
   normalizeBlogCategory,
 } from "@/lib/cms/blog-categories";
 import { requestPublishRefresh } from "@/lib/cms/admin-publish-refresh";
+import { blogPublishExtraPaths } from "@/lib/seo/isr-paths";
 import { useAdminI18n } from "@/providers/LocaleProvider";
 
 export const Route = createFileRoute("/admin/blog/$id")({
@@ -90,12 +91,7 @@ function AdminBlogEdit() {
 
     // Published posts: auto-refresh public ISR cache so visitors see the new article.
     if (form.status === "published") {
-      const extraPaths = [
-        `/ar/blog/${slug}`,
-        `/en/blog/${slug}`,
-        "/ar/blog",
-        "/en/blog",
-      ];
+      const extraPaths = blogPublishExtraPaths(slug);
       const result = await requestPublishRefresh(extraPaths, a.publishRefreshMustLogin);
       if (result.ok) {
         window.alert(
@@ -111,9 +107,7 @@ function AdminBlogEdit() {
   }
 
   const postSlug = (form.slug || (!isNew ? id : "")).trim();
-  const postPaths = postSlug
-    ? [`/ar/blog/${postSlug}`, `/en/blog/${postSlug}`, "/ar/blog", "/en/blog"]
-    : [];
+  const postPaths = blogPublishExtraPaths(postSlug);
 
   return (
     <div className="mx-auto max-w-3xl">
