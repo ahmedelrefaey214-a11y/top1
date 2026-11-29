@@ -31,10 +31,15 @@ dist-ssr
 .wrangler/
 .dev.vars
 
+# Local Lighthouse dumps (never commit)
+.lighthouse*.json
+.lighthouse-*
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
 .idea
+.cursor/
 .DS_Store
 *.suo
 *.ntvs*
