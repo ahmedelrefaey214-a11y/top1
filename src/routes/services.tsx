@@ -67,6 +67,8 @@ function ServiceCard({
           src={imageSrc}
           alt={t(m.servicesPage.imageAlt, { title: service.title, name: SITE_NAME })}
           overlay
+          loading={featured ? "eager" : "lazy"}
+          fetchPriority={featured ? "high" : "auto"}
           width={featured ? 1200 : 640}
           height={featured ? 800 : 380}
           sizes={

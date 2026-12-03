@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import { LocaleLink } from "@/components/site/LocaleLink";
 import { ArrowRight, ArrowUp, Mail, MapPin, Sparkles } from "lucide-react";
 import { SiteLogo } from "@/components/site/SiteLogo";
@@ -121,14 +120,7 @@ export function SiteFooter() {
 
         <div className="ft-bottom">
           <p className="ft-copy">
-            <Link
-              to="/admin/login"
-              rel="nofollow"
-              className="ft-copy-mark"
-              aria-label={m.footer.adminAria}
-            >
-              ©
-            </Link>{" "}
+            <span className="ft-copy-mark">©</span>{" "}
             {new Date().getFullYear()} {siteName}. {m.footer.rights}
           </p>
           <nav className="ft-legal" aria-label={m.footer.legalNav}>

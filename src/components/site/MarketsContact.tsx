@@ -1,6 +1,6 @@
 import { SITE_CONTACT_PHONE, SITE_CONTACT_PHONE_SA } from "@/lib/site-config";
 import { formatSaPhoneIntl, formatUaePhoneIntl, telHref } from "@/lib/phone";
-import { useT } from "@/providers/LocaleProvider";
+import { useLocale, useT } from "@/providers/LocaleProvider";
 
 type Variant = "contact" | "footer";
 
@@ -20,6 +20,7 @@ function MarketFlag({
   className?: string;
   eager?: boolean;
 }) {
+  const { m, t } = useLocale();
   const src = code === "sa" ? "/flags/sa.png" : "/flags/ae.svg";
   return (
     <img
@@ -27,7 +28,7 @@ function MarketFlag({
       src={src}
       width={36}
       height={24}
-      alt=""
+      alt={t(m.common.flagAlt, { name: code === "sa" ? m.common.saudi : m.common.uae })}
       decoding="async"
       loading={eager ? "eager" : "lazy"}
     />

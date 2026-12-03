@@ -43,7 +43,7 @@ export function TrustAuthoritySections() {
                       {author.avatarUrl && !author.avatarUrl.startsWith("data:") ? (
                         <img
                           src={author.avatarUrl}
-                          alt=""
+                          alt={author.name}
                           width={48}
                           height={48}
                           className="h-12 w-12 rounded-full object-cover ring-2 ring-primary/15"

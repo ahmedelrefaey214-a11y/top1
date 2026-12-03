@@ -74,6 +74,8 @@ function PortfolioCard({
               name: SITE_NAME,
             })}
             overlay
+            loading={featured ? "eager" : "lazy"}
+            fetchPriority={featured ? "high" : "auto"}
             width={featured ? 1200 : 800}
             height={featured ? 800 : 600}
             sizes={featured ? "(max-width: 1024px) 100vw, 50vw" : "(max-width: 768px) 100vw, 33vw"}
@@ -97,8 +99,8 @@ function PortfolioCard({
         </div>
       )}
 
-      <div className={`flex flex-1 flex-col justify-center ${featured ? "p-6 md:p-8 lg:p-10 gap-3" : "p-5 gap-2.5"}`}>
-        <div className="flex items-center justify-between gap-3">
+      <div className={`flex flex-1 flex-col items-center text-center justify-center ${featured ? "p-6 md:p-8 lg:p-10 gap-3" : "p-5 gap-2.5"}`}>
+        <div className="flex items-center justify-center gap-3">
           {showClient ? (
             <p className="text-xs font-medium text-muted-foreground">{t(m.portfolioPage.client, { name: item.client })}</p>
           ) : (
@@ -109,7 +111,7 @@ function PortfolioCard({
           </span>
         </div>
 
-        <h2 className={`font-bold leading-snug group-hover:text-primary transition-colors ${featured ? "text-xl md:text-2xl" : "text-base"}`}>
+        <h2 className={`font-bold leading-snug bg-gradient-to-l from-primary via-primary/85 to-primary/60 bg-clip-text text-transparent ${featured ? "text-xl md:text-2xl" : "text-base"}`}>
           {name}
         </h2>
         {specialty ? (
@@ -127,24 +129,24 @@ function PortfolioCard({
           </p>
         ) : null}
 
-        <div className="mt-auto pt-3 border-t border-border/50 flex flex-wrap items-center gap-3">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary">
+        <div className="mt-auto w-full pt-4 border-t border-border/50 flex flex-wrap items-center justify-center gap-2.5">
+          <span className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-md shadow-primary/25 transition-all duration-300 group-hover:bg-primary/90 group-hover:shadow-lg group-hover:shadow-primary/30">
             {m.portfolioPage.details}
-            <ArrowUpLeft className="h-3.5 w-3.5 rtl-flip group-hover:-translate-x-0.5 transition-transform" />
+            <ArrowUpLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
           </span>
         </div>
       </div>
       </LocaleLink>
       {projectUrl ? (
-        <div className={`border-t border-border/50 ${featured ? "px-6 pb-6 md:px-8 md:pb-8 lg:px-10" : "px-5 pb-5"}`}>
+        <div className={`flex justify-center pt-3 ${featured ? "px-6 pb-6 md:px-8 md:pb-8 lg:px-10" : "px-5 pb-5"}`}>
           <a
             href={projectUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-foreground/80 hover:text-primary"
+            className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-background/60 px-5 py-2.5 text-sm font-semibold text-foreground/80 shadow-sm transition-all duration-300 hover:border-primary/40 hover:bg-primary/5 hover:text-primary hover:shadow-md"
           >
             {m.portfolioPage.visitSite}
-            <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+            <ExternalLink className="h-4 w-4" aria-hidden />
           </a>
         </div>
       ) : null}

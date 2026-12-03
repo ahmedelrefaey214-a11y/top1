@@ -224,12 +224,21 @@ function buildAttentionItems(
 function AdminDashboard() {
   const { user } = useAuth();
   const { a, t, locale } = useAdminI18n();
-  const { data: blogPosts = [] } = useAdminBlogPosts();
-  const { data: services = [] } = useAdminServices();
-  const { data: portfolio = [] } = useAdminPortfolio();
-  const { data: testimonials = [] } = useAdminTestimonials();
-  const { data: faqs = [] } = useAdminFaqs();
-  const { data: leads = [] } = useAdminLeads();
+  const blogQ = useAdminBlogPosts();
+  const servicesQ = useAdminServices();
+  const portfolioQ = useAdminPortfolio();
+  const testimonialsQ = useAdminTestimonials();
+  const faqsQ = useAdminFaqs();
+  const leadsQ = useAdminLeads();
+  const { data: blogPosts = [] } = blogQ;
+  const { data: services = [] } = servicesQ;
+  const { data: portfolio = [] } = portfolioQ;
+  const { data: testimonials = [] } = testimonialsQ;
+  const { data: faqs = [] } = faqsQ;
+  const { data: leads = [] } = leadsQ;
+  const allQueries = [blogQ, servicesQ, portfolioQ, testimonialsQ, faqsQ, leadsQ];
+  const anyLoading = allQueries.some((q) => q.isLoading);
+  const anyError = allQueries.some((q) => q.isError);
 
   const publishedPosts = useMemo(
     () => blogPosts.filter((p) => p.status === "published"),
@@ -330,6 +339,16 @@ function AdminDashboard() {
         <AdminPublishRefreshButton />
       </div>
 
+      {anyError && (
+        <p
+          role="alert"
+          className="mb-4 flex items-start gap-2 rounded-[var(--admin-radius)] border border-[color-mix(in_srgb,var(--admin-warning)_35%,var(--admin-border))] bg-[color-mix(in_srgb,var(--admin-warning)_8%,var(--admin-surface))] px-4 py-3 text-sm font-medium text-[var(--admin-text)]"
+        >
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--admin-warning)]" aria-hidden />
+          {a.statsLoadError}
+        </p>
+      )}
+
       <div className="mb-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map(({ label, value, hint, icon: Icon, tone }) => (
           <div key={label} className="admin-card admin-kpi p-4 sm:p-5" data-tone={tone}>
@@ -340,7 +359,7 @@ function AdminDashboard() {
               </span>
             </div>
             <div className="mt-3 text-2xl font-bold tabular-nums text-[var(--admin-text)]">
-              {value}
+              {anyLoading ? "…" : value}
             </div>
             {hint ? (
               <p className="mt-1 text-[11px] text-[var(--admin-muted)]">{hint}</p>

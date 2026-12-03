@@ -21,7 +21,8 @@ import type {
 } from "@/types/cms";
 
 /** مهلة قراءة/كتابة لوحة التحكم */
-const ADMIN_READ_MS = 8000;
+// blog_posts can have 100+ docs — an 8s budget was too tight on slow links.
+const ADMIN_READ_MS = 20000;
 const ADMIN_WRITE_MS = 12000;
 
 let adminFirestoreUnavailable = false;
@@ -158,6 +159,8 @@ async function listCollection<T>(
     });
     return items;
   } catch (err) {
+    // Visible in console — dashboard previously showed a misleading 0 with no clue.
+    console.error(`[admin] listCollection(${collectionName}) failed`, err);
     markFirestoreUnavailable(err);
     return [];
   }
@@ -280,11 +283,16 @@ export const listAdminBlogPosts = async () => {
     const category = normalizeBlogCategory(post.category);
     if (post.category !== category) {
       const { id, ...rest } = post;
-      await saveAdminDoc(COLLECTIONS.blogPosts, id, {
-        ...rest,
-        category,
-        updatedAt: nowIso(),
-      });
+      // Best-effort normalization — one failed write must not zero the whole list.
+      try {
+        await saveAdminDoc(COLLECTIONS.blogPosts, id, {
+          ...rest,
+          category,
+          updatedAt: nowIso(),
+        });
+      } catch (err) {
+        console.warn(`[admin] category normalize failed for ${id}`, err);
+      }
     }
     normalized.push({ ...post, category });
   }
