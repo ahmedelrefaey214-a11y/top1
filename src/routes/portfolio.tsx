@@ -11,7 +11,6 @@ import { InternalLinksBlock } from "@/components/seo/InternalLinksBlock";
 import { usePortfolio } from "@/hooks/use-cms";
 import { flattenTitle, portfolioItemSlug, splitDisplayTitle } from "@/lib/cms/admin-utils";
 import { portfolioPageInternalLinks } from "@/lib/seo/internal-links";
-import { plainTextFromCms } from "@/lib/seo/blog-utils";
 import { SITE_NAME } from "@/lib/site-config";
 import { loadPortfolioRouteSeoFn } from "@/lib/seo/cms-seo.functions";
 import { buildPortfolioListingHead } from "@/lib/seo/static-page-head";
@@ -26,30 +25,20 @@ export const Route = createFileRoute("/portfolio")({
   },
 });
 
-function projectExcerpt(description: string, max = 140) {
-  const text = plainTextFromCms(description);
-  if (text.length <= max) return text;
-  return `${text.slice(0, max).trim()}…`;
-}
-
 function PortfolioCard({
   item,
-  index,
   featured = false,
 }: {
   item: WithId<PortfolioItem>;
   index: number;
   featured?: boolean;
 }) {
-  const { m, t } = useLocale();
+  const { m, t, locale } = useLocale();
   const slug = portfolioItemSlug(item);
   const { name, specialty } = splitDisplayTitle(item.title);
-  const excerpt = projectExcerpt(item.description, featured ? 180 : 110);
-  const showClient = Boolean(item.client && item.client.trim() !== name);
   const topMetric = caseMetricsOf(item)[0];
 
   const projectUrl = item.url?.trim();
-  const resultLine = item.resultsSummary?.trim();
 
   return (
     <div
@@ -65,7 +54,7 @@ function PortfolioCard({
         className={featured ? "contents" : "flex flex-1 flex-col min-h-0"}
       >
       {item.imageUrl ? (
-        <div className={`relative overflow-hidden ${featured ? "lg:order-2" : ""}`}>
+        <div className={`relative overflow-hidden ${featured ? (locale === "en" ? "lg:order-1" : "lg:order-2") + " lg:row-span-2" : ""}`}>
           <SiteImage
             src={item.imageUrl}
             alt={t(m.portfolioPage.imageAlt, {
@@ -99,57 +88,48 @@ function PortfolioCard({
         </div>
       )}
 
-      <div className={`flex flex-1 flex-col items-center text-center justify-center ${featured ? "p-6 md:p-8 lg:p-10 gap-3" : "p-5 gap-2.5"}`}>
-        <div className="flex items-center justify-center gap-3">
-          {showClient ? (
-            <p className="text-xs font-medium text-muted-foreground">{t(m.portfolioPage.client, { name: item.client })}</p>
-          ) : (
-            <span />
-          )}
-          <span className="text-xs font-bold text-muted-foreground/50">
-            {String(index + 1).padStart(2, "0")}
-          </span>
-        </div>
-
-        <h2 className={`font-bold leading-snug bg-gradient-to-l from-primary via-primary/85 to-primary/60 bg-clip-text text-transparent ${featured ? "text-xl md:text-2xl" : "text-base"}`}>
+      <div className={`relative flex flex-1 flex-col items-center text-center justify-center ${featured ? "p-6 md:p-8 lg:p-10 gap-3" : "p-5 gap-2.5"} ${featured && locale === "en" ? "lg:order-2" : ""}`}>
+        <span aria-hidden className="pointer-events-none absolute top-0 h-44 w-44 rounded-full bg-primary/10 blur-3xl" />
+        <h2 className={`relative font-bold leading-snug tracking-tight bg-gradient-to-l from-primary via-primary/85 to-primary/60 bg-clip-text text-transparent ${featured ? "text-2xl md:text-3xl" : "text-lg md:text-xl"}`}>
           {name}
         </h2>
         {specialty ? (
-          <p className="text-sm font-medium text-foreground/80">{specialty}</p>
-        ) : null}
-        {excerpt ? (
-          <p className={`text-sm text-muted-foreground leading-relaxed ${featured ? "line-clamp-3" : "line-clamp-2"}`}>
-            {excerpt}
-          </p>
-        ) : null}
-        {resultLine ? (
-          <p className="text-sm leading-relaxed text-foreground/90">
-            <span className="font-semibold text-primary">{m.portfolioPage.resultLabel}: </span>
-            {resultLine}
-          </p>
-        ) : null}
-
-        <div className="mt-auto w-full pt-4 border-t border-border/50 flex flex-wrap items-center justify-center gap-2.5">
-          <span className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-md shadow-primary/25 transition-all duration-300 group-hover:bg-primary/90 group-hover:shadow-lg group-hover:shadow-primary/30">
-            {m.portfolioPage.details}
-            <ArrowUpLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
+          <span className="relative inline-flex items-center gap-2 rounded-full border border-primary/15 bg-primary/[0.06] px-3.5 py-1.5 text-sm font-semibold text-primary">
+            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-primary" />
+            {specialty}
           </span>
-        </div>
+        ) : null}
       </div>
       </LocaleLink>
-      {projectUrl ? (
-        <div className={`flex justify-center pt-3 ${featured ? "px-6 pb-6 md:px-8 md:pb-8 lg:px-10" : "px-5 pb-5"}`}>
+      <div
+        className={`flex flex-col items-center gap-2.5 ${
+          featured
+            ? `w-full px-6 pb-6 md:px-8 md:pb-8 lg:px-10 lg:pb-10 lg:order-3 ${
+                locale === "en" ? "lg:col-start-2" : "lg:col-start-1"
+              } lg:row-start-2`
+            : "px-5 pb-5 pt-3"
+        }`}
+      >
+        <LocaleLink
+          to="/portfolio/$slug"
+          params={{ slug }}
+          className="inline-flex w-full max-w-[280px] items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-md shadow-primary/25 transition-all duration-300 hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/30"
+        >
+          {m.portfolioPage.details}
+          <ArrowUpLeft className="h-4 w-4 transition-transform duration-300 hover:-translate-x-0.5 hover:-translate-y-0.5" aria-hidden />
+        </LocaleLink>
+        {projectUrl ? (
           <a
             href={projectUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-background/60 px-5 py-2.5 text-sm font-semibold text-foreground/80 shadow-sm transition-all duration-300 hover:border-primary/40 hover:bg-primary/5 hover:text-primary hover:shadow-md"
+            className="inline-flex w-full max-w-[280px] items-center justify-center gap-2 rounded-full border border-border/80 bg-background/60 px-5 py-2.5 text-sm font-semibold text-foreground/80 shadow-sm transition-all duration-300 hover:border-primary/40 hover:bg-primary/5 hover:text-primary hover:shadow-md"
           >
             {m.portfolioPage.visitSite}
             <ExternalLink className="h-4 w-4" aria-hidden />
           </a>
-        </div>
-      ) : null}
+        ) : null}
+      </div>
     </div>
   );
 }
