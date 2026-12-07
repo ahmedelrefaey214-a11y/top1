@@ -1,5 +1,5 @@
 import { phase1PublicPaths, isDynamicPath } from "@/lib/seo/isr-paths";
-import { SITE_PRODUCTION_URL } from "@/lib/site-config";
+import { resolvePublicSiteUrl, SITE_PRODUCTION_URL } from "@/lib/site-config";
 
 function revalidateSecret(): string {
   return (
@@ -10,7 +10,7 @@ function revalidateSecret(): string {
 }
 
 function siteOrigin(requestUrl?: string): string {
-  const fromEnv = (process.env.VITE_SITE_URL || SITE_PRODUCTION_URL).replace(/\/+$/, "");
+  const fromEnv = resolvePublicSiteUrl(process.env.VITE_SITE_URL || SITE_PRODUCTION_URL);
   if (fromEnv) return fromEnv;
   if (requestUrl) {
     try {
@@ -19,7 +19,7 @@ function siteOrigin(requestUrl?: string): string {
       /* ignore */
     }
   }
-  return "https://www.top1markting.com";
+  return SITE_PRODUCTION_URL;
 }
 
 export function assertRevalidateAuthorized(request: Request): boolean {

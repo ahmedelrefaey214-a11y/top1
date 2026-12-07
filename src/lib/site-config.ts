@@ -49,9 +49,22 @@ export const SITE_TAGLINE =
 /** الدومين الإنتاجي المعتمد لـ SEO / Sitemap / Canonical */
 export const SITE_PRODUCTION_URL = "https://www.top1markting.com";
 
+/** true فقط أثناء `vite dev` — أي بناء/إنتاج يرفض localhost في SEO */
+function isLocalDevRuntime(): boolean {
+  try {
+    if (typeof import.meta !== "undefined" && import.meta.env?.DEV === true) {
+      return true;
+    }
+  } catch {
+    /* ignore */
+  }
+  return false;
+}
+
 /**
  * يوحّد رابط الموقع العام ويرفض vercel/localhost في الإنتاج.
- * محلياً: يسمح بـ localhost فقط.
+ * محلياً (`vite dev` فقط): يسمح بـ localhost لـ preview.
+ * أي قيمة localhost خارج DEV → الدومين الإنتاجي (يمنع canonical/OG على 8080).
  */
 export function resolvePublicSiteUrl(raw?: string | null): string {
   const fallback = SITE_PRODUCTION_URL;
@@ -63,7 +76,7 @@ export function resolvePublicSiteUrl(raw?: string | null): string {
     const host = url.hostname.toLowerCase();
 
     if (host === "localhost" || host === "127.0.0.1") {
-      return value;
+      return isLocalDevRuntime() ? value : fallback;
     }
 
     if (host.includes("vercel.app") || host.includes("vercel.com")) {

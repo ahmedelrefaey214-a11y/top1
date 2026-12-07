@@ -73,8 +73,20 @@ export function resolveStaticPageOgImage(
 function resolveCanonicalUrl(path: string, cms?: CmsPageHeadFields | null): string {
   const custom = cms?.canonicalUrl?.trim();
   if (custom) {
+    if (custom.startsWith("/")) return absoluteUrl(custom);
     try {
       const parsed = new URL(custom);
+      const host = parsed.hostname.toLowerCase();
+      if (
+        host === "localhost" ||
+        host === "127.0.0.1" ||
+        host.includes("vercel.app") ||
+        host.includes("vercel.com") ||
+        host === "top1markting.com" ||
+        host === "www.top1markting.com"
+      ) {
+        return absoluteUrl(`${parsed.pathname}${parsed.search}`);
+      }
       if (parsed.protocol === "https:" && parsed.pathname) {
         return parsed.href;
       }
@@ -206,7 +218,23 @@ export function absoluteUrl(path: string): string {
 
 export function absoluteImageUrl(src: string): string {
   if (!src || src.startsWith("data:")) return absoluteUrl(SITE_LOGO_URL);
-  if (src.startsWith("http://") || src.startsWith("https://")) return src;
+  if (src.startsWith("http://") || src.startsWith("https://")) {
+    try {
+      const parsed = new URL(src);
+      const host = parsed.hostname.toLowerCase();
+      if (
+        host === "localhost" ||
+        host === "127.0.0.1" ||
+        host.includes("vercel.app") ||
+        host.includes("vercel.com")
+      ) {
+        return absoluteUrl(`${parsed.pathname}${parsed.search}${parsed.hash}`);
+      }
+      return src;
+    } catch {
+      return absoluteUrl(SITE_LOGO_URL);
+    }
+  }
   return absoluteUrl(src);
 }
 
