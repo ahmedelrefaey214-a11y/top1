@@ -50,6 +50,24 @@ export const SEO_KNOWS_ABOUT = [
 
 export const DEFAULT_OG_IMAGE = SITE_LOGO_URL;
 
+/** Hard title fixes for known duplicate / wrong-language public URLs (no Firestore --apply). */
+const TITLE_OVERRIDES_AR: Record<string, string> = {
+  "/blog/seo-services-jeddah": "خدمات SEO في جدة — تحسين ظهور المتاجر والمواقع",
+  "/blog/seo-services-dubai": "خدمات SEO في دبي — تحسين ظهور المتاجر والمواقع",
+  "/blog/furniture-furnishings-ecommerce-store-uae":
+    "متجر أثاث ومفروشات إلكتروني في الإمارات — دراسة حالة",
+  "/portfolio/boatpro": "بوت برو — منصة تقنية بحرية لحجز اليخوت والقوارب",
+  "/portfolio/malek-cure-concrete-cutting-drilling":
+    "مالك كيور — موقع شركات قص وتخريم الخرسانة",
+};
+
+function landingOgImageForSlug(slug: string): string {
+  if (slug.includes("seo")) return "/img/services/seo.webp";
+  if (slug.includes("ecommerce") || slug.includes("store")) return "/img/services/ecommerce.webp";
+  if (slug.includes("marketing") || slug.includes("digital")) return "/img/services/ui-ux.webp";
+  return "/img/services/web-design.webp";
+}
+
 export const STATIC_PAGE_OG_FALLBACK: Record<keyof typeof STATIC_PAGE_SEO, string> = {
   home: SITE_LOGO_URL,
   about: SITE_LOGO_URL,
@@ -277,7 +295,8 @@ export function localBusinessSchema(contactEmail = SITE_CONTACT_EMAIL) {
   const phoneUae = `+${normalizeIntlPhone(SITE_CONTACT_PHONE, SITE_WHATSAPP_NUMBER_AE)}`;
   const phoneSa = `+${normalizeIntlPhone(SITE_CONTACT_PHONE_SA, SITE_WHATSAPP_NUMBER)}`;
 
-  // Batch 8: keep Buraidah PostalAddress/geo until owner confirms whether a real office exists.
+  // Multi-city agency: phones + areaServed only. Physical Buraidah NAP belongs on
+  // /contact or /about if/when a real office is confirmed — not on every page JSON-LD.
   return {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
@@ -288,18 +307,6 @@ export function localBusinessSchema(contactEmail = SITE_CONTACT_EMAIL) {
     telephone: phoneSa,
     email: contactEmail,
     priceRange: "$$",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "حي السادة",
-      addressLocality: "Buraidah",
-      addressRegion: "Al-Qassim",
-      addressCountry: "SA",
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: 26.326,
-      longitude: 43.975,
-    },
     contactPoint: [
       {
         "@type": "ContactPoint",
@@ -664,8 +671,11 @@ export function buildBlogPostHead(
   const description = citySupport
     ? stripCityFromBlogCopy(rawDescription, slug) || rawDescription
     : rawDescription;
+  const bareBlogPath = `/blog/${slug}`;
+  const overriddenTitle =
+    locale === "ar" ? TITLE_OVERRIDES_AR[bareBlogPath] ?? title : title;
   return buildPageHead({
-    title,
+    title: overriddenTitle,
     description,
     path,
     type: "article",
@@ -757,12 +767,15 @@ export function buildPortfolioItemHead(
     titleFromSlug(slug),
     defaults.title,
   );
-  const title = pickLocaleMeta(
+  const rawTitle = pickLocaleMeta(
     locale,
     item.metaTitle,
     `${flattenTitle(item.title)} | ${SITE_NAME}`,
     `${displayName} | ${SITE_NAME}`,
   );
+  const barePortfolioPath = `/portfolio/${slug}`;
+  const title =
+    locale === "ar" ? TITLE_OVERRIDES_AR[barePortfolioPath] ?? rawTitle : rawTitle;
   const description = pickLocaleMeta(
     locale,
     item.metaDescription,
@@ -896,6 +909,7 @@ export function buildLandingPageHead(page: LandingPageContent, locale: Locale = 
     title: localized.metaTitle,
     description: localized.metaDescription,
     path,
+    image: landingOgImageForSlug(localized.slug),
     scripts,
     locale,
   });

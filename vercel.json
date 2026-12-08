@@ -103,6 +103,36 @@
       "source": "/pricing",
       "destination": "/ar/contact",
       "permanent": true
+    },
+    {
+      "source": "/sitemap.xm",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap[.]xml.ts",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/ar/sitemap.xm",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/en/sitemap.xm",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/ar/sitemap[.]xml.ts",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/en/sitemap[.]xml.ts",
+      "destination": "/sitemap.xml",
+      "permanent": true
     }
   ],
   "headers": [

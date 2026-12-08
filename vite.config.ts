@@ -149,6 +149,40 @@ export default defineConfig(({ command, mode }) => {
         "react/jsx-dev-runtime",
       ],
     },
+    build: {
+      rollupOptions: {
+        output: {
+          // Keep no single homepage chunk > ~200KB by splitting vendor graphs.
+          manualChunks(id) {
+            const norm = id.replace(/\\/g, "/");
+            // Keep large CMS/i18n data out of the homepage entry when statically imported.
+            if (norm.includes("/src/lib/seo/landing-pages")) return "landing-pages";
+            if (norm.includes("/src/lib/i18n/localize-cms") || norm.includes("/src/lib/i18n/landing-en")) {
+              return "localize-cms";
+            }
+            if (norm.includes("/src/lib/i18n/messages")) return "i18n-messages";
+            if (!norm.includes("node_modules")) return;
+            if (norm.includes("/react-dom/") || norm.includes("/scheduler/")) return "vendor-react-dom";
+            if (norm.includes("/node_modules/react/")) return "vendor-react";
+            if (norm.includes("/@tanstack/react-router") || norm.includes("/@tanstack/router-core")) {
+              return "vendor-router";
+            }
+            if (norm.includes("/@tanstack/react-query") || norm.includes("/@tanstack/query-core")) {
+              return "vendor-query";
+            }
+            // Admin-heavy: separate so marketing pages do not download Firestore by default.
+            if (norm.includes("@firebase/firestore") || norm.includes("/firebase/firestore")) {
+              return "vendor-firestore";
+            }
+            if (norm.includes("@firebase/auth") || norm.includes("/firebase/auth")) {
+              return "vendor-firebase-auth";
+            }
+            if (norm.includes("/firebase/") || norm.includes("/@firebase/")) return "vendor-firebase";
+            if (norm.includes("/lucide-react/")) return "vendor-lucide";
+          },
+        },
+      },
+    },
     server: {
       host: "::",
       port: 5173,

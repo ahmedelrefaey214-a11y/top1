@@ -32,4 +32,11 @@ export const PERMANENT_REDIRECTS: Readonly<Record<string, string>> = {
   "/cookies": "/ar/privacy",
   /** Removed public pricing page — quotes via contact */
   "/pricing": "/ar/contact",
+  /** GSC typos / source-file leaks — only real sitemap is /sitemap.xml */
+  "/sitemap.xm": "/sitemap.xml",
+  "/sitemap[.]xml.ts": "/sitemap.xml",
+  "/ar/sitemap.xm": "/sitemap.xml",
+  "/en/sitemap.xm": "/sitemap.xml",
+  "/ar/sitemap[.]xml.ts": "/sitemap.xml",
+  "/en/sitemap[.]xml.ts": "/sitemap.xml",
 };
