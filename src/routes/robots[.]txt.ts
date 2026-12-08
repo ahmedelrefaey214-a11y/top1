@@ -7,9 +7,10 @@ export const Route = createFileRoute("/robots.txt")({
   server: {
     handlers: {
       GET: async () => {
-        // AI search crawlers (GEO answers in search UIs): explicit Allow — do not rely on silence.
-        // Training crawlers (GPTBot, ChatGPT-User, ClaudeBot, anthropic-ai, CCBot): untouched here;
-        // their policy is a separate owner decision (currently covered only by User-agent: *).
+        // User-agent: * uses Allow: / — never Disallow: / (that would blanket-block search AI bots).
+        // Training crawlers (GPTBot, ChatGPT-User, ClaudeBot, anthropic-ai, CCBot): left allowed
+        // under * — owner decision; no dedicated Allow/Disallow lines.
+        // Search / GEO crawlers: explicit Allow (OAI-SearchBot, Claude-SearchBot, PerplexityBot).
         // Bytespider / Amazonbot: blocked — aggressive scrapers, not GEO search partners.
         // /media stays crawlable so Google can read X-Robots-Tag: noindex (never Disallow /media).
         const body = `User-agent: *
@@ -18,11 +19,16 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /api/
 Disallow: /api
+Disallow: /advertise-with-us
+Disallow: /rent-a-page
 
 User-agent: OAI-SearchBot
 Allow: /
 
 User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
 Allow: /
 
 User-agent: Bytespider
