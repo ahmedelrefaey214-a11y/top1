@@ -78,7 +78,7 @@ function withLocaleMirrors(entries: SitemapEntry[]): SitemapEntry[] {
  * Content revision stamp for static/landing URLs that have no CMS `updatedAt`.
  * Bump when static copy in landing-pages / core routes changes (not build time).
  */
-export const STATIC_CONTENT_LASTMOD = "2026-12-09T00:10:00.000Z";
+export const STATIC_CONTENT_LASTMOD = "2026-12-09T00:45:00.000Z";
 
 export function buildSitemapEntries(input: {
   services: WithId<Service>[];

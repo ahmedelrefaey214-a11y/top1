@@ -150,27 +150,49 @@ export default defineConfig(({ command, mode }) => {
       ],
     },
     build: {
+      // Only preload the entry + react-dom; other chunks fetch as normal deps without <link rel=modulepreload>.
+      modulePreload: {
+        resolveDependencies(_filename, deps) {
+          return deps.filter(
+            (dep) => dep.includes("vendor-react-dom") || /\/index-[^/]+\.js$/.test(dep),
+          );
+        },
+      },
       rollupOptions: {
         output: {
-          // Keep no single homepage chunk > ~200KB by splitting vendor graphs.
+          // Merge micro chunks; keep react-dom critical; park mid-weight libs in one deferred chunk.
+          experimentalMinChunkSize: 12_000,
           manualChunks(id) {
             const norm = id.replace(/\\/g, "/");
-            // Keep large CMS/i18n data out of the homepage entry when statically imported.
-            if (norm.includes("/src/lib/seo/landing-pages")) return "landing-pages";
+            if (norm.includes("/src/lib/seo/landing-pages")) return "app-deferred";
             if (norm.includes("/src/lib/i18n/localize-cms") || norm.includes("/src/lib/i18n/landing-en")) {
-              return "localize-cms";
+              return "app-deferred";
             }
-            if (norm.includes("/src/lib/i18n/messages")) return "i18n-messages";
+            if (norm.includes("/src/lib/i18n/messages")) return "app-deferred";
+            if (norm.includes("/src/lib/seo/") && !norm.includes("landing-pages")) return "app-deferred";
+            if (norm.includes("/src/lib/cms/admin-utils") || norm.includes("/src/lib/cms/icons")) {
+              return "app-deferred";
+            }
+            if (norm.includes("/src/lib/utils") || norm.includes("/src/utils")) return "app-deferred";
+            if (norm.includes("tailwind-merge") || norm.includes("/clsx/") || norm.includes("/class-variance")) {
+              return "app-deferred";
+            }
             if (!norm.includes("node_modules")) return;
-            if (norm.includes("/react-dom/") || norm.includes("/scheduler/")) return "vendor-react-dom";
-            if (norm.includes("/node_modules/react/")) return "vendor-react";
+            if (
+              norm.includes("/react-dom/") ||
+              norm.includes("/scheduler/") ||
+              norm.includes("/node_modules/react/")
+            ) {
+              return "vendor-react-dom";
+            }
             if (norm.includes("/@tanstack/react-router") || norm.includes("/@tanstack/router-core")) {
-              return "vendor-router";
+              return "app-deferred";
             }
             if (norm.includes("/@tanstack/react-query") || norm.includes("/@tanstack/query-core")) {
-              return "vendor-query";
+              return "app-deferred";
             }
-            // Admin-heavy: separate so marketing pages do not download Firestore by default.
+            if (norm.includes("/lucide-react/")) return "app-deferred";
+            // Admin-heavy: keep off the marketing critical path.
             if (norm.includes("@firebase/firestore") || norm.includes("/firebase/firestore")) {
               return "vendor-firestore";
             }
@@ -178,7 +200,6 @@ export default defineConfig(({ command, mode }) => {
               return "vendor-firebase-auth";
             }
             if (norm.includes("/firebase/") || norm.includes("/@firebase/")) return "vendor-firebase";
-            if (norm.includes("/lucide-react/")) return "vendor-lucide";
           },
         },
       },

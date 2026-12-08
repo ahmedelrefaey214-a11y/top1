@@ -40,7 +40,12 @@ export type LandingPageContent = {
   heroWhatsappNumber?: string;
 };
 
-const WEB_DESIGN_LOCATION_LINKS: InternalLink[] = [
+/** Strip Buraidah labels/hrefs — keep them only on qassim/buraidah landings + contact/about. */
+function withoutBuraidahLinks(links: InternalLink[]): InternalLink[] {
+  return links.filter((l) => !/buraidah|بريدة/i.test(`${l.href} ${l.label}`));
+}
+
+const WEB_DESIGN_LOCATION_LINKS_ALL: InternalLink[] = [
   ...LOCATION_LINKS,
   { label: "خدمات SEO", href: "/seo-services" },
   { label: "خدمات SEO الرياض", href: "/seo-riyadh" },
@@ -50,7 +55,9 @@ const WEB_DESIGN_LOCATION_LINKS: InternalLink[] = [
   { label: "تواصل معنا", href: "/contact" },
 ];
 
-const SEO_LOCATION_LINKS: InternalLink[] = [
+const WEB_DESIGN_LOCATION_LINKS = withoutBuraidahLinks(WEB_DESIGN_LOCATION_LINKS_ALL);
+
+const SEO_LOCATION_LINKS_ALL: InternalLink[] = [
   { label: "خدمات SEO الرياض", href: "/seo-riyadh" },
   { label: "خدمات SEO القصيم", href: "/seo-qassim" },
   { label: "خدمات SEO بريدة", href: "/seo-buraidah" },
@@ -63,6 +70,8 @@ const SEO_LOCATION_LINKS: InternalLink[] = [
   { label: "تسويق رقمي", href: "/digital-marketing" },
   { label: "تواصل معنا", href: "/contact" },
 ];
+
+const SEO_LOCATION_LINKS = withoutBuraidahLinks(SEO_LOCATION_LINKS_ALL);
 
 export const SEO_LANDING_PAGES: LandingPageContent[] = [
   {
@@ -115,7 +124,6 @@ export const SEO_LANDING_PAGES: LandingPageContent[] = [
       { "@type": "City", name: "Dammam" },
       { "@type": "City", name: "Khobar" },
       { "@type": "AdministrativeArea", name: "Al-Qassim" },
-      { "@type": "City", name: "Buraidah" },
     ],
     relatedLinks: WEB_DESIGN_LOCATION_LINKS,
     breadcrumbs: [
@@ -251,7 +259,7 @@ export const SEO_LANDING_PAGES: LandingPageContent[] = [
       { "@type": "City", name: "Buraidah" },
       { "@type": "Country", name: "Saudi Arabia" },
     ],
-    relatedLinks: WEB_DESIGN_LOCATION_LINKS.filter((l) => l.href !== "/web-design-qassim"),
+    relatedLinks: WEB_DESIGN_LOCATION_LINKS_ALL.filter((l) => l.href !== "/web-design-qassim"),
     breadcrumbs: [
       { name: "الرئيسية", path: "/" },
       { name: "تصميم مواقع السعودية", path: "/web-design-saudi-arabia" },
@@ -315,7 +323,7 @@ export const SEO_LANDING_PAGES: LandingPageContent[] = [
       { "@type": "AdministrativeArea", name: "Al-Qassim" },
       { "@type": "Country", name: "Saudi Arabia" },
     ],
-    relatedLinks: WEB_DESIGN_LOCATION_LINKS.filter((l) => l.href !== "/web-design-buraidah"),
+    relatedLinks: WEB_DESIGN_LOCATION_LINKS_ALL.filter((l) => l.href !== "/web-design-buraidah"),
     breadcrumbs: [
       { name: "الرئيسية", path: "/" },
       { name: "تصميم مواقع السعودية", path: "/web-design-saudi-arabia" },
@@ -328,19 +336,19 @@ export const SEO_LANDING_PAGES: LandingPageContent[] = [
     title: "خدمات SEO",
     metaTitle: "خدمات SEO في السعودية — تحسين ظهور Google",
     metaDescription:
-      "شركة خدمات SEO في السعودية — تدقيق تقني، محتوى عربي، وبحث محلي للرياض والقصيم وبريدة. Top1Markting ترفع ترتيب موقعك وتجلب عملاء من Google.",
+      "شركة خدمات SEO في السعودية — تدقيق تقني، محتوى عربي، وبحث محلي للرياض وجدة والمنطقة الشرقية. Top1Markting ترفع ترتيب موقعك وتجلب عملاء من Google.",
     h1: "خدمات تحسين محركات البحث (SEO) في السعودية",
     tagline: "نمو عضوي مستدام يحوّل البحث إلى عملاء",
     intro: [
-      "هل تبحث عن شركة خدمات SEO في السعودية تفهم السوق المحلي وليس فقط تقارير عامة؟ Top1Markting وكالة رقمية من بريدة والقصيم تقدّم تحسين محركات البحث للشركات التي تريد ظهورًا أقوى في Google وجذب عملاء جاهزين للشراء.",
-      "نغطي التدقيق التقني، تحسين On-Page، استراتيجية الكلمات المفتاحية بالعربية، المحتوى التجاري، والبحث المحلي (Local SEO) لمناطق مثل الرياض والقصيم وبريدة — مع ربط واضح بين الترتيب والزيارات والاستفسارات.",
+      "هل تبحث عن شركة خدمات SEO في السعودية تفهم السوق المحلي وليس فقط تقارير عامة؟ Top1Markting تقدّم تحسين محركات البحث للشركات التي تريد ظهورًا أقوى في Google وجذب عملاء جاهزين للشراء.",
+      "نغطي التدقيق التقني، تحسين On-Page، استراتيجية الكلمات المفتاحية بالعربية، المحتوى التجاري، والبحث المحلي (Local SEO) لمناطق مثل الرياض وجدة والمنطقة الشرقية — مع ربط واضح بين الترتيب والزيارات والاستفسارات.",
       "سواء كان موقعك تعريفيًا أو متجرًا إلكترونيًا، نبني خطة SEO قابلة للتنفيذ وتركّز على الكلمات ذات القيمة التجارية، لا على زيارات بلا تحويل.",
     ],
     features: [
       "تدقيق SEO تقني شامل (سرعة، فهرسة، أخطاء زحف)",
       "كلمات مفتاحية سعودية بعزم تجاري واضح",
       "محتوى عربي يطابق نية البحث ويحوّل",
-      "Local SEO للرياض والقصيم وبريدة",
+      "Local SEO للرياض وجدة والمدن الرئيسية",
       "Schema وبيانات منظمة تدعم الظهور الغني",
       "تقارير شهرية تربط الترتيب بالعملاء المحتملين",
     ],
@@ -365,9 +373,9 @@ export const SEO_LANDING_PAGES: LandingPageContent[] = [
           "التحسينات التقنية والفهرسة تظهر غالبًا خلال أسابيع. النمو العضوي المستقر للكلمات التنافسية في السعودية يحتاج عادة من 3 إلى 6 أشهر حسب المنافسة وجودة الموقع.",
       },
       {
-        question: "هل تقدّمون SEO محلي للرياض والقصيم؟",
+        question: "هل تقدّمون SEO محلي للرياض والمدن؟",
         answer:
-          "نعم — لدينا صفحات وخطط مخصصة لخدمات SEO في الرياض والقصيم وبريدة، بالإضافة لهذه الصفحة الوطنية التي تغطي السعودية.",
+          "نعم — لدينا صفحات وخطط مخصصة لخدمات SEO في الرياض ودبي وأبوظبي، بالإضافة لهذه الصفحة الوطنية التي تغطي السعودية.",
       },
       {
         question: "ما الفرق بين SEO والإعلانات المدفوعة؟",
@@ -379,8 +387,8 @@ export const SEO_LANDING_PAGES: LandingPageContent[] = [
     areaServed: [
       { "@type": "Country", name: "Saudi Arabia" },
       { "@type": "City", name: "Riyadh" },
+      { "@type": "City", name: "Jeddah" },
       { "@type": "AdministrativeArea", name: "Al-Qassim" },
-      { "@type": "City", name: "Buraidah" },
     ],
     relatedLinks: SEO_LOCATION_LINKS,
     breadcrumbs: [
@@ -510,7 +518,7 @@ export const SEO_LANDING_PAGES: LandingPageContent[] = [
       { "@type": "City", name: "Buraidah" },
       { "@type": "Country", name: "Saudi Arabia" },
     ],
-    relatedLinks: SEO_LOCATION_LINKS.filter((l) => l.href !== "/seo-qassim"),
+    relatedLinks: SEO_LOCATION_LINKS_ALL.filter((l) => l.href !== "/seo-qassim"),
     breadcrumbs: [
       { name: "الرئيسية", path: "/" },
       { name: "خدمات SEO", path: "/seo-services" },
@@ -574,7 +582,7 @@ export const SEO_LANDING_PAGES: LandingPageContent[] = [
       { "@type": "AdministrativeArea", name: "Al-Qassim" },
       { "@type": "Country", name: "Saudi Arabia" },
     ],
-    relatedLinks: SEO_LOCATION_LINKS.filter((l) => l.href !== "/seo-buraidah"),
+    relatedLinks: SEO_LOCATION_LINKS_ALL.filter((l) => l.href !== "/seo-buraidah"),
     breadcrumbs: [
       { name: "الرئيسية", path: "/" },
       { name: "خدمات SEO", path: "/seo-services" },
@@ -587,13 +595,13 @@ export const SEO_LANDING_PAGES: LandingPageContent[] = [
     title: "تطوير متاجر إلكترونية",
     metaTitle: "تصميم متجر إلكتروني في السعودية — جاهز للمبيعات",
     metaDescription:
-      "تصميم وتطوير متاجر إلكترونية في السعودية مع دفع إلكتروني، شحن، وSEO للمنتجات. متاجر سريعة ومحسّنة للتحويل من Top1Markting في بريدة والقصيم.",
+      "تصميم وتطوير متاجر إلكترونية في السعودية مع دفع إلكتروني، شحن، وSEO للمنتجات. متاجر سريعة ومحسّنة للتحويل من Top1Markting.",
     h1: "تصميم وتطوير متاجر إلكترونية في السعودية",
     tagline: "متجرك يبيع 24/7 — بسرعة وتحويل أعلى",
     intro: [
       "التجارة الإلكترونية في السعودية لم تعد خيارًا ثانويًا — عملاؤك يتوقعون شراءًا سهلًا عبر الجوال مع دفع محلي وتجربة عربية واضحة. Top1Markting تبني متاجر إلكترونية احترافية للشركات التي تريد البيع أونلاين بثقة.",
       "نصمّم تجربة شراء سلسة: تصفح سريع، سلة واضحة، بوابات دفع مناسبة للسوق السعودي، وإدارة منتجات ومخزون. ونجهّز المتجر لـ SEO حتى تكتسب زيارات عضوية من Google وليس فقط من الإعلانات.",
-      "سواء كنت في الرياض أو القصيم أو بريدة، نطلق متجرًا قابلًا للتوسع مع تقارير تساعدك تفهم ماذا يُباع وأين يتسرب العملاء.",
+      "سواء كنت في الرياض أو جدة أو المنطقة الشرقية، نطلق متجرًا قابلًا للتوسع مع تقارير تساعدك تفهم ماذا يُباع وأين يتسرب العملاء.",
     ],
     features: [
       "تصميم متجر عربي متجاوب مع الجوال",
@@ -629,16 +637,15 @@ export const SEO_LANDING_PAGES: LandingPageContent[] = [
           "نعم — نجهّز عناوين ووصف وبنية روابط وسرعة مناسبة، ويمكن متابعة نمو المنتجات عبر خدمات SEO.",
       },
       {
-        question: "هل تخدمون متاجر في الرياض والقصيم؟",
+        question: "هل تخدمون متاجر في الرياض والمناطق؟",
         answer:
-          "نعم. نخدم عملاء في أنحاء السعودية، ومقرنا في بريدة يسهّل التنسيق مع مشاريع القصيم المحلية.",
+          "نعم. نخدم عملاء في أنحاء السعودية عن بُعد، مع تنسيق مرن حسب طبيعة المشروع.",
       },
     ],
     areaServed: [
       { "@type": "Country", name: "Saudi Arabia" },
       { "@type": "City", name: "Riyadh" },
       { "@type": "AdministrativeArea", name: "Al-Qassim" },
-      { "@type": "City", name: "Buraidah" },
     ],
     relatedLinks: [
       { label: "تصميم مواقع السعودية", href: "/web-design-saudi-arabia" },
@@ -659,13 +666,13 @@ export const SEO_LANDING_PAGES: LandingPageContent[] = [
     title: "تسويق رقمي",
     metaTitle: "تسويق رقمي في السعودية — إعلانات Google وMeta",
     metaDescription:
-      "خدمات تسويق رقمي في السعودية: Google Ads وMeta Ads وصفحات هبوط محسّنة للتحويل. Top1Markting تدير حملات قابلة للقياس لشركات الرياض والقصيم وبريدة.",
+      "خدمات تسويق رقمي في السعودية: Google Ads وMeta Ads وصفحات هبوط محسّنة للتحويل. Top1Markting تدير حملات قابلة للقياس لشركات الرياض وجدة والمناطق.",
     h1: "خدمات التسويق الرقمي في السعودية",
     tagline: "حملات مدفوعة مربوطة بنتائج ومبيعات",
     intro: [
       "الإعلان الرقمي أسرع طريقة لاختبار عرضك وجذب عملاء في السعودية — بشرط أن تُدار الحملة بتتبع صحيح وصفحة هبوط قوية. Top1Markting تقدّم تسويقًا رقميًا يركّز على تكلفة العميل المحتمل والعائد، لا على النقرات فقط.",
       "ندرِب ونحسّن حملات Google Ads وMeta Ads، ونبني صفحات هبوط متوافقة مع الرسالة الإعلانية، ونربط التحويلات (نموذج، واتساب، اتصال) حتى تعرف أي حملة تربح.",
-      "نخدم شركات في الرياض والقصيم وبريدة وعموم المملكة، ويمكن دمج التسويق المدفوع مع SEO لأقصى تغطية: فوري + مستدام.",
+      "نخدم شركات في الرياض وجدة وعموم المملكة، ويمكن دمج التسويق المدفوع مع SEO لأقصى تغطية: فوري + مستدام.",
     ],
     features: [
       "إعلانات Google وMeta بإدارة أسبوعية",
@@ -701,16 +708,15 @@ export const SEO_LANDING_PAGES: LandingPageContent[] = [
           "لا بالكامل. الإعلانات تعطي نتائج سريعة؛ SEO يبني أصولًا طويلة الأمد. الأفضل غالبًا الجمع بينهما حسب مرحلة نموك.",
       },
       {
-        question: "هل تديرون حملات لشركات في الرياض والقصيم؟",
+        question: "هل تديرون حملات لشركات في الرياض والمناطق؟",
         answer:
-          "نعم — نستهدف جغرافيًا حسب سوقك (الرياض، القصيم، بريدة، أو السعودية)، مع رسائل تناسب كل منطقة عند الحاجة.",
+          "نعم — نستهدف جغرافيًا حسب سوقك (الرياض، جدة، أو السعودية)، مع رسائل تناسب كل منطقة عند الحاجة.",
       },
     ],
     areaServed: [
       { "@type": "Country", name: "Saudi Arabia" },
       { "@type": "City", name: "Riyadh" },
       { "@type": "AdministrativeArea", name: "Al-Qassim" },
-      { "@type": "City", name: "Buraidah" },
     ],
     relatedLinks: [
       { label: "خدمات SEO", href: "/seo-services" },

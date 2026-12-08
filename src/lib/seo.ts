@@ -25,7 +25,7 @@ import { isCityServiceBlogSlug, stripCityFromBlogCopy } from "@/lib/seo/city-blo
 
 export const SITE_TAGLINE_EN = "Digital agency serving Saudi Arabia and the United Arab Emirates";
 
-/** مناطق الخدمة — السعودية والإمارات + مدن رئيسية */
+/** مناطق الخدمة — السعودية والإمارات + مدن رئيسية (بدون Buraidah في السكيما العامة). */
 export const SEO_AREAS_SERVED = [
   { "@type": "Country", name: "Saudi Arabia" },
   { "@type": "Country", name: "United Arab Emirates" },
@@ -37,6 +37,11 @@ export const SEO_AREAS_SERVED = [
   { "@type": "City", name: "Abu Dhabi" },
   { "@type": "City", name: "Sharjah" },
   { "@type": "AdministrativeArea", name: "Al-Qassim" },
+] as const;
+
+/** NAP / Buraidah فقط لصفحات التواصل وعنّا — ليس على كل صفحة. */
+export const SEO_AREAS_WITH_BURAIDAH = [
+  ...SEO_AREAS_SERVED,
   { "@type": "City", name: "Buraidah" },
 ] as const;
 
@@ -61,11 +66,24 @@ const TITLE_OVERRIDES_AR: Record<string, string> = {
     "مالك كيور — موقع شركات قص وتخريم الخرسانة",
 };
 
+/** Shared 1200×630 Open Graph assets by page type (not service thumbnails). */
+export const OG_IMAGE_BY_TYPE = {
+  service: "/og/service-1200x630.jpg",
+  city: "/og/city-1200x630.jpg",
+  blog: "/og/blog-1200x630.jpg",
+  portfolio: "/og/portfolio-1200x630.jpg",
+} as const;
+
 function landingOgImageForSlug(slug: string): string {
-  if (slug.includes("seo")) return "/img/services/seo.webp";
-  if (slug.includes("ecommerce") || slug.includes("store")) return "/img/services/ecommerce.webp";
-  if (slug.includes("marketing") || slug.includes("digital")) return "/img/services/ui-ux.webp";
-  return "/img/services/web-design.webp";
+  // City / location money pages → city OG; national capability hubs → service OG.
+  if (
+    /riyadh|jeddah|dammam|khobar|qassim|buraidah|dubai|abu-dhabi|sharjah|saudi-arabia/i.test(
+      slug,
+    )
+  ) {
+    return OG_IMAGE_BY_TYPE.city;
+  }
+  return OG_IMAGE_BY_TYPE.service;
 }
 
 export const STATIC_PAGE_OG_FALLBACK: Record<keyof typeof STATIC_PAGE_SEO, string> = {
@@ -679,7 +697,7 @@ export function buildBlogPostHead(
     description,
     path,
     type: "article",
-    image: localized.featuredImage ?? DEFAULT_OG_IMAGE,
+    image: localized.featuredImage || OG_IMAGE_BY_TYPE.blog,
     locale,
     scripts: [
       jsonLdScript(
@@ -747,7 +765,7 @@ export function buildServiceHead(
     description,
     path,
     type: "website",
-    image: service.imageUrl ?? DEFAULT_OG_IMAGE,
+    image: service.imageUrl || OG_IMAGE_BY_TYPE.service,
     scripts,
     locale,
   });
@@ -789,7 +807,7 @@ export function buildPortfolioItemHead(
     description,
     path,
     type: "website",
-    image: item.imageUrl || DEFAULT_OG_IMAGE,
+    image: item.imageUrl || OG_IMAGE_BY_TYPE.portfolio,
     locale,
     scripts: [
       jsonLdScript({
