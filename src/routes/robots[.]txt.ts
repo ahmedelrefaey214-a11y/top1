@@ -7,27 +7,15 @@ export const Route = createFileRoute("/robots.txt")({
   server: {
     handlers: {
       GET: async () => {
+        // GEO / AI answer engines: allow GPTBot, ClaudeBot, ChatGPT-User, anthropic-ai, CCBot, PerplexityBot.
+        // Keep aggressive scrapers blocked (Bytespider, Amazonbot).
+        // /media is crawlable so Google can read X-Robots-Tag: noindex (Disallow would hide the tag).
         const body = `User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /admin/
 Disallow: /api/
 Disallow: /api
-
-User-agent: GPTBot
-Disallow: /
-
-User-agent: ChatGPT-User
-Disallow: /
-
-User-agent: CCBot
-Disallow: /
-
-User-agent: anthropic-ai
-Disallow: /
-
-User-agent: ClaudeBot
-Disallow: /
 
 User-agent: Bytespider
 Disallow: /

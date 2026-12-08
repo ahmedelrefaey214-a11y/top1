@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link2 } from "lucide-react";
 import { AdminField, adminInputClass } from "@/components/admin/AdminUi";
-import { useAdminI18n } from "@/providers/LocaleProvider";
+import { useAdminI18n } from "@/providers/admin-i18n";
 
 type CmsExternalLinkToolProps = {
   idPrefix?: string;

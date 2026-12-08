@@ -35,6 +35,9 @@ dist-ssr
 .lighthouse*.json
 .lighthouse-*
 
+# Firestore / CMS backups (never commit — may contain full post bodies)
+backups/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

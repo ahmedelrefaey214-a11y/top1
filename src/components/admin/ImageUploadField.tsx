@@ -4,7 +4,7 @@ import { AdminField, adminInputClass } from "@/components/admin/AdminUi";
 import { uploadMediaImage, type UploadStage } from "@/lib/firebase/upload-image";
 import { isSafeExternalUrl } from "@/lib/security/validate";
 import { cn } from "@/lib/utils";
-import { useAdminI18n } from "@/providers/LocaleProvider";
+import { useAdminI18n } from "@/providers/admin-i18n";
 
 type ImageUploadFieldProps = {
   id: string;

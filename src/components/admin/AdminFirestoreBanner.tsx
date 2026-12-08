@@ -7,7 +7,7 @@ import {
   isAdminFirestoreUnavailable,
 } from "@/lib/cms/admin-service";
 import { useAdminServices } from "@/hooks/use-admin-cms";
-import { useAdminI18n } from "@/providers/LocaleProvider";
+import { useAdminI18n } from "@/providers/admin-i18n";
 
 export function AdminFirestoreBanner() {
   const { a } = useAdminI18n();

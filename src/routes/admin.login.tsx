@@ -18,7 +18,7 @@ import { getAuthErrorMessage } from "@/lib/firebase/auth-errors";
 import { SITE_LOGO_URL, SITE_NAME } from "@/lib/site-config";
 import { useAuth } from "@/providers/AuthProvider";
 import { adminInputClass } from "@/components/admin/AdminUi";
-import { useAdminI18n } from "@/providers/LocaleProvider";
+import { useAdminI18n } from "@/providers/admin-i18n";
 
 export const Route = createFileRoute("/admin/login")({
   component: AdminLogin,

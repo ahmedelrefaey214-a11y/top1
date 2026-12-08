@@ -14,7 +14,7 @@ import {
 import { useMemo } from "react";
 import { AdminPublishRefreshButton } from "@/components/admin/AdminPublishRefreshButton";
 import { useAuth } from "@/providers/AuthProvider";
-import { useAdminI18n } from "@/providers/LocaleProvider";
+import { useAdminI18n } from "@/providers/admin-i18n";
 import {
   useAdminBlogPosts,
   useAdminFaqs,

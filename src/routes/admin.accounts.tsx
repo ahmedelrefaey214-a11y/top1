@@ -23,7 +23,7 @@ import {
   useSaveLedgerEntry,
 } from "@/hooks/use-admin-cms";
 import { nowIso } from "@/lib/cms/admin-utils";
-import { useAdminI18n } from "@/providers/LocaleProvider";
+import { useAdminI18n } from "@/providers/admin-i18n";
 import type { LedgerEntry, LedgerEntryType } from "@/types/cms";
 import { cn } from "@/lib/utils";
 

@@ -25,7 +25,7 @@ import {
 } from "@/lib/cms/blog-categories";
 import { requestPublishRefresh } from "@/lib/cms/admin-publish-refresh";
 import { blogPublishExtraPaths } from "@/lib/seo/isr-paths";
-import { useAdminI18n } from "@/providers/LocaleProvider";
+import { useAdminI18n } from "@/providers/admin-i18n";
 
 export const Route = createFileRoute("/admin/blog/$id")({
   component: AdminBlogEdit,

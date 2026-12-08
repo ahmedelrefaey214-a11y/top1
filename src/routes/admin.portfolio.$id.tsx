@@ -21,7 +21,7 @@ import {
 } from "@/hooks/use-admin-cms";
 import { useApplyNextOrder } from "@/hooks/use-auto-order";
 import { ImageUploadField } from "@/components/admin/ImageUploadField";
-import { useAdminI18n } from "@/providers/LocaleProvider";
+import { useAdminI18n } from "@/providers/admin-i18n";
 
 export const Route = createFileRoute("/admin/portfolio/$id")({
   component: AdminPortfolioEdit,

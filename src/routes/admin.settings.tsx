@@ -1,4 +1,4 @@
-﻿import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import type { SiteSettings } from "@/types/cms";
 import {
@@ -24,7 +24,7 @@ import {
 } from "@/lib/site-config";
 import { ImageUploadField } from "@/components/admin/ImageUploadField";
 import { AdminPublishRefreshButton } from "@/components/admin/AdminPublishRefreshButton";
-import { useAdminI18n } from "@/providers/LocaleProvider";
+import { useAdminI18n } from "@/providers/admin-i18n";
 
 export const Route = createFileRoute("/admin/settings")({
   component: AdminSettingsPage,

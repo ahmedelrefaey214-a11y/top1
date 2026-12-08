@@ -15,6 +15,11 @@ import {
   resolveReadTime,
 } from "@/lib/seo/blog-utils";
 import { serviceLinksForBlogPost } from "@/lib/seo/internal-links";
+import {
+  isCityServiceBlogSlug,
+  stripCityFromBlogCopy,
+  stripCityFromBlogHtml,
+} from "@/lib/seo/city-blog-support";
 import { buildBlogPostHead, notFoundHead } from "@/lib/seo";
 import { SITE_NAME } from "@/lib/site-config";
 import { localizeBlogPost } from "@/lib/i18n/localize-cms";
@@ -50,17 +55,27 @@ export function Post() {
   if (!post) return null;
 
   const readTime = resolveReadTime(post);
-  const contentWithIds = injectHeadingIds(post.content);
+  const bodyHtml = isCityServiceBlogSlug(slug)
+    ? stripCityFromBlogHtml(post.content, slug)
+    : post.content;
+  const contentWithIds = injectHeadingIds(bodyHtml);
   const toc = extractTocFromHtml(contentWithIds);
   const showToc = toc.length >= 3;
   const related = getRelatedPosts(post, allPosts, 3);
   const serviceLinks = serviceLinksForBlogPost(post);
+  const displayTitle = isCityServiceBlogSlug(slug)
+    ? stripCityFromBlogCopy(post.title, slug) || post.title
+    : post.title;
+  const displayExcerpt =
+    post.excerpt && isCityServiceBlogSlug(slug)
+      ? stripCityFromBlogCopy(post.excerpt, slug) || post.excerpt
+      : post.excerpt;
   const dateLabel = post.publishedAt ? formatRelativeTime(post.publishedAt, locale) : "";
   const modifiedLabel = post.updatedAt ? formatRelativeTime(post.updatedAt, locale) : "";
   const breadcrumbs = [
     { name: m.nav.home, path: "/" },
     { name: m.nav.blog, path: "/blog" },
-    { name: post.title, path: `/blog/${slug}` },
+    { name: displayTitle, path: `/blog/${slug}` },
   ];
 
   const authorInitials = post.author
@@ -86,12 +101,12 @@ export function Post() {
             className="text-3xl md:text-5xl font-bold tracking-tight leading-[1.2]"
             itemProp="headline"
           >
-            {post.title}
+            {displayTitle}
           </h1>
 
-          {post.excerpt && (
+          {displayExcerpt && (
             <p className="mt-5 text-lg text-muted-foreground leading-relaxed" itemProp="description">
-              {post.excerpt}
+              {displayExcerpt}
             </p>
           )}
 

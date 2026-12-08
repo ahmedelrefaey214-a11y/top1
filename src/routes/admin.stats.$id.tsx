@@ -20,7 +20,7 @@ import {
   useAdminSiteStats,
 } from "@/hooks/use-admin-cms";
 import { useApplyNextOrder } from "@/hooks/use-auto-order";
-import { useAdminI18n } from "@/providers/LocaleProvider";
+import { useAdminI18n } from "@/providers/admin-i18n";
 
 export const Route = createFileRoute("/admin/stats/$id")({
   component: AdminStatEdit,

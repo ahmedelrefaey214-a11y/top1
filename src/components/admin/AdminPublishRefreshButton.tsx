@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Loader2, RefreshCw, CheckCircle2, XCircle } from "lucide-react";
 import { requestPublishRefresh } from "@/lib/cms/admin-publish-refresh";
 import { useAuth } from "@/providers/AuthProvider";
-import { useAdminI18n } from "@/providers/LocaleProvider";
+import { useAdminI18n } from "@/providers/admin-i18n";
 
 const COOLDOWN_MS = 30_000;
 

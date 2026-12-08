@@ -1,5 +1,6 @@
 import type { BlogPost, PortfolioItem } from "@/types/cms";
 import { preferredServiceSlug } from "@/lib/seo/service-slug-aliases";
+import { cityMoneyLinksForBlogPost } from "@/lib/seo/city-blog-support";
 
 export type InternalLink = { label: string; href: string };
 
@@ -94,8 +95,8 @@ export function serviceLinksForPortfolio(item: PortfolioItem): InternalLink[] {
 }
 
 export function serviceLinksForBlogPost(post: BlogPost): InternalLink[] {
-  const links: InternalLink[] = [];
-  const haystack = `${post.category} ${post.tags.join(" ")} ${post.title}`.toLowerCase();
+  const links: InternalLink[] = [...cityMoneyLinksForBlogPost(post)];
+  const haystack = `${post.category} ${post.tags.join(" ")} ${post.title} ${post.slug}`.toLowerCase();
 
   for (const [key, href] of Object.entries(TAG_SERVICE_MAP)) {
     if (haystack.includes(key.toLowerCase()) && !links.some((l) => l.href === href)) {
@@ -111,7 +112,7 @@ export function serviceLinksForBlogPost(post: BlogPost): InternalLink[] {
     }
   }
 
-  return links.slice(0, 3);
+  return links.slice(0, 4);
 }
 
 export function footerInternalLinks(): InternalLink[] {

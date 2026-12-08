@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import { logout } from "@/lib/firebase/auth";
 import { useAuth } from "@/providers/AuthProvider";
-import { useAdminI18n } from "@/providers/LocaleProvider";
+import { useAdminI18n } from "@/providers/admin-i18n";
 import { LanguageSwitch } from "@/components/site/LanguageSwitch";
 import { LocaleLink } from "@/components/site/LocaleLink";
 import { SITE_LOGO_MARK_LIGHT_URL, SITE_NAME } from "@/lib/site-config";

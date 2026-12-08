@@ -1,5 +1,4 @@
 import {
-  createContext,
   useContext,
   useEffect,
   useMemo,
@@ -15,20 +14,11 @@ import {
   type Locale,
 } from "@/lib/i18n/locale";
 import { getPathLocale, isLocaleExemptPath } from "@/lib/i18n/locale-path";
-import { getMessages, interpolate, type Messages } from "@/lib/i18n/messages";
-import { getAdminMessages, type AdminMessages } from "@/lib/i18n/admin-messages";
+import { getMessages, interpolate } from "@/lib/i18n/messages";
+import { LocaleContext, type LocaleContextValue } from "@/providers/locale-context";
 
-type LocaleContextValue = {
-  locale: Locale;
-  dir: "rtl" | "ltr";
-  m: Messages;
-  admin: AdminMessages;
-  setLocale: (locale: Locale) => void;
-  t: (template: string, vars?: Record<string, string | number>) => string;
-  labelForHref: (href: string, fallback: string) => string;
-};
-
-const LocaleContext = createContext<LocaleContextValue | null>(null);
+export type { LocaleContextValue };
+export { LocaleContext };
 
 function localeFromLocation(pathname: string): Locale {
   if (isLocaleExemptPath(pathname)) return readStoredLocale();
@@ -60,7 +50,6 @@ export function LocaleProvider({
       locale,
       dir: locale === "ar" ? "rtl" : "ltr",
       m,
-      admin: getAdminMessages(locale),
       setLocale: (next) => {
         setLocaleState(next);
         persistLocale(next);
@@ -91,15 +80,4 @@ export function useLocaleOptional(): Locale {
 export function useT() {
   const ctx = useContext(LocaleContext);
   return ctx?.m ?? getMessages(DEFAULT_LOCALE);
-}
-
-export function useAdminI18n() {
-  const ctx = useContext(LocaleContext);
-  const locale = ctx?.locale ?? DEFAULT_LOCALE;
-  return {
-    locale,
-    dir: (ctx?.dir ?? (locale === "ar" ? "rtl" : "ltr")) as "rtl" | "ltr",
-    a: ctx?.admin ?? getAdminMessages(locale),
-    t: ctx?.t ?? ((template: string, vars?: Record<string, string | number>) => interpolate(template, vars)),
-  };
 }

@@ -21,6 +21,7 @@ import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/locale";
 import { hreflangPair, stripLocalePrefix, withLocalePrefix } from "@/lib/i18n/locale-path";
 import { localizeBlogPost, localizeLanding } from "@/lib/i18n/localize-cms";
 import { getMessages } from "@/lib/i18n/messages";
+import { isCityServiceBlogSlug, stripCityFromBlogCopy } from "@/lib/seo/city-blog-support";
 
 export const SITE_TAGLINE_EN = "Digital agency serving Saudi Arabia and the United Arab Emirates";
 
@@ -109,12 +110,12 @@ export const STATIC_PAGE_SEO = {
       "تعرف على فريق Top1Markting وخبرتنا في السعودية والإمارات — تصميم مواقع، SEO، وتسويق رقمي مع ثقة E-E-A-T من الفكرة إلى الإطلاق.",
   },
   services: {
-    title: "خدماتنا | تصميم مواقع ومتاجر إلكترونية وSEO | Top1Markting",
+    title: "خدماتنا — تصميم مواقع ومتاجر إلكترونية وSEO",
     description:
       "استكشف خدمات Top1Markting في تصميم المواقع، تطوير المتاجر الإلكترونية، تحسين محركات البحث، تصميم واجهات المستخدم، والحلول الرقمية للشركات في السعودية والإمارات.",
   },
   portfolio: {
-    title: "أعمالنا | مشاريع تصميم المواقع والمتاجر الإلكترونية | Top1Markting",
+    title: "أعمالنا — مشاريع تصميم المواقع والمتاجر الإلكترونية",
     description:
       "شاهد أحدث مشاريع Top1Markting في تصميم المواقع والمتاجر الإلكترونية وتجربة المستخدم والهوية الرقمية.",
   },
@@ -142,12 +143,12 @@ export const STATIC_PAGE_SEO_EN: Record<keyof typeof STATIC_PAGE_SEO, { title: s
       "Meet the Top1Markting team and our experience across Saudi Arabia and the UAE — web design, SEO, and digital marketing with E-E-A-T trust from idea to launch.",
   },
   services: {
-    title: "Our Services | Web Design, Ecommerce & SEO | Top1Markting",
+    title: "Our Services — Web Design, Ecommerce & SEO",
     description:
       "Explore Top1Markting services in web design, ecommerce development, search engine optimization, UI/UX, and digital solutions for businesses in Saudi Arabia and the UAE.",
   },
   portfolio: {
-    title: "Our Work | Web & Ecommerce Projects | Top1Markting",
+    title: "Our Work — Web & Ecommerce Projects",
     description:
       "See recent Top1Markting projects in website design, ecommerce, UX, and digital brand presence.",
   },
@@ -276,6 +277,7 @@ export function localBusinessSchema(contactEmail = SITE_CONTACT_EMAIL) {
   const phoneUae = `+${normalizeIntlPhone(SITE_CONTACT_PHONE, SITE_WHATSAPP_NUMBER_AE)}`;
   const phoneSa = `+${normalizeIntlPhone(SITE_CONTACT_PHONE_SA, SITE_WHATSAPP_NUMBER)}`;
 
+  // Batch 8: keep Buraidah PostalAddress/geo until owner confirms whether a real office exists.
   return {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
@@ -648,19 +650,20 @@ export function buildBlogPostHead(
   const localized = localizeBlogPost(post, locale);
   const m = getMessages(locale);
   const defaults = staticSeoFor(locale).blog;
-  const headline = pickLocaleMeta(locale, localized.title, titleFromSlug(slug), defaults.title);
-  const title = pickLocaleMeta(
-    locale,
-    localized.metaTitle,
-    `${localized.title} | ${SITE_NAME}`,
-    `${headline} | ${SITE_NAME}`,
-  );
-  const description = pickLocaleMeta(
+  const citySupport = isCityServiceBlogSlug(slug);
+  const rawHeadline = pickLocaleMeta(locale, localized.title, titleFromSlug(slug), defaults.title);
+  const headline = citySupport ? stripCityFromBlogCopy(rawHeadline, slug) || rawHeadline : rawHeadline;
+  const rawMeta = pickLocaleMeta(locale, localized.metaTitle, localized.title, headline);
+  const title = citySupport ? stripCityFromBlogCopy(rawMeta, slug) || headline : rawMeta;
+  const rawDescription = pickLocaleMeta(
     locale,
     localized.metaDescription,
     localized.excerpt,
     defaults.description,
   );
+  const description = citySupport
+    ? stripCityFromBlogCopy(rawDescription, slug) || rawDescription
+    : rawDescription;
   return buildPageHead({
     title,
     description,
@@ -692,12 +695,7 @@ export function buildServiceHead(
   const path = withLocalePrefix(locale, `/services/${slug}`);
   const defaults = staticSeoFor(locale).services;
   const name = pickLocaleMeta(locale, service.title, titleFromSlug(slug), defaults.title);
-  const title = pickLocaleMeta(
-    locale,
-    service.metaTitle,
-    `${service.title} | ${SITE_NAME}`,
-    `${name} | ${SITE_NAME}`,
-  );
+  const title = pickLocaleMeta(locale, service.metaTitle, service.title, name);
   const description = stripHtml(
     pickLocaleMeta(
       locale,

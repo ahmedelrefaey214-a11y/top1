@@ -1,4 +1,4 @@
-﻿import { useMemo } from "react";
+import { useMemo } from "react";
 import { createFileRoute, Outlet } from "@tanstack/react-router";
 import {
   AdminEmpty,
@@ -19,7 +19,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { localizeTestimonial } from "@/lib/i18n/localize-cms";
-import { useAdminI18n } from "@/providers/LocaleProvider";
+import { useAdminI18n } from "@/providers/admin-i18n";
 
 export const Route = createFileRoute("/admin/testimonials")({
   component: AdminTestimonialsList,

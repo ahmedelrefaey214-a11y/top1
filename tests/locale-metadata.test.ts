@@ -36,8 +36,8 @@ const timestamps = { createdAt: "2026-01-01", updatedAt: "2026-01-02", published
 
 /** Post with Arabic-only metadata — the English page must not reuse it. */
 const arabicOnlyPost: BlogPost = {
-  id: "seo-sharjah-test",
-  slug: "seo-sharjah-test",
+  id: "seo-technical-audit-test",
+  slug: "seo-technical-audit-test",
   title: "تحسين محركات البحث بالشارقة",
   excerpt: "مقتطف عربي",
   content: "<p>محتوى</p>",
@@ -94,7 +94,7 @@ describe("blog post head", () => {
     const head = buildBlogPostHead(arabicOnlyPost, arabicOnlyPost.slug, "en") as Head;
     const allText = [titleOf(head), descriptionOf(head)].join(" ");
     assert.doesNotMatch(allText, ARABIC);
-    assert.equal(titleOf(head), "SEO Sharjah Test | Top1Markting");
+    assert.equal(titleOf(head), "SEO Technical Audit Test");
     const article = schemaOf(head, "BlogPosting")!;
     assert.doesNotMatch(String(article.headline), ARABIC);
     assert.doesNotMatch(String(article.description), ARABIC);

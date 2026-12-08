@@ -6,7 +6,7 @@ import { AdminFirestoreBanner } from "@/components/admin/AdminFirestoreBanner";
 import { LanguageSwitch } from "@/components/site/LanguageSwitch";
 import { AdminProviders } from "@/providers/AdminProviders";
 import { useAuth } from "@/providers/AuthProvider";
-import { useAdminI18n } from "@/providers/LocaleProvider";
+import { useAdminI18n } from "@/providers/admin-i18n";
 import { SITE_NAME } from "@/lib/site-config";
 import { buildPageHead } from "@/lib/seo";
 

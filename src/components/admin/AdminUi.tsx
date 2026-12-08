@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import type { PublishStatus } from "@/types/cms";
 import { cn } from "@/lib/utils";
-import { useAdminI18n } from "@/providers/LocaleProvider";
+import { useAdminI18n } from "@/providers/admin-i18n";
 import type { AdminMessages } from "@/lib/i18n/admin-messages";
 import type { Locale } from "@/lib/i18n/locale";
 import {

@@ -19,7 +19,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { localizePortfolio } from "@/lib/i18n/localize-cms";
-import { useAdminI18n } from "@/providers/LocaleProvider";
+import { useAdminI18n } from "@/providers/admin-i18n";
 
 export const Route = createFileRoute("/admin/portfolio")({
   component: AdminPortfolioList,

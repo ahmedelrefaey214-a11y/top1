@@ -5,7 +5,7 @@ import { CmsExternalLinkTool } from "@/components/admin/CmsExternalLinkTool";
 import { uploadMediaImage, type UploadStage } from "@/lib/firebase/upload-image";
 import { listArticleAnchors } from "@/lib/seo/blog-utils";
 import { cn } from "@/lib/utils";
-import { useAdminI18n } from "@/providers/LocaleProvider";
+import { useAdminI18n } from "@/providers/admin-i18n";
 
 type BlogContentEditorProps = {
   id?: string;

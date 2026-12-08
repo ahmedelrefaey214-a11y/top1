@@ -26,7 +26,12 @@ export const Route = createFileRoute("/media/$id")({
         try {
           const media = await readFirestoreMedia(params.id);
           if (!media) {
-            return applySecurityHeaders(new Response("Not Found", { status: 404 }));
+            return applySecurityHeaders(
+              new Response("Not Found", {
+                status: 404,
+                headers: { "X-Robots-Tag": "noindex, nofollow" },
+              }),
+            );
           }
 
           const headers: Record<string, string> = {
@@ -34,6 +39,8 @@ export const Route = createFileRoute("/media/$id")({
             "Cache-Control": "public, max-age=31536000, immutable",
             "CDN-Cache-Control": "public, s-maxage=31536000, immutable",
             "Vercel-CDN-Cache-Control": "public, s-maxage=31536000, immutable",
+            // Binary asset URLs — never treat as indexable documents
+            "X-Robots-Tag": "noindex, nofollow",
             ...rateLimitHeaders(rl, MEDIA_RATE_MAX),
           };
 

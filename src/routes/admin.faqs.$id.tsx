@@ -14,7 +14,7 @@ import { CmsExternalLinkTool } from "@/components/admin/CmsExternalLinkTool";
 import { nowIso } from "@/lib/cms/admin-utils";
 import { useAdminFaq, useSaveFaq, useDeleteFaq, useAdminFaqs } from "@/hooks/use-admin-cms";
 import { useApplyNextOrder } from "@/hooks/use-auto-order";
-import { useAdminI18n } from "@/providers/LocaleProvider";
+import { useAdminI18n } from "@/providers/admin-i18n";
 
 export const Route = createFileRoute("/admin/faqs/$id")({
   component: AdminFaqEdit,
