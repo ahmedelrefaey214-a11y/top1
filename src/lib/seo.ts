@@ -697,7 +697,7 @@ export function buildBlogPostHead(
     description,
     path,
     type: "article",
-    image: localized.featuredImage || OG_IMAGE_BY_TYPE.blog,
+    image: OG_IMAGE_BY_TYPE.blog,
     locale,
     scripts: [
       jsonLdScript(
@@ -765,7 +765,7 @@ export function buildServiceHead(
     description,
     path,
     type: "website",
-    image: service.imageUrl || OG_IMAGE_BY_TYPE.service,
+    image: OG_IMAGE_BY_TYPE.service,
     scripts,
     locale,
   });
@@ -807,7 +807,7 @@ export function buildPortfolioItemHead(
     description,
     path,
     type: "website",
-    image: item.imageUrl || OG_IMAGE_BY_TYPE.portfolio,
+    image: OG_IMAGE_BY_TYPE.portfolio,
     locale,
     scripts: [
       jsonLdScript({
