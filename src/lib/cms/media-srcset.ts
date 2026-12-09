@@ -72,28 +72,23 @@ export function heroMediaPreloadLinks(
         as: "image",
         type: "image/webp",
         href: mediaVariant(heroUrl, 960, "webp"),
-        imageSrcSet: mediaSrcSet(heroUrl, [...HERO_MEDIA_WIDTHS], "webp"),
-        imageSizes: HERO_IMAGE_SIZES,
         fetchPriority: "high",
       },
     ];
   }
   if (heroUrl.includes("hero-top1-v3")) {
+    // Single preload only — imageSrcSet+href together made Head emit two <link> tags.
     return [
       {
         rel: "preload",
         as: "image",
         type: "image/webp",
-        // Mobile LCP typically picks 800w — preload that candidate first.
         href: "/hero-top1-v3-800.webp",
-        imageSrcSet:
-          "/hero-top1-v3-640.webp 640w, /hero-top1-v3-800.webp 800w, /hero-top1-v3.webp 1024w",
-        imageSizes: HERO_IMAGE_SIZES,
         fetchPriority: "high",
       },
     ];
   }
   const href = absoluteImageUrl(heroUrl);
   if (!href || href.startsWith("data:")) return undefined;
-  return [{ rel: "preload", as: "image", href, fetchPriority: "high" }];
+  return [{ rel: "preload", as: "image", type: "image/webp", href, fetchPriority: "high" }];
 }

@@ -32,7 +32,10 @@ export const PERMANENT_REDIRECTS: Readonly<Record<string, string>> = {
   "/services/seo-optimization": "/ar/seo-services",
   "/services/ecommerce-development": "/ar/ecommerce-development",
   "/services/ui-ux-design": "/ar/services/ui-ux",
-  /** Dead legacy service paths observed in Live Audit */
+  /**
+   * Dead legacy `/services/web-apps` — no separate product page exists.
+   * Same money-page owner as web-design (national web-design landing), not a distinct service.
+   */
   "/services/web-apps": "/ar/web-design-saudi-arabia",
   "/ar/services/web-apps": "/ar/web-design-saudi-arabia",
   "/en/services/web-apps": "/en/web-design-saudi-arabia",

@@ -13,16 +13,25 @@ export function GoogleTagManager() {
 
   useEffect(() => {
     if (!gtmId || typeof window === "undefined") return;
-    if (document.getElementById("gtm-script")) return;
 
-    window.dataLayer = window.dataLayer ?? [];
-    window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+    const boot = () => {
+      if (document.getElementById("gtm-script")) return;
+      window.dataLayer = window.dataLayer ?? [];
+      window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+      const script = document.createElement("script");
+      script.id = "gtm-script";
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId)}`;
+      document.head.appendChild(script);
+    };
 
-    const script = document.createElement("script");
-    script.id = "gtm-script";
-    script.async = true;
-    script.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId)}`;
-    document.head.appendChild(script);
+    // Keep GTM off the LCP/TBT critical path (same posture as GA).
+    if ("requestIdleCallback" in window) {
+      const id = window.requestIdleCallback(boot, { timeout: 10000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const timer = window.setTimeout(boot, 6000);
+    return () => window.clearTimeout(timer);
   }, [gtmId]);
 
   if (!gtmId) return null;

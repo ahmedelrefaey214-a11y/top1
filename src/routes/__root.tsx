@@ -15,7 +15,6 @@ import { reportClientError } from "../lib/client-error-reporting";
 import { SiteHeader } from "../components/site/SiteHeader";
 import { SiteFooter } from "../components/site/SiteFooter";
 import { WhatsAppButton } from "../components/site/WhatsAppButton";
-import { DeferredFirebaseAnalytics } from "../components/site/DeferredFirebaseAnalytics";
 import { IdleSeoOverlays } from "../components/site/IdleSeoOverlays";
 import { GoogleAnalytics } from "../components/site/GoogleAnalytics";
 import { GoogleTagManager } from "../components/site/GoogleTagManager";
@@ -115,8 +114,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       meta,
       links: [
         // Do not preload full CSS — it races the LCP hero; RootShell loads it async (media=print).
+        // Preload arabic+latin 400/700 only — mid/extra-bold use font-display:optional (CLS).
         { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/tajawal-400-arabic.woff2", crossOrigin: "anonymous" },
+        { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/tajawal-400-latin.woff2", crossOrigin: "anonymous" },
         { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/tajawal-700-arabic.woff2", crossOrigin: "anonymous" },
+        { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/tajawal-700-latin.woff2", crossOrigin: "anonymous" },
         { rel: "icon", href: "/favicon.ico", sizes: "any" },
         { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32x32.png" },
         { rel: "icon", type: "image/png", sizes: "16x16", href: "/favicon-16x16.png" },
@@ -179,8 +181,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <LocaleProvider initialLocale={initialLocale}>
         <ToastProvider>
-          {/* Auth + Firestore stay out of the public shell — see AdminProviders under /admin */}
-          {!isAdminRoute ? <DeferredFirebaseAnalytics /> : null}
+          {/* One public analytics path only (gtag). Firebase Analytics duplicated G-09* + TBT. */}
           {!isAdminRoute ? <IdleSeoOverlays /> : null}
           {!isAdminRoute ? <GoogleAnalytics /> : null}
           <GoogleTagManager />
