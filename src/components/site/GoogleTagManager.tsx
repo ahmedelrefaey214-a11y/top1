@@ -34,12 +34,10 @@ export function GoogleTagManager() {
     const cleanup = () => {
       window.removeEventListener("pointerdown", onInteract);
       window.removeEventListener("keydown", onInteract);
-      window.removeEventListener("scroll", onInteract);
     };
 
     window.addEventListener("pointerdown", onInteract, { once: true, passive: true });
     window.addEventListener("keydown", onInteract, { once: true });
-    window.addEventListener("scroll", onInteract, { once: true, passive: true });
 
     const timer = window.setTimeout(boot, 20000);
 
