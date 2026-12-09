@@ -1,21 +1,21 @@
 import { useEffect } from "react";
 
 /**
- * Warm the `seo-overlays` chunk after first input (or very late idle).
- * Must not compete with LCP/TBT on the marketing critical path.
+ * Warm `seo-overlays` after first input, or after a hard delay.
+ * No requestIdleCallback — it runs too soon after FCP and shows up in Lighthouse TBT.
  */
 export function IdleSeoOverlays() {
   useEffect(() => {
     let cancelled = false;
     const load = () => {
       if (cancelled) return;
+      cancelled = true;
+      cleanup();
+      window.clearTimeout(timer);
       void import("@/lib/seo/landing-pages");
     };
 
-    const onInteract = () => {
-      cleanup();
-      load();
-    };
+    const onInteract = () => load();
     const cleanup = () => {
       window.removeEventListener("pointerdown", onInteract);
       window.removeEventListener("keydown", onInteract);
@@ -28,21 +28,12 @@ export function IdleSeoOverlays() {
     window.addEventListener("touchstart", onInteract, { once: true, passive: true });
     window.addEventListener("scroll", onInteract, { once: true, passive: true });
 
-    let idleId: number | undefined;
-    if ("requestIdleCallback" in window) {
-      idleId = window.requestIdleCallback(() => load(), { timeout: 30000 });
-    } else {
-      idleId = window.setTimeout(load, 30000) as unknown as number;
-    }
+    const timer = window.setTimeout(load, 20000);
 
     return () => {
       cancelled = true;
       cleanup();
-      if ("cancelIdleCallback" in window && typeof idleId === "number") {
-        window.cancelIdleCallback(idleId);
-      } else if (typeof idleId === "number") {
-        window.clearTimeout(idleId);
-      }
+      window.clearTimeout(timer);
     };
   }, []);
 

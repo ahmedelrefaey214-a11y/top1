@@ -10,8 +10,8 @@ function readMeasurementId(): string {
 }
 
 /**
- * Google Analytics 4 (gtag.js) — first input, or a late idle fallback.
- * Must stay off LCP/TBT lab windows (idle-only at 4–10s was still loading inside Lighthouse).
+ * Google Analytics 4 (gtag.js) after first input, or a hard delayed timer.
+ * Avoid requestIdleCallback — it fires right after FCP and lands inside Lighthouse TBT.
  */
 export function GoogleAnalytics() {
   const measurementId = readMeasurementId();
@@ -24,6 +24,7 @@ export function GoogleAnalytics() {
       if (done) return;
       done = true;
       cleanup();
+      window.clearTimeout(timer);
       if (document.getElementById("ga-gtag-script")) return;
 
       window.dataLayer = window.dataLayer ?? [];
@@ -57,20 +58,11 @@ export function GoogleAnalytics() {
     window.addEventListener("touchstart", onInteract, { once: true, passive: true });
     window.addEventListener("scroll", onInteract, { once: true, passive: true });
 
-    let idleId: number | undefined;
-    if ("requestIdleCallback" in window) {
-      idleId = window.requestIdleCallback(() => load(), { timeout: 30000 });
-    } else {
-      idleId = window.setTimeout(load, 30000) as unknown as number;
-    }
+    const timer = window.setTimeout(load, 20000);
 
     return () => {
       cleanup();
-      if ("cancelIdleCallback" in window && typeof idleId === "number") {
-        window.cancelIdleCallback(idleId);
-      } else if (typeof idleId === "number") {
-        window.clearTimeout(idleId);
-      }
+      window.clearTimeout(timer);
     };
   }, [measurementId]);
 

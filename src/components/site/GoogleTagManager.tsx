@@ -7,14 +7,19 @@ function readGtmId(): string {
   return "";
 }
 
-/** Loads Google Tag Manager only when VITE_GTM_ID is set — no impact when empty. */
+/** Loads Google Tag Manager only when VITE_GTM_ID is set — deferred like GA. */
 export function GoogleTagManager() {
   const gtmId = readGtmId();
 
   useEffect(() => {
     if (!gtmId || typeof window === "undefined") return;
 
+    let done = false;
     const boot = () => {
+      if (done) return;
+      done = true;
+      cleanup();
+      window.clearTimeout(timer);
       if (document.getElementById("gtm-script")) return;
       window.dataLayer = window.dataLayer ?? [];
       window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
@@ -26,26 +31,21 @@ export function GoogleTagManager() {
     };
 
     const onInteract = () => boot();
+    const cleanup = () => {
+      window.removeEventListener("pointerdown", onInteract);
+      window.removeEventListener("keydown", onInteract);
+      window.removeEventListener("scroll", onInteract);
+    };
+
     window.addEventListener("pointerdown", onInteract, { once: true, passive: true });
     window.addEventListener("keydown", onInteract, { once: true });
     window.addEventListener("scroll", onInteract, { once: true, passive: true });
 
-    let idleId: number | undefined;
-    if ("requestIdleCallback" in window) {
-      idleId = window.requestIdleCallback(boot, { timeout: 30000 });
-    } else {
-      idleId = window.setTimeout(boot, 30000) as unknown as number;
-    }
+    const timer = window.setTimeout(boot, 20000);
 
     return () => {
-      window.removeEventListener("pointerdown", onInteract);
-      window.removeEventListener("keydown", onInteract);
-      window.removeEventListener("scroll", onInteract);
-      if ("cancelIdleCallback" in window && typeof idleId === "number") {
-        window.cancelIdleCallback(idleId);
-      } else if (typeof idleId === "number") {
-        window.clearTimeout(idleId);
-      }
+      cleanup();
+      window.clearTimeout(timer);
     };
   }, [gtmId]);
 
