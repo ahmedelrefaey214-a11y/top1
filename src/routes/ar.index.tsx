@@ -23,12 +23,23 @@ export const Route = createFileRoute("/ar/")({
     const cms = loaderData?.cms;
     const heroUrl = resolveHomeHeroImageUrl(loaderData?.hero?.heroImageUrl?.trim() || "");
     const image = resolveStaticPageOgImage("home", cms);
-    // React 19 already emits <link rel=preload as=image> from the eager hero <img srcSet>.
-    // Do not add a second preload via extraLinks (was duplicating in <head>).
     const preloadTarget = heroUrl && !heroUrl.startsWith("data:") ? heroUrl : image;
+    const heroPreload = preloadTarget.includes("hero-top1-v3")
+      ? [
+          {
+            rel: "preload",
+            as: "image",
+            type: "image/webp",
+            href: "/hero-top1-v3-800.webp",
+            fetchPriority: "high",
+          },
+        ]
+      : [];
     return buildStaticPageHead("home", "/", {
       cms,
       image: preloadTarget,
+      // One href-only preload (no imageSrcSet) — pairs with single-src hero img.
+      extraLinks: heroPreload,
       locale: "ar",
     });
   },

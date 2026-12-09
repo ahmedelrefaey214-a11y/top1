@@ -133,19 +133,14 @@ function Hero() {
         <div className="hero-studio-visual animate-hero animate-hero-delay-3">
           <SiteImage
             key={heroSrc}
+            // Single 800w candidate — avoids dual React/extraLink preloads and cuts LCP load-delay.
             src={heroSrc.includes("hero-top1-v3") ? "/hero-top1-v3-800.webp" : heroSrc}
             alt={heroAlt}
             loading="eager"
             fetchPriority="high"
             width={1024}
             height={576}
-            sizes="(max-width: 1024px) 100vw, 560px"
-            {...(heroSrc.includes("hero-top1-v3")
-              ? {
-                  srcSet:
-                    "/hero-top1-v3-640.webp 640w, /hero-top1-v3-800.webp 800w, /hero-top1-v3.webp 1024w",
-                }
-              : {})}
+            sizes="100vw"
             wrapperClassName="hero-studio-photo"
             className="hero-studio-photo-img"
             onError={() => {

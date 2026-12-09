@@ -25,11 +25,22 @@ export const Route = createFileRoute("/en/")({
       loaderData?.hero?.heroImageUrlEn?.trim() || loaderData?.hero?.heroImageUrl?.trim() || "",
     );
     const image = resolveStaticPageOgImage("home", cms);
-    // React 19 already preloads the eager hero <img>; skip extraLinks to avoid duplicates.
     const preloadTarget = heroUrl && !heroUrl.startsWith("data:") ? heroUrl : image;
+    const heroPreload = preloadTarget.includes("hero-top1-v3")
+      ? [
+          {
+            rel: "preload",
+            as: "image",
+            type: "image/webp",
+            href: "/hero-top1-v3-800.webp",
+            fetchPriority: "high",
+          },
+        ]
+      : [];
     return buildStaticPageHead("home", "/", {
       cms,
       image: preloadTarget,
+      extraLinks: heroPreload,
       locale: "en",
     });
   },
