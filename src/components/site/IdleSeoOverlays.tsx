@@ -26,11 +26,12 @@ export function IdleSeoOverlays() {
     window.addEventListener("keydown", onInteract, { once: true });
     window.addEventListener("touchstart", onInteract, { once: true, passive: true });
 
+    // Prefer interaction; idle only as a late fallback so LCP lab runs aren't competing with overlays.
     let idleId: number | undefined;
     if ("requestIdleCallback" in window) {
-      idleId = window.requestIdleCallback(() => load(), { timeout: 4000 });
+      idleId = window.requestIdleCallback(() => load(), { timeout: 12000 });
     } else {
-      idleId = window.setTimeout(load, 2500) as unknown as number;
+      idleId = window.setTimeout(load, 8000) as unknown as number;
     }
 
     return () => {

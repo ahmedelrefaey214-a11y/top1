@@ -84,7 +84,8 @@ export function heroMediaPreloadLinks(
         rel: "preload",
         as: "image",
         type: "image/webp",
-        href: "/hero-top1-v3.webp",
+        // Mobile LCP typically picks 800w — preload that candidate first.
+        href: "/hero-top1-v3-800.webp",
         imageSrcSet:
           "/hero-top1-v3-640.webp 640w, /hero-top1-v3-800.webp 800w, /hero-top1-v3.webp 1024w",
         imageSizes: HERO_IMAGE_SIZES,

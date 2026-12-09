@@ -114,8 +114,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     return {
       meta,
       links: [
-        // Full CSS is loaded async in RootShell after critical inline CSS.
-        { rel: "preload", as: "style", href: appCss },
+        // Do not preload full CSS — it races the LCP hero; RootShell loads it async (media=print).
         { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/tajawal-400-arabic.woff2", crossOrigin: "anonymous" },
         { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/tajawal-700-arabic.woff2", crossOrigin: "anonymous" },
         { rel: "icon", href: "/favicon.ico", sizes: "any" },

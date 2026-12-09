@@ -13,10 +13,10 @@ export function DeferredFirebaseAnalytics() {
     };
 
     if (typeof window !== "undefined" && "requestIdleCallback" in window) {
-      const id = window.requestIdleCallback(boot, { timeout: 5000 });
+      const id = window.requestIdleCallback(boot, { timeout: 10000 });
       cancelIdle = () => window.cancelIdleCallback(id);
     } else {
-      const timer = setTimeout(boot, 2500);
+      const timer = setTimeout(boot, 6000);
       cancelIdle = () => clearTimeout(timer);
     }
 

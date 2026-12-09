@@ -62,21 +62,25 @@ function slimServiceForCard(service: WithId<Service>): WithId<Service> {
   return { ...rest, description: "" };
 }
 
-/** Portfolio cards on home — drop case-study bodies that bloat $_TSR HTML (~40KB+). */
+/** Portfolio cards on home — only fields the card UI reads. */
 function slimPortfolioForHomeCard(item: WithId<PortfolioItem>): WithId<PortfolioItem> {
   return {
-    ...item,
-    description: (item.description || "").slice(0, 180),
-    descriptionEn: item.descriptionEn ? item.descriptionEn.slice(0, 180) : item.descriptionEn,
-    challenge: "",
-    challengeEn: "",
-    solution: "",
-    solutionEn: "",
-    resultsSummary: "",
-    resultsSummaryEn: "",
-    caseMetrics: [],
-    technologies: [],
-  };
+    id: item.id,
+    title: item.title,
+    titleEn: item.titleEn,
+    slug: item.slug,
+    category: item.category,
+    categoryEn: item.categoryEn,
+    featured: item.featured,
+    order: item.order,
+    image: item.image,
+    imageAlt: item.imageAlt,
+    imageAltEn: item.imageAltEn,
+    client: item.client,
+    year: item.year,
+    description: (item.description || "").slice(0, 140),
+    descriptionEn: item.descriptionEn ? item.descriptionEn.slice(0, 140) : item.descriptionEn,
+  } as WithId<PortfolioItem>;
 }
 
 /**

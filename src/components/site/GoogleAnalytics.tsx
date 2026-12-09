@@ -12,10 +12,10 @@ function readMeasurementId(): string {
 function scheduleIdle(callback: () => void): () => void {
   if (typeof window === "undefined") return () => {};
   if ("requestIdleCallback" in window) {
-    const id = window.requestIdleCallback(callback, { timeout: 4000 });
+    const id = window.requestIdleCallback(callback, { timeout: 10000 });
     return () => window.cancelIdleCallback(id);
   }
-  const timer = globalThis.setTimeout(callback, 2000);
+  const timer = globalThis.setTimeout(callback, 6000);
   return () => globalThis.clearTimeout(timer);
 }
 
