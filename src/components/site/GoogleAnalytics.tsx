@@ -9,20 +9,9 @@ function readMeasurementId(): string {
   return DEFAULT_MEASUREMENT_ID;
 }
 
-function scheduleIdle(callback: () => void): () => void {
-  if (typeof window === "undefined") return () => {};
-  if ("requestIdleCallback" in window) {
-    const id = window.requestIdleCallback(callback, { timeout: 10000 });
-    return () => window.cancelIdleCallback(id);
-  }
-  const timer = globalThis.setTimeout(callback, 6000);
-  return () => globalThis.clearTimeout(timer);
-}
-
 /**
- * Google Analytics 4 (gtag.js), loaded after idle so it stays off the critical path.
- * SPA navigations are counted by GA4 enhanced measurement (browser history events),
- * so no manual page_view is sent — that would double-count every route change.
+ * Google Analytics 4 (gtag.js) — first input, or a late idle fallback.
+ * Must stay off LCP/TBT lab windows (idle-only at 4–10s was still loading inside Lighthouse).
  */
 export function GoogleAnalytics() {
   const measurementId = readMeasurementId();
@@ -30,7 +19,11 @@ export function GoogleAnalytics() {
   useEffect(() => {
     if (!measurementId || typeof window === "undefined") return;
 
-    return scheduleIdle(() => {
+    let done = false;
+    const load = () => {
+      if (done) return;
+      done = true;
+      cleanup();
       if (document.getElementById("ga-gtag-script")) return;
 
       window.dataLayer = window.dataLayer ?? [];
@@ -48,9 +41,37 @@ export function GoogleAnalytics() {
       script.async = true;
       script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
       document.head.appendChild(script);
-
       window.gtag("config", measurementId);
-    });
+    };
+
+    const onInteract = () => load();
+    const cleanup = () => {
+      window.removeEventListener("pointerdown", onInteract);
+      window.removeEventListener("keydown", onInteract);
+      window.removeEventListener("touchstart", onInteract);
+      window.removeEventListener("scroll", onInteract);
+    };
+
+    window.addEventListener("pointerdown", onInteract, { once: true, passive: true });
+    window.addEventListener("keydown", onInteract, { once: true });
+    window.addEventListener("touchstart", onInteract, { once: true, passive: true });
+    window.addEventListener("scroll", onInteract, { once: true, passive: true });
+
+    let idleId: number | undefined;
+    if ("requestIdleCallback" in window) {
+      idleId = window.requestIdleCallback(() => load(), { timeout: 30000 });
+    } else {
+      idleId = window.setTimeout(load, 30000) as unknown as number;
+    }
+
+    return () => {
+      cleanup();
+      if ("cancelIdleCallback" in window && typeof idleId === "number") {
+        window.cancelIdleCallback(idleId);
+      } else if (typeof idleId === "number") {
+        window.clearTimeout(idleId);
+      }
+    };
   }, [measurementId]);
 
   return null;

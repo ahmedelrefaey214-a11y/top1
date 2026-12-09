@@ -25,13 +25,28 @@ export function GoogleTagManager() {
       document.head.appendChild(script);
     };
 
-    // Keep GTM off the LCP/TBT critical path (same posture as GA).
+    const onInteract = () => boot();
+    window.addEventListener("pointerdown", onInteract, { once: true, passive: true });
+    window.addEventListener("keydown", onInteract, { once: true });
+    window.addEventListener("scroll", onInteract, { once: true, passive: true });
+
+    let idleId: number | undefined;
     if ("requestIdleCallback" in window) {
-      const id = window.requestIdleCallback(boot, { timeout: 10000 });
-      return () => window.cancelIdleCallback(id);
+      idleId = window.requestIdleCallback(boot, { timeout: 30000 });
+    } else {
+      idleId = window.setTimeout(boot, 30000) as unknown as number;
     }
-    const timer = window.setTimeout(boot, 6000);
-    return () => window.clearTimeout(timer);
+
+    return () => {
+      window.removeEventListener("pointerdown", onInteract);
+      window.removeEventListener("keydown", onInteract);
+      window.removeEventListener("scroll", onInteract);
+      if ("cancelIdleCallback" in window && typeof idleId === "number") {
+        window.cancelIdleCallback(idleId);
+      } else if (typeof idleId === "number") {
+        window.clearTimeout(idleId);
+      }
+    };
   }, [gtmId]);
 
   if (!gtmId) return null;
