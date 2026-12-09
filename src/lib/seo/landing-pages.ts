@@ -1,6 +1,7 @@
 import type { BreadcrumbItem } from "@/lib/seo";
 import type { InternalLink } from "@/lib/seo/internal-links";
 import { LOCATION_LINKS } from "@/lib/seo/internal-links";
+import { SEO_LANDING_PATHS } from "@/lib/seo/landing-paths";
 
 export type LandingAreaServed = {
   "@type": "Country" | "City" | "AdministrativeArea";
@@ -1270,4 +1271,14 @@ export const SEO_LANDING_PAGES: LandingPageContent[] = [
 
 export function getLandingPageByPath(path: string): LandingPageContent | undefined {
   return SEO_LANDING_PAGES.find((p) => p.path === path);
+}
+
+/** Guard: path-only list used by sitemap/ISR must match full landing catalog. */
+const _landingPathSet = new Set<string>(SEO_LANDING_PATHS);
+const _missing = SEO_LANDING_PAGES.map((p) => p.path).filter((p) => !_landingPathSet.has(p));
+const _extra = SEO_LANDING_PATHS.filter((p) => !SEO_LANDING_PAGES.some((page) => page.path === p));
+if (_missing.length || _extra.length) {
+  throw new Error(
+    `SEO_LANDING_PATHS out of sync (missing=${_missing.join(",") || "—"} extra=${_extra.join(",") || "—"})`,
+  );
 }

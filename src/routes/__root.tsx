@@ -16,11 +16,13 @@ import { SiteHeader } from "../components/site/SiteHeader";
 import { SiteFooter } from "../components/site/SiteFooter";
 import { WhatsAppButton } from "../components/site/WhatsAppButton";
 import { DeferredFirebaseAnalytics } from "../components/site/DeferredFirebaseAnalytics";
+import { IdleSeoOverlays } from "../components/site/IdleSeoOverlays";
 import { GoogleAnalytics } from "../components/site/GoogleAnalytics";
 import { GoogleTagManager } from "../components/site/GoogleTagManager";
 import { ToastProvider } from "../components/site/Toast";
 import { SITE_NAME } from "@/lib/site-config";
 import { rootJsonLdScripts } from "@/lib/seo";
+import { CRITICAL_CSS } from "@/lib/seo/critical-css";
 import { LocaleProvider, useT } from "@/providers/LocaleProvider";
 import {
   applyDocumentLocale,
@@ -112,7 +114,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     return {
       meta,
       links: [
-        { rel: "stylesheet", href: appCss },
+        // Full CSS is loaded async in RootShell after critical inline CSS.
+        { rel: "preload", as: "style", href: appCss },
         { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/tajawal-400-arabic.woff2", crossOrigin: "anonymous" },
         { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/tajawal-700-arabic.woff2", crossOrigin: "anonymous" },
         { rel: "icon", href: "/favicon.ico", sizes: "any" },
@@ -142,7 +145,19 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang={locale} dir={locale === "en" ? "ltr" : "rtl"} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: LOCALE_BOOTSTRAP_SCRIPT }} />
+        <style dangerouslySetInnerHTML={{ __html: CRITICAL_CSS }} />
         <HeadContent />
+        {/* Async full stylesheet — critical CSS covers shell/hero until this applies. */}
+        <link id="app-full-css" rel="stylesheet" href={appCss} media="print" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(l){if(!l)return;function f(){l.media='all'}l.addEventListener('load',f);if(l.sheet)f();setTimeout(f,2500)})(document.getElementById('app-full-css'));",
+          }}
+        />
+        <noscript>
+          <link rel="stylesheet" href={appCss} />
+        </noscript>
       </head>
       <body>
         {children}
@@ -167,6 +182,7 @@ function RootComponent() {
         <ToastProvider>
           {/* Auth + Firestore stay out of the public shell — see AdminProviders under /admin */}
           {!isAdminRoute ? <DeferredFirebaseAnalytics /> : null}
+          {!isAdminRoute ? <IdleSeoOverlays /> : null}
           {!isAdminRoute ? <GoogleAnalytics /> : null}
           <GoogleTagManager />
           {isAdminRoute ? (

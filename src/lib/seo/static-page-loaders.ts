@@ -9,7 +9,7 @@ import {
   getTestimonials,
 } from "@/lib/cms/content-service";
 import { loadPublishedPageSeo } from "@/lib/seo/cms-page-seo";
-import type { BlogPost, CmsPage, Service, WithId } from "@/types/cms";
+import type { BlogPost, CmsPage, PortfolioItem, Service, WithId } from "@/types/cms";
 
 /** Listing SEO loaders only need meta fields — drop heavy page sections. */
 function slimCmsPage(cms: WithId<CmsPage> | null): WithId<CmsPage> | null {
@@ -62,9 +62,27 @@ function slimServiceForCard(service: WithId<Service>): WithId<Service> {
   return { ...rest, description: "" };
 }
 
+/** Portfolio cards on home — drop case-study bodies that bloat $_TSR HTML (~40KB+). */
+function slimPortfolioForHomeCard(item: WithId<PortfolioItem>): WithId<PortfolioItem> {
+  return {
+    ...item,
+    description: (item.description || "").slice(0, 180),
+    descriptionEn: item.descriptionEn ? item.descriptionEn.slice(0, 180) : item.descriptionEn,
+    challenge: "",
+    challengeEn: "",
+    solution: "",
+    solutionEn: "",
+    resultsSummary: "",
+    resultsSummaryEn: "",
+    caseMetrics: [],
+    technologies: [],
+  };
+}
+
 /**
  * Same data as `/api/cms/home` (blogMax 3), trimmed for the homepage cards so the home
  * sections render in SSR HTML instead of only after the client bundle fetches.
+ * Keep the dehydrated payload small — home HTML was ~130KB vs ~46KB city pages.
  */
 export async function loadHomeBundleForSsr() {
   const [settings, services, portfolio, stats, testimonials, faqs, blog, authors] =
@@ -79,15 +97,27 @@ export async function loadHomeBundleForSsr() {
       getAuthors(),
     ]);
   const { alignStatsWithPortfolio } = await import("@/lib/cms/stats-utils");
+  const slimPortfolio = portfolio.map(slimPortfolioForHomeCard);
+  // Home mid-fold shows a handful of cards — don't dehydrate the entire catalog.
+  const homePortfolio = slimPortfolio.slice(0, 6);
+  const homeServices = services.map(slimServiceForCard).slice(0, 6);
+  const homeTestimonials = testimonials.slice(0, 4);
+  const homeFaqs = faqs.slice(0, 4);
+  // Authors: ids/names only for blog cards — drop bios from $_TSR HTML.
+  const homeAuthors = authors.slice(0, 3).map((a) => ({
+    ...a,
+    bio: "",
+    bioEn: "",
+  }));
   return {
     settings,
-    services: services.map(slimServiceForCard),
-    portfolio,
-    stats: alignStatsWithPortfolio(stats, portfolio),
-    testimonials,
-    faqs,
+    services: homeServices,
+    portfolio: homePortfolio,
+    stats: alignStatsWithPortfolio(stats, portfolio).slice(0, 4),
+    testimonials: homeTestimonials,
+    faqs: homeFaqs,
     blog: blog.map(slimBlogPostForListing),
-    authors,
+    authors: homeAuthors,
   };
 }
 

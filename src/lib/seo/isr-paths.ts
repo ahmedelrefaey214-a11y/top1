@@ -1,4 +1,4 @@
-import { SEO_LANDING_PAGES } from "@/lib/seo/landing-pages";
+import { SEO_LANDING_PATHS } from "@/lib/seo/landing-paths";
 import { CONTENT_ISR_SECONDS, LONG_ISR_SECONDS } from "@/lib/seo/isr-ttl";
 
 export { CONTENT_ISR_SECONDS, LONG_ISR_SECONDS };
@@ -18,7 +18,7 @@ function localePairs(path: string): string[] {
  * Locale is always from the URL (`/ar`, `/en`) — never cookies.
  */
 export function phase1PublicPaths(): string[] {
-  const landings = SEO_LANDING_PAGES.flatMap((p) => localePairs(p.path));
+  const landings = SEO_LANDING_PATHS.flatMap((p) => localePairs(p));
   return [
     "/ar",
     "/en",

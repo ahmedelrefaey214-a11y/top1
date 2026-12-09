@@ -1,4 +1,4 @@
-import { SEO_LANDING_PAGES } from "@/lib/seo/landing-pages";
+import { SEO_LANDING_PATHS } from "@/lib/seo/landing-paths";
 import { PERMANENT_REDIRECTS } from "@/lib/seo/permanent-redirects";
 
 /**
@@ -118,9 +118,9 @@ export function getPublicStaticSitemapPaths(): PublicStaticSitemapPath[] {
     if (path) paths.add(path);
   }
 
-  for (const landing of SEO_LANDING_PAGES) {
-    if (!PERMANENT_REDIRECTS[landing.path]) {
-      paths.add(landing.path);
+  for (const landingPath of SEO_LANDING_PATHS) {
+    if (!PERMANENT_REDIRECTS[landingPath]) {
+      paths.add(landingPath);
     }
   }
 

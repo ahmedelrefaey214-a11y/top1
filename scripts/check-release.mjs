@@ -36,10 +36,24 @@ for (const [src] of fromVercel) {
   }
 }
 
-// 2) robots route must disallow /api and /admin
+// 2) robots route must disallow /api and /admin; keep AI answer bots crawlable.
+// Do NOT Disallow /media — Google must crawl it to honor X-Robots-Tag: noindex.
 const robots = read("src/routes/robots[.]txt.ts");
 for (const needle of ["Disallow: /admin", "Disallow: /api", "Allow: /", "Sitemap:"]) {
   if (!robots.includes(needle)) errors.push(`robots route missing: ${needle}`);
+}
+if (/Disallow:\s*\/media\b/.test(robots)) {
+  errors.push(
+    "robots must not Disallow /media (blocks crawl so Google never sees X-Robots-Tag: noindex)",
+  );
+}
+for (const bot of ["GPTBot", "ClaudeBot", "ChatGPT-User", "anthropic-ai", "CCBot"]) {
+  if (new RegExp(`User-agent: ${bot}\\s*\\nDisallow: /\\s*($|\\n)`).test(robots)) {
+    errors.push(`robots must not block ${bot} (GEO / AI citations)`);
+  }
+}
+if (!robots.includes("User-agent: Bytespider")) {
+  warnings.push("robots should still block Bytespider");
 }
 
 // 3) Firebase files

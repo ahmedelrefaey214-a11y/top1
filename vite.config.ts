@@ -150,32 +150,51 @@ export default defineConfig(({ command, mode }) => {
       ],
     },
     build: {
-      // Only preload the entry + react-dom; other chunks fetch as normal deps without <link rel=modulepreload>.
+      // Vite-level filter (SSR TanStack may still emit preloads — stripped again in server.ts).
       modulePreload: {
         resolveDependencies(_filename, deps) {
           return deps.filter(
-            (dep) => dep.includes("vendor-react-dom") || /\/index-[^/]+\.js$/.test(dep),
+            (dep) =>
+              dep.includes("vendor-react-dom") ||
+              dep.includes("rolldown-runtime") ||
+              /\/index-[^/]+\.js$/.test(dep),
           );
         },
       },
       rollupOptions: {
         output: {
-          // Merge micro chunks; keep react-dom critical; park mid-weight libs in one deferred chunk.
+          // Fold micros into named chunks; keep react-dom critical; park landing copy alone.
           experimentalMinChunkSize: 12_000,
           manualChunks(id) {
             const norm = id.replace(/\\/g, "/");
-            if (norm.includes("/src/lib/seo/landing-pages")) return "app-deferred";
-            if (norm.includes("/src/lib/i18n/localize-cms") || norm.includes("/src/lib/i18n/landing-en")) {
-              return "app-deferred";
+            // Landing copy only — idle/interaction via IdleSeoOverlays; never modulepreload.
+            if (
+              norm.includes("/src/lib/seo/landing-pages") ||
+              norm.includes("/src/lib/seo/landing-head") ||
+              norm.includes("/src/lib/i18n/landing-en") ||
+              norm.includes("/src/lib/i18n/localize-landing")
+            ) {
+              return "seo-overlays";
             }
-            if (norm.includes("/src/lib/i18n/messages")) return "app-deferred";
-            if (norm.includes("/src/lib/seo/") && !norm.includes("landing-pages")) return "app-deferred";
+            // Hydration shell (not preloaded): i18n/CMS helpers, SEO utils, mid-weight UI.
+            if (norm.includes("/src/lib/i18n/localize-cms") || norm.includes("/src/lib/i18n/messages")) {
+              return "app-shell";
+            }
+            if (
+              norm.includes("/src/lib/seo/") &&
+              !norm.includes("landing-pages") &&
+              !norm.includes("landing-head")
+            ) {
+              return "app-shell";
+            }
             if (norm.includes("/src/lib/cms/admin-utils") || norm.includes("/src/lib/cms/icons")) {
-              return "app-deferred";
+              return "app-shell";
             }
-            if (norm.includes("/src/lib/utils") || norm.includes("/src/utils")) return "app-deferred";
+            if (norm.includes("/src/lib/utils") || norm.includes("/src/utils")) {
+              return "app-shell";
+            }
             if (norm.includes("tailwind-merge") || norm.includes("/clsx/") || norm.includes("/class-variance")) {
-              return "app-deferred";
+              return "app-shell";
             }
             if (!norm.includes("node_modules")) return;
             if (
@@ -186,12 +205,12 @@ export default defineConfig(({ command, mode }) => {
               return "vendor-react-dom";
             }
             if (norm.includes("/@tanstack/react-router") || norm.includes("/@tanstack/router-core")) {
-              return "app-deferred";
+              return "app-shell";
             }
             if (norm.includes("/@tanstack/react-query") || norm.includes("/@tanstack/query-core")) {
-              return "app-deferred";
+              return "app-shell";
             }
-            if (norm.includes("/lucide-react/")) return "app-deferred";
+            if (norm.includes("/lucide-react/")) return "app-shell";
             // Admin-heavy: keep off the marketing critical path.
             if (norm.includes("@firebase/firestore") || norm.includes("/firebase/firestore")) {
               return "vendor-firestore";

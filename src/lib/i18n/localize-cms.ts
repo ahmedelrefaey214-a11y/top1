@@ -11,11 +11,9 @@ import type { Locale } from "@/lib/i18n/locale";
 import { BLOG_AR, BLOG_EN } from "@/lib/i18n/blog-copy";
 import { CMS_PHRASE_EN, PORTFOLIO_EN, SERVICE_EN } from "@/lib/i18n/cms-en";
 import { AUTHOR_EN, FAQ_EN, STAT_EN, TESTIMONIAL_EN } from "@/lib/i18n/cms-misc-en";
-import { ALL_LANDING_EN } from "@/lib/i18n/landing-en";
 import { blogPostSlug, portfolioItemSlug } from "@/lib/cms/admin-utils";
 import { enrichPortfolioItem } from "@/lib/cms/portfolio-enrichment";
 import { serviceSlugCandidates } from "@/lib/seo/service-slug-aliases";
-import type { LandingPageContent } from "@/lib/seo/landing-pages";
 
 function lookupServiceEn(slug: string) {
   const normalized = slug.trim().toLowerCase();
@@ -232,35 +230,6 @@ export function localizePortfolio<T extends PortfolioItem>(item: T, locale: Loca
     metaTitle: pickLocaleText(base.metaTitle, base.metaTitleEn, locale) || base.metaTitle,
     metaDescription:
       pickLocaleText(base.metaDescription, base.metaDescriptionEn, locale) || base.metaDescription,
-  };
-}
-
-export function localizeLanding<T extends LandingPageContent>(page: T, locale: Locale): T {
-  if (locale !== "en") return page;
-  const en = ALL_LANDING_EN[page.slug];
-  if (!en) return page;
-  const metaTitle = `${en.title} | Top1Markting`;
-  const metaDescription =
-    en.intro[0]?.slice(0, 160) || page.metaDescription;
-  return {
-    ...page,
-    title: en.title,
-    metaTitle,
-    metaDescription,
-    h1: en.h1,
-    tagline: en.tagline,
-    intro: en.intro,
-    features: en.features,
-    process: en.process,
-    faqs: en.faqs,
-    breadcrumbs: en.breadcrumbs,
-    highlights: en.highlights ?? page.highlights,
-    featuresTitle: en.featuresTitle ?? page.featuresTitle,
-    featuresDesc: en.featuresDesc ?? page.featuresDesc,
-    processTitle: en.processTitle ?? page.processTitle,
-    processDesc: en.processDesc ?? page.processDesc,
-    worksTitle: en.worksTitle ?? page.worksTitle,
-    worksDesc: en.worksDesc ?? page.worksDesc,
   };
 }
 

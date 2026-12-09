@@ -20,13 +20,58 @@
       "permanent": true
     },
     {
+      "source": "/services/web-design",
+      "destination": "/ar/web-design-saudi-arabia",
+      "permanent": true
+    },
+    {
+      "source": "/ar/services/web-design",
+      "destination": "/ar/web-design-saudi-arabia",
+      "permanent": true
+    },
+    {
+      "source": "/en/services/web-design",
+      "destination": "/en/web-design-saudi-arabia",
+      "permanent": true
+    },
+    {
+      "source": "/services/seo",
+      "destination": "/ar/seo-services",
+      "permanent": true
+    },
+    {
+      "source": "/ar/services/seo",
+      "destination": "/ar/seo-services",
+      "permanent": true
+    },
+    {
+      "source": "/en/services/seo",
+      "destination": "/en/seo-services",
+      "permanent": true
+    },
+    {
+      "source": "/sa",
+      "destination": "/ar/web-design-saudi-arabia",
+      "permanent": true
+    },
+    {
+      "source": "/ar/sa",
+      "destination": "/ar/web-design-saudi-arabia",
+      "permanent": true
+    },
+    {
+      "source": "/en/sa",
+      "destination": "/en/web-design-saudi-arabia",
+      "permanent": true
+    },
+    {
       "source": "/services/web-design-development",
-      "destination": "/ar/services/web-design",
+      "destination": "/ar/web-design-saudi-arabia",
       "permanent": true
     },
     {
       "source": "/services/seo-optimization",
-      "destination": "/ar/services/seo",
+      "destination": "/ar/seo-services",
       "permanent": true
     },
     {
@@ -41,32 +86,32 @@
     },
     {
       "source": "/services/web-apps",
-      "destination": "/ar/services/web-design",
+      "destination": "/ar/web-design-saudi-arabia",
       "permanent": true
     },
     {
       "source": "/ar/services/web-apps",
-      "destination": "/ar/services/web-design",
+      "destination": "/ar/web-design-saudi-arabia",
       "permanent": true
     },
     {
       "source": "/en/services/web-apps",
-      "destination": "/en/services/web-design",
+      "destination": "/en/web-design-saudi-arabia",
       "permanent": true
     },
     {
       "source": "/services/ecommerce",
-      "destination": "/ar/services/ecommerce-development",
+      "destination": "/ar/ecommerce-development",
       "permanent": true
     },
     {
       "source": "/ar/services/ecommerce",
-      "destination": "/ar/services/ecommerce-development",
+      "destination": "/ar/ecommerce-development",
       "permanent": true
     },
     {
       "source": "/en/services/ecommerce",
-      "destination": "/en/services/ecommerce-development",
+      "destination": "/en/ecommerce-development",
       "permanent": true
     },
     {

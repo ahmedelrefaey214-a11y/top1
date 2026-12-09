@@ -12,14 +12,13 @@ import {
   resolvePublicSiteUrl,
 } from "@/lib/site-config";
 import { SITE_SOCIAL_SAME_AS } from "@/lib/site-social";
-import type { LandingPageContent } from "@/lib/seo/landing-pages";
 import type { BlogPost, CmsPage, FaqItem, PortfolioItem, Service } from "@/types/cms";
 import { blogPostSlug, flattenTitle, portfolioItemSlug } from "@/lib/cms/admin-utils";
 import { stripHtml } from "@/lib/seo/blog-utils";
 import { normalizeIntlPhone } from "@/lib/phone";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/locale";
 import { hreflangPair, stripLocalePrefix, withLocalePrefix } from "@/lib/i18n/locale-path";
-import { localizeBlogPost, localizeLanding } from "@/lib/i18n/localize-cms";
+import { localizeBlogPost } from "@/lib/i18n/localize-cms";
 import { getMessages } from "@/lib/i18n/messages";
 import { isCityServiceBlogSlug, stripCityFromBlogCopy } from "@/lib/seo/city-blog-support";
 
@@ -73,18 +72,6 @@ export const OG_IMAGE_BY_TYPE = {
   blog: "/og/blog-1200x630.jpg",
   portfolio: "/og/portfolio-1200x630.jpg",
 } as const;
-
-function landingOgImageForSlug(slug: string): string {
-  // City / location money pages → city OG; national capability hubs → service OG.
-  if (
-    /riyadh|jeddah|dammam|khobar|qassim|buraidah|dubai|abu-dhabi|sharjah|saudi-arabia/i.test(
-      slug,
-    )
-  ) {
-    return OG_IMAGE_BY_TYPE.city;
-  }
-  return OG_IMAGE_BY_TYPE.service;
-}
 
 export const STATIC_PAGE_OG_FALLBACK: Record<keyof typeof STATIC_PAGE_SEO, string> = {
   home: SITE_LOGO_URL,
@@ -864,73 +851,6 @@ function creativeWorkSchemaForHead(item: PortfolioItem, path: string) {
         }
       : {}),
   };
-}
-
-export function buildLandingPageHead(page: LandingPageContent, locale: Locale = DEFAULT_LOCALE) {
-  const localized = localizeLanding(page, locale);
-  const areaServed = localized.areaServed?.length ? localized.areaServed : [...SEO_AREAS_SERVED];
-  const path = withLocalePrefix(locale, localized.path);
-  const scripts: Array<{ type: string; children: string }> = [
-    jsonLdScript(
-      breadcrumbSchema(
-        localized.breadcrumbs.map((crumb) => ({
-          ...crumb,
-          path: withLocalePrefix(locale, stripLocalePrefix(crumb.path)),
-        })),
-      ),
-    ),
-    jsonLdScript({
-      "@context": "https://schema.org",
-      "@type": "Service",
-      name: localized.title,
-      description: localized.metaDescription,
-      url: absoluteUrl(path),
-      provider: {
-        "@type": "Organization",
-        name: SITE_NAME,
-        url: absoluteUrl(withLocalePrefix(locale, "/")),
-      },
-      areaServed,
-      inLanguage: locale === "en" ? "en" : "ar-SA",
-    }),
-  ];
-  if (localized.faqs.length) {
-    scripts.push(
-      jsonLdScript({
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        mainEntity: localized.faqs.map((faq) => ({
-          "@type": "Question",
-          name: faq.question,
-          acceptedAnswer: { "@type": "Answer", text: stripHtml(faq.answer) },
-        })),
-      }),
-    );
-  }
-  if (localized.process.length >= 2) {
-    scripts.push(
-      jsonLdScript({
-        "@context": "https://schema.org",
-        "@type": "HowTo",
-        name: localized.h1,
-        description: localized.metaDescription,
-        step: localized.process.map((step, index) => ({
-          "@type": "HowToStep",
-          position: index + 1,
-          name: step.title,
-          text: step.description,
-        })),
-      }),
-    );
-  }
-  return buildPageHead({
-    title: localized.metaTitle,
-    description: localized.metaDescription,
-    path,
-    image: landingOgImageForSlug(localized.slug),
-    scripts,
-    locale,
-  });
 }
 
 export function rootJsonLdScripts() {

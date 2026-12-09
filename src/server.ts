@@ -5,6 +5,7 @@ import { renderErrorPage } from "./lib/error-page";
 import { applySecurityHeaders } from "./lib/security/headers";
 import { legacyToArabicPath } from "./lib/i18n/locale-path";
 import { PERMANENT_REDIRECTS } from "./lib/seo/permanent-redirects";
+import { stripNonCriticalModulePreloads } from "./lib/seo/strip-modulepreloads";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -54,6 +55,19 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
   );
 }
 
+/** Drop non-critical modulepreload so seo-overlays / locale crumbs are not treated as LCP-critical. */
+async function maybeStripModulePreloads(response: Response): Promise<Response> {
+  const contentType = response.headers.get("content-type") ?? "";
+  if (!contentType.includes("text/html") || response.status >= 400) return response;
+  // Avoid buffering streamed responses that are not fully HTML yet when possible —
+  // marketing HTML from Nitro is complete bodies in practice on Vercel.
+  const html = await response.text();
+  const next = stripNonCriticalModulePreloads(html);
+  const headers = new Headers(response.headers);
+  headers.delete("content-length");
+  return new Response(next, { status: response.status, statusText: response.statusText, headers });
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
@@ -83,7 +97,8 @@ export default {
 
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return applySecurityHeaders(await normalizeCatastrophicSsrResponse(response));
+      const normalized = await normalizeCatastrophicSsrResponse(response);
+      return applySecurityHeaders(await maybeStripModulePreloads(normalized));
     } catch (error) {
       console.error(error);
       return applySecurityHeaders(

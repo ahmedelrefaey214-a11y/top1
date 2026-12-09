@@ -11,23 +11,41 @@ export const PERMANENT_REDIRECTS: Readonly<Record<string, string>> = {
   "/egypt": "/ar/web-design-saudi-arabia",
   /** Short URL → Saudi web-design landing */
   "/web-design": "/ar/web-design-saudi-arabia",
+  /**
+   * Money-page owners (anti-cannibalization):
+   * national web design → /web-design-saudi-arabia
+   * national SEO → /seo-services
+   * CMS /services/* capability pages redirect to those landings.
+   */
+  "/services/web-design": "/ar/web-design-saudi-arabia",
+  "/ar/services/web-design": "/ar/web-design-saudi-arabia",
+  "/en/services/web-design": "/en/web-design-saudi-arabia",
+  "/services/seo": "/ar/seo-services",
+  "/ar/services/seo": "/ar/seo-services",
+  "/en/services/seo": "/en/seo-services",
+  /** Broken locale stub from legacy /sa */
+  "/sa": "/ar/web-design-saudi-arabia",
+  "/ar/sa": "/ar/web-design-saudi-arabia",
+  "/en/sa": "/en/web-design-saudi-arabia",
   /** Legacy / invented slugs that previously 404'd */
-  "/services/web-design-development": "/ar/services/web-design",
-  "/services/seo-optimization": "/ar/services/seo",
+  "/services/web-design-development": "/ar/web-design-saudi-arabia",
+  "/services/seo-optimization": "/ar/seo-services",
   "/services/ecommerce-development": "/ar/ecommerce-development",
   "/services/ui-ux-design": "/ar/services/ui-ux",
   /** Dead legacy service paths observed in Live Audit */
-  "/services/web-apps": "/ar/services/web-design",
-  "/ar/services/web-apps": "/ar/services/web-design",
-  "/en/services/web-apps": "/en/services/web-design",
-  "/services/ecommerce": "/ar/services/ecommerce-development",
-  "/ar/services/ecommerce": "/ar/services/ecommerce-development",
-  "/en/services/ecommerce": "/en/services/ecommerce-development",
+  "/services/web-apps": "/ar/web-design-saudi-arabia",
+  "/ar/services/web-apps": "/ar/web-design-saudi-arabia",
+  "/en/services/web-apps": "/en/web-design-saudi-arabia",
+  "/services/ecommerce": "/ar/ecommerce-development",
+  "/ar/services/ecommerce": "/ar/ecommerce-development",
+  "/en/services/ecommerce": "/en/ecommerce-development",
   "/saudi-web-design": "/ar/web-design-saudi-arabia",
   "/saudi-seo-services": "/ar/seo-services",
   /** Legacy Riyadh URL → dedicated Riyadh landing (not national) */
   "/riyadh-web-development": "/ar/web-design-riyadh",
   "/case-studies": "/ar/portfolio",
+  /** Vercel wildcard mirror — server.ts still matches exact paths only. */
+  "/case-studies/:path*": "/ar/portfolio",
   /** Removed cookies policy page — keep old URLs from indexing as soft 404 */
   "/cookies": "/ar/privacy",
   /** Removed public pricing page — quotes via contact */

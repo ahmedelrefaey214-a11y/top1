@@ -4,7 +4,7 @@ import type { LandingPageContent } from "@/lib/seo/landing-pages";
 import { BreadcrumbNav } from "@/components/seo/BreadcrumbNav";
 import { InternalLinksBlock } from "@/components/seo/InternalLinksBlock";
 import { LocaleLink } from "@/components/site/LocaleLink";
-import { localizeLanding } from "@/lib/i18n/localize-cms";
+import { localizeLanding } from "@/lib/i18n/localize-landing";
 import { withLocalePrefix } from "@/lib/i18n/locale-path";
 import { whatsAppHref } from "@/lib/whatsapp";
 import { useLocale } from "@/providers/LocaleProvider";

@@ -1,6 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { SeoLandingTemplate } from "@/components/seo/SeoLandingTemplate";
-import { buildLandingPageHead, notFoundHead } from "@/lib/seo";
+import { notFoundHead } from "@/lib/seo";
+import { buildLandingPageHead } from "@/lib/seo/landing-head";
 import { getLandingPageByPath } from "@/lib/seo/landing-pages";
 
 const NOINDEX_HEADERS = { "X-Robots-Tag": "noindex, nofollow" };
