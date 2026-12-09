@@ -133,7 +133,7 @@ function Hero() {
         <div className="hero-studio-visual animate-hero animate-hero-delay-3">
           <SiteImage
             key={heroSrc}
-            src={heroSrc}
+            src={heroSrc.includes("hero-top1-v3") ? "/hero-top1-v3-800.webp" : heroSrc}
             alt={heroAlt}
             loading="eager"
             fetchPriority="high"

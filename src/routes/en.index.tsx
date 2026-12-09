@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Home } from "@/routes/index";
-import { heroMediaPreloadLinks } from "@/lib/cms/media-srcset";
-import { absoluteImageUrl, buildStaticPageHead, resolveStaticPageOgImage } from "@/lib/seo";
+import { buildStaticPageHead, resolveStaticPageOgImage } from "@/lib/seo";
 import { resolveHomeHeroImageUrl } from "@/lib/site-images";
 import {
   loadHomeBundleFn,
@@ -26,11 +25,11 @@ export const Route = createFileRoute("/en/")({
       loaderData?.hero?.heroImageUrlEn?.trim() || loaderData?.hero?.heroImageUrl?.trim() || "",
     );
     const image = resolveStaticPageOgImage("home", cms);
+    // React 19 already preloads the eager hero <img>; skip extraLinks to avoid duplicates.
     const preloadTarget = heroUrl && !heroUrl.startsWith("data:") ? heroUrl : image;
     return buildStaticPageHead("home", "/", {
       cms,
       image: preloadTarget,
-      extraLinks: heroMediaPreloadLinks(preloadTarget, absoluteImageUrl),
       locale: "en",
     });
   },

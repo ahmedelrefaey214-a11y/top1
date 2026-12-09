@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Home } from "@/routes/index";
-import { heroMediaPreloadLinks } from "@/lib/cms/media-srcset";
-import { absoluteImageUrl, buildStaticPageHead, resolveStaticPageOgImage } from "@/lib/seo";
+import { buildStaticPageHead, resolveStaticPageOgImage } from "@/lib/seo";
 import { resolveHomeHeroImageUrl } from "@/lib/site-images";
 import {
   loadHomeBundleFn,
@@ -24,11 +23,12 @@ export const Route = createFileRoute("/ar/")({
     const cms = loaderData?.cms;
     const heroUrl = resolveHomeHeroImageUrl(loaderData?.hero?.heroImageUrl?.trim() || "");
     const image = resolveStaticPageOgImage("home", cms);
+    // React 19 already emits <link rel=preload as=image> from the eager hero <img srcSet>.
+    // Do not add a second preload via extraLinks (was duplicating in <head>).
     const preloadTarget = heroUrl && !heroUrl.startsWith("data:") ? heroUrl : image;
     return buildStaticPageHead("home", "/", {
       cms,
       image: preloadTarget,
-      extraLinks: heroMediaPreloadLinks(preloadTarget, absoluteImageUrl),
       locale: "ar",
     });
   },
