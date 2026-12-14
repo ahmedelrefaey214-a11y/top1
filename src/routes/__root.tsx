@@ -7,14 +7,34 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 import { useRouterState } from "@tanstack/react-router";
 
 import appCss from "../styles.css?url";
 import { reportClientError } from "../lib/client-error-reporting";
 import { SiteHeader } from "../components/site/SiteHeader";
-import { SiteFooter } from "../components/site/SiteFooter";
-import { WhatsAppButton } from "../components/site/WhatsAppButton";
+
+const SiteFooter = lazy(() =>
+  import("../components/site/SiteFooter").then((m) => ({ default: m.SiteFooter })),
+);
+const WhatsAppButton = lazy(() =>
+  import("../components/site/WhatsAppButton").then((m) => ({ default: m.WhatsAppButton })),
+);
+
+/** Mount the float button after the first interactive window so it stays out of TBT. */
+function DeferredWhatsAppButton() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setReady(true), 3500);
+    return () => window.clearTimeout(timer);
+  }, []);
+  if (!ready) return null;
+  return (
+    <Suspense fallback={null}>
+      <WhatsAppButton />
+    </Suspense>
+  );
+}
 import { IdleSeoOverlays } from "../components/site/IdleSeoOverlays";
 import { GoogleAnalytics } from "../components/site/GoogleAnalytics";
 import { GoogleTagManager } from "../components/site/GoogleTagManager";
@@ -207,8 +227,10 @@ function PublicShell() {
       <main id="main-content" className="flex-1" tabIndex={-1}>
         <Outlet />
       </main>
-      <SiteFooter />
-      <WhatsAppButton />
+      <Suspense fallback={null}>
+        <SiteFooter />
+      </Suspense>
+      <DeferredWhatsAppButton />
     </div>
   );
 }
