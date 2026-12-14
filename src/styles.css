@@ -6,6 +6,14 @@
 
 /* Self-hosted Tajawal — must pair with public/fonts/*.woff2 preloads */
 @font-face {
+  font-family: "Tajawal Fallback";
+  src: local("Tahoma"), local("Segoe UI"), local("Arial");
+  size-adjust: 100%;
+  ascent-override: 64.3%;
+  descent-override: 35.7%;
+  line-gap-override: 20%;
+}
+@font-face {
   font-family: "Tajawal";
   font-style: normal;
   font-weight: 400;
@@ -129,8 +137,8 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --font-sans: "Tajawal", "Tahoma", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Tajawal", "Tahoma", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Tajawal", "Tajawal Fallback", "Tahoma", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Tajawal", "Tajawal Fallback", "Tahoma", ui-sans-serif, system-ui, sans-serif;
 
   --shadow-soft: 0 1px 2px rgb(17 28 54 / 0.04);
   --shadow-card: 0 2px 16px -4px rgb(17 28 54 / 0.06), 0 0 0 1px rgb(17 28 54 / 0.03);

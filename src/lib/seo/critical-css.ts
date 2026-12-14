@@ -4,7 +4,8 @@
  */
 export const CRITICAL_CSS = `
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Tajawal,Tahoma,system-ui,sans-serif;background:#fff;color:#0f172a;-webkit-font-smoothing:antialiased;line-height:1.5;font-size:1.0625rem}
+@font-face{font-family:"Tajawal Fallback";src:local("Tahoma"),local("Segoe UI"),local("Arial");size-adjust:100%;ascent-override:64.3%;descent-override:35.7%;line-gap-override:20%}
+body{margin:0;font-family:Tajawal,"Tajawal Fallback",Tahoma,system-ui,sans-serif;background:#fff;color:#0f172a;-webkit-font-smoothing:antialiased;line-height:1.5;font-size:1.0625rem}
 *,*:before,*:after{box-sizing:border-box}
 .site-shell{display:flex;min-height:100vh;flex-direction:column;overflow-x:clip}
 #main-content{flex:1;min-width:0}
