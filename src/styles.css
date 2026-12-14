@@ -752,6 +752,13 @@
   }
 }
 
+.home-below-hero,
+.home-marquee-wrap,
+.site-shell > footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
+}
+
 .home-marquee-wrap {
   border-block: 1px solid color-mix(in srgb, var(--primary) 18%, var(--border));
   background:

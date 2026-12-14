@@ -42,4 +42,5 @@ body{margin:0;font-family:Tajawal,Tahoma,system-ui,sans-serif;background:#fff;co
 .hero-bg .mt-5>*+*{margin-top:.75rem}
 .hero-bg .mt-8{margin-top:2rem}
 .hero-bg .max-w-3xl{max-width:48rem}
+.home-below-hero,footer, .home-marquee-wrap{content-visibility:auto;contain-intrinsic-size:auto 720px}
 `.replace(/\s+/g, " ").trim();

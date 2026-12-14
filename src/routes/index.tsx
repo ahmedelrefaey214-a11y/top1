@@ -51,12 +51,14 @@ export function Home() {
     <>
       <Hero />
       <Marquee />
-      <Suspense fallback={homeSectionFallback}>
-        <HomeMidFold />
-      </Suspense>
-      <Suspense fallback={homeSectionFallback}>
-        <HomeBelowFold />
-      </Suspense>
+      <div className="home-below-hero">
+        <Suspense fallback={homeSectionFallback}>
+          <HomeMidFold />
+        </Suspense>
+        <Suspense fallback={homeSectionFallback}>
+          <HomeBelowFold />
+        </Suspense>
+      </div>
     </>
   );
 }
