@@ -22,6 +22,7 @@ const ALLOWED_TAGS = [
   "code",
   "pre",
   "span",
+  "bdi",
   "div",
   "img",
   "figure",
@@ -38,6 +39,8 @@ const ALLOWED_TAGS = [
 const ALLOWED_ATTR: Record<string, string[]> = {
   a: ["href", "title", "target", "rel", "id", "class"],
   img: ["src", "alt", "title", "width", "height", "loading", "class"],
+  bdi: ["dir"],
+  span: ["id", "class", "title", "dir"],
   "*": ["id", "class", "title"],
 };
 

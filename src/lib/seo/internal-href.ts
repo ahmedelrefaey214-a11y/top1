@@ -30,11 +30,17 @@ export function normalizeInternalHref(href: string): string {
   }
 
   const trimmed = url.pathname.replace(/\/+$/, "") || "/";
-  const path =
+  let path =
     PERMANENT_REDIRECTS[trimmed] ??
     PERMANENT_REDIRECTS[url.pathname] ??
     legacyToArabicPath(url.pathname) ??
     trimmed;
+
+  const seen = new Set<string>();
+  while (PERMANENT_REDIRECTS[path] && !seen.has(path)) {
+    seen.add(path);
+    path = PERMANENT_REDIRECTS[path]!;
+  }
 
   return `${path}${url.search}${url.hash}`;
 }

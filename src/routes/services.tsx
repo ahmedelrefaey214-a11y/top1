@@ -22,6 +22,7 @@ import { loadServicesRouteSeoFn } from "@/lib/seo/cms-seo.functions";
 import { buildServicesListingHead } from "@/lib/seo/static-page-head";
 import { servicesPageInternalLinks } from "@/lib/seo/internal-links";
 import { preferredServiceSlug } from "@/lib/seo/service-slug-aliases";
+import { publicServicePath } from "@/lib/seo/service-money-pages";
 import { useLocale } from "@/providers/LocaleProvider";
 import { SITE_NAME } from "@/lib/site-config";
 import type { Service, WithId } from "@/types/cms";
@@ -34,7 +35,7 @@ export const Route = createFileRoute("/services")({
 });
 
 function serviceHref(slug: string) {
-  return preferredServiceSlug(slug);
+  return publicServicePath(preferredServiceSlug(slug));
 }
 
 function ServiceCard({
@@ -53,8 +54,7 @@ function ServiceCard({
 
   return (
     <LocaleLink
-      to="/services/$slug"
-      params={{ slug: serviceHref(service.slug) }}
+      to={serviceHref(service.slug)}
       className={cn(
         "group overflow-hidden rounded-2xl border border-border bg-surface shadow-[var(--shadow-card)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)]",
         featured

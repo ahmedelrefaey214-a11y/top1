@@ -9,6 +9,7 @@ import { statIcon } from "@/lib/stat-icons";
 import { flattenTitle, portfolioItemSlug, splitDisplayTitle } from "@/lib/cms/admin-utils";
 import { serviceIcon } from "@/lib/cms/icons";
 import { preferredServiceSlug } from "@/lib/seo/service-slug-aliases";
+import { publicServicePath } from "@/lib/seo/service-money-pages";
 import { SITE_NAME } from "@/lib/site-config";
 import { SectionIntro } from "@/components/site/SectionIntro";
 import { useLocale } from "@/providers/LocaleProvider";
@@ -52,8 +53,7 @@ function Services() {
             return (
               <Reveal key={s.id} delay={i * 70}>
                 <LocaleLink
-                  to="/services/$slug"
-                  params={{ slug: preferredServiceSlug(s.slug || s.id) }}
+                  to={publicServicePath(preferredServiceSlug(s.slug || s.id))}
                   className="group flex flex-col rounded-2xl border border-border bg-surface shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)] hover:-translate-y-1 transition-all duration-300 overflow-hidden h-full"
                 >
                   {s.imageUrl && (

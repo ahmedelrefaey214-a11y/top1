@@ -110,6 +110,15 @@ function sanitizePageSeoImages(page: WithId<CmsPage>): WithId<CmsPage> {
   };
 }
 
+export async function getPublishedPages(): Promise<WithId<CmsPage>[]> {
+  if (!isFirebaseConfigured()) return [];
+  try {
+    return await getPublished<CmsPage>(COLLECTIONS.pages, "updatedAt");
+  } catch {
+    return [];
+  }
+}
+
 export async function getPageBySlug(slug: string): Promise<WithId<CmsPage> | null> {
   if (!isFirebaseConfigured()) return null;
   try {

@@ -6,6 +6,8 @@ import { useServices, useSiteSettings } from "@/hooks/use-cms";
 import { MarketsPhoneCards } from "@/components/site/MarketsContact";
 import { SITE_NAME, SITE_CONTACT_PHONE, SITE_CONTACT_PHONE_SA, SITE_TAGLINE } from "@/lib/site-config";
 import { preferredServiceSlug } from "@/lib/seo/service-slug-aliases";
+import { publicServicePath } from "@/lib/seo/service-money-pages";
+import { LOCATION_LINKS, SEO_LOCATION_LINKS } from "@/lib/seo/internal-links";
 import { useLocale } from "@/providers/LocaleProvider";
 
 const QUICK_LINKS = [
@@ -82,8 +84,7 @@ export function SiteFooter() {
                 {services.slice(0, 6).map((s) => (
                   <li key={s.id}>
                     <LocaleLink
-                      to="/services/$slug"
-                      params={{ slug: preferredServiceSlug(s.slug) }}
+                      to={publicServicePath(preferredServiceSlug(s.slug))}
                       className="ft-link"
                     >
                       {s.title}
@@ -93,6 +94,32 @@ export function SiteFooter() {
               </ul>
             </nav>
           )}
+
+          <nav className="ft-col ft-col--cities" aria-label={m.footer.webDesignCities}>
+            <h3 className="ft-col-title">{m.footer.webDesignCities}</h3>
+            <ul className="ft-links">
+              {LOCATION_LINKS.map((l) => (
+                <li key={l.href}>
+                  <LocaleLink to={l.href} className="ft-link">
+                    {labelForHref(l.href, l.label)}
+                  </LocaleLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav className="ft-col ft-col--seo-cities" aria-label={m.footer.seoCities}>
+            <h3 className="ft-col-title">{m.footer.seoCities}</h3>
+            <ul className="ft-links">
+              {SEO_LOCATION_LINKS.filter((l) => l.href !== "/seo-services").map((l) => (
+                <li key={l.href}>
+                  <LocaleLink to={l.href} className="ft-link">
+                    {labelForHref(l.href, l.label)}
+                  </LocaleLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
           <div className="ft-col ft-col--contact">
             <h3 className="ft-col-title">{m.footer.contactCta}</h3>

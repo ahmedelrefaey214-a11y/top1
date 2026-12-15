@@ -5,6 +5,7 @@ import { preferredServiceSlug } from "@/lib/seo/service-slug-aliases";
 import { absoluteImageUrl } from "@/lib/seo";
 import { withLocalePrefix, stripLocalePrefix } from "@/lib/i18n/locale-path";
 import { SITE_PRODUCTION_URL } from "@/lib/site-config";
+import { absoluteSitemapPublicUrl, encodePublicPath } from "@/lib/seo/public-url";
 import type { Author, BlogPost, PortfolioItem, Service, WithId } from "@/types/cms";
 
 export type SitemapImage = {
@@ -23,8 +24,7 @@ export type SitemapEntry = {
 
 /** Sitemap locs always use the official production host — never localhost/vercel previews. */
 export function absoluteSitemapUrl(path: string): string {
-  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
-  return `${SITE_PRODUCTION_URL.replace(/\/$/, "")}${normalizedPath}`;
+  return absoluteSitemapPublicUrl(encodePublicPath(path));
 }
 
 /** Image URLs in sitemap must be absolute and production-safe. */
@@ -85,12 +85,21 @@ export function buildSitemapEntries(input: {
   blog: WithId<BlogPost>[];
   portfolio: WithId<PortfolioItem>[];
   authors?: WithId<Author>[];
+  pages?: Array<{ slug?: string; id?: string; updatedAt?: string }>;
 }): SitemapEntry[] {
+  const pageLastmod = new Map<string, string>();
+  for (const page of input.pages ?? []) {
+    const stamp = toLastmod(page.updatedAt);
+    if (!stamp) continue;
+    if (page.slug) pageLastmod.set(page.slug === "home" ? "/" : `/${page.slug}`, stamp);
+    if (page.id) pageLastmod.set(page.id === "home" ? "/" : `/${page.id}`, stamp);
+  }
+
   const staticPages: SitemapEntry[] = getPublicStaticSitemapPaths().map((p) => ({
     path: p.path,
     changefreq: p.changefreq,
     priority: p.priority,
-    lastmod: STATIC_CONTENT_LASTMOD,
+    lastmod: pageLastmod.get(p.path) ?? STATIC_CONTENT_LASTMOD,
   }));
 
   const servicePages: SitemapEntry[] = input.services.map((service) => ({
@@ -107,7 +116,7 @@ export function buildSitemapEntries(input: {
     path: `/blog/${blogPostSlug(post)}`,
     changefreq: "monthly" as const,
     priority: "0.6",
-    lastmod: toLastmod(post.updatedAt ?? post.publishedAt),
+    lastmod: toLastmod(post.updatedAt ?? post.publishedAt ?? post.createdAt),
     images: post.featuredImage
       ? [
           {
@@ -160,7 +169,7 @@ function xhtmlAlternates(path: string): string {
   return `
     <xhtml:link rel="alternate" hreflang="ar" href="${escapeXml(absoluteSitemapUrl(ar))}"/>
     <xhtml:link rel="alternate" hreflang="en" href="${escapeXml(absoluteSitemapUrl(en))}"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(absoluteSitemapUrl(ar))}"/>`;
+    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(absoluteSitemapUrl(en))}"/>`;
 }
 
 export function renderSitemapXml(entries: SitemapEntry[]): string {

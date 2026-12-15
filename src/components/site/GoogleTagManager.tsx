@@ -7,19 +7,14 @@ function readGtmId(): string {
   return "";
 }
 
-/** Loads Google Tag Manager only when VITE_GTM_ID is set — deferred like GA. */
+/** Loads Google Tag Manager only when VITE_GTM_ID is set — same 1s posture as GA. */
 export function GoogleTagManager() {
   const gtmId = readGtmId();
 
   useEffect(() => {
     if (!gtmId || typeof window === "undefined") return;
 
-    let done = false;
     const boot = () => {
-      if (done) return;
-      done = true;
-      cleanup();
-      window.clearTimeout(timer);
       if (document.getElementById("gtm-script")) return;
       window.dataLayer = window.dataLayer ?? [];
       window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
@@ -30,21 +25,8 @@ export function GoogleTagManager() {
       document.head.appendChild(script);
     };
 
-    const onInteract = () => boot();
-    const cleanup = () => {
-      window.removeEventListener("pointerdown", onInteract);
-      window.removeEventListener("keydown", onInteract);
-    };
-
-    window.addEventListener("pointerdown", onInteract, { once: true, passive: true });
-    window.addEventListener("keydown", onInteract, { once: true });
-
-    const timer = window.setTimeout(boot, 20000);
-
-    return () => {
-      cleanup();
-      window.clearTimeout(timer);
-    };
+    const timer = window.setTimeout(boot, 0);
+    return () => window.clearTimeout(timer);
   }, [gtmId]);
 
   if (!gtmId) return null;

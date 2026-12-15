@@ -10,6 +10,7 @@ export function buildContentSecurityPolicy(isDev: boolean): string {
       "script-src 'self'",
       "https://www.googletagmanager.com",
       "https://www.google-analytics.com",
+      "https://connect.facebook.net",
       "https://apis.google.com",
       "https://*.firebaseapp.com",
       "'unsafe-inline'",
@@ -31,6 +32,8 @@ export function buildContentSecurityPolicy(isDev: boolean): string {
       "https://*.googleusercontent.com",
       "https://i.ibb.co",
       "https://*.ibb.co",
+      "https://www.facebook.com",
+      "https://*.facebook.com",
     ].join(" "),
     [
       "connect-src 'self'",
@@ -46,12 +49,14 @@ export function buildContentSecurityPolicy(isDev: boolean): string {
       "https://www.google.com",
       "https://analytics.google.com",
       "https://api.imgbb.com",
+      "https://www.facebook.com",
+      "https://connect.facebook.net",
       isDev ? "ws:" : "",
       isDev ? "http://localhost:*" : "",
     ]
       .filter(Boolean)
       .join(" "),
-    "frame-src 'self' https://*.firebaseapp.com https://www.googletagmanager.com",
+    "frame-src 'self' https://*.firebaseapp.com https://www.googletagmanager.com https://www.facebook.com",
     "worker-src 'self' blob:",
     "object-src 'none'",
     "base-uri 'self'",

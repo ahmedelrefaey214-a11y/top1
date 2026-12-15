@@ -118,6 +118,17 @@ export const loadBlogPostForSeoFn = createServerFn({ method: "GET", strict: fals
     return loadBlogPostForSeo(data.slug);
   });
 
+export const loadBlogPostRouteForSeoFn = createServerFn({ method: "GET", strict: false })
+  .validator((data: { slug: string }) => data)
+  .handler(
+    async ({
+      data,
+    }): Promise<{ post: WithId<BlogPost> | null; related: WithId<BlogPost>[] }> => {
+      const { loadBlogPostRouteForSeo } = await import("@/lib/seo/cms-loaders");
+      return loadBlogPostRouteForSeo(data.slug);
+    },
+  );
+
 export const loadPortfolioItemForSeoFn = createServerFn({ method: "GET", strict: false })
   .validator((data: { slug: string }) => data)
   .handler(async ({ data }): Promise<WithId<PortfolioItem> | null> => {
@@ -138,6 +149,7 @@ export const loadSitemapEntriesFn = createServerFn({ method: "GET", strict: fals
     blog: WithId<BlogPost>[];
     portfolio: WithId<PortfolioItem>[];
     authors: WithId<Author>[];
+    pages: WithId<CmsPage>[];
   }> => {
     const { loadSitemapEntries } = await import("@/lib/seo/cms-loaders");
     return loadSitemapEntries();

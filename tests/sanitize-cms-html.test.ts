@@ -25,7 +25,7 @@ describe("sanitizeCmsHtml — Arabic body", () => {
   it("keeps legitimate formatting, links, ids, lists and figures", () => {
     assert.match(out, /<strong>عريض<\/strong>/);
     assert.match(out, /<em>مائل<\/em>/);
-    assert.match(out, /<a href="\/ar\/services\/seo" rel="noopener noreferrer">رابط داخلي<\/a>/);
+    assert.match(out, /<a href="\/ar\/seo-services" rel="noopener noreferrer">رابط داخلي<\/a>/);
     assert.match(out, /<h2 id="why">لماذا نحن؟<\/h2>/);
     assert.match(out, /<ul><li>سرعة<\/li><li>أمان<\/li><\/ul>/);
     assert.match(out, /<figure class="blog-inline-image"><img src="https:\/\/firebasestorage\.googleapis\.com\/x\.webp" alt="صورة" \/><figcaption>وصف<\/figcaption><\/figure>/);

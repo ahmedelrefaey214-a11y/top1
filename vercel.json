@@ -80,6 +80,151 @@
       "permanent": true
     },
     {
+      "source": "/ar/services/ecommerce-development",
+      "destination": "/ar/ecommerce-development",
+      "permanent": true
+    },
+    {
+      "source": "/en/services/ecommerce-development",
+      "destination": "/en/ecommerce-development",
+      "permanent": true
+    },
+    {
+      "source": "/sa/riyadh",
+      "destination": "/ar/web-design-riyadh",
+      "permanent": true
+    },
+    {
+      "source": "/ar/sa/riyadh",
+      "destination": "/ar/web-design-riyadh",
+      "permanent": true
+    },
+    {
+      "source": "/en/sa/riyadh",
+      "destination": "/en/web-design-riyadh",
+      "permanent": true
+    },
+    {
+      "source": "/sa/jeddah",
+      "destination": "/ar/web-design-jeddah",
+      "permanent": true
+    },
+    {
+      "source": "/ar/sa/jeddah",
+      "destination": "/ar/web-design-jeddah",
+      "permanent": true
+    },
+    {
+      "source": "/en/sa/jeddah",
+      "destination": "/en/web-design-jeddah",
+      "permanent": true
+    },
+    {
+      "source": "/sa/dammam",
+      "destination": "/ar/web-design-dammam",
+      "permanent": true
+    },
+    {
+      "source": "/ar/sa/dammam",
+      "destination": "/ar/web-design-dammam",
+      "permanent": true
+    },
+    {
+      "source": "/en/sa/dammam",
+      "destination": "/en/web-design-dammam",
+      "permanent": true
+    },
+    {
+      "source": "/sa/khobar",
+      "destination": "/ar/web-design-khobar",
+      "permanent": true
+    },
+    {
+      "source": "/ar/sa/khobar",
+      "destination": "/ar/web-design-khobar",
+      "permanent": true
+    },
+    {
+      "source": "/en/sa/khobar",
+      "destination": "/en/web-design-khobar",
+      "permanent": true
+    },
+    {
+      "source": "/sa/qassim",
+      "destination": "/ar/web-design-qassim",
+      "permanent": true
+    },
+    {
+      "source": "/ar/sa/qassim",
+      "destination": "/ar/web-design-qassim",
+      "permanent": true
+    },
+    {
+      "source": "/en/sa/qassim",
+      "destination": "/en/web-design-qassim",
+      "permanent": true
+    },
+    {
+      "source": "/sa/buraidah",
+      "destination": "/ar/web-design-buraidah",
+      "permanent": true
+    },
+    {
+      "source": "/ar/sa/buraidah",
+      "destination": "/ar/web-design-buraidah",
+      "permanent": true
+    },
+    {
+      "source": "/en/sa/buraidah",
+      "destination": "/en/web-design-buraidah",
+      "permanent": true
+    },
+    {
+      "source": "/sa/dubai",
+      "destination": "/ar/web-design-dubai",
+      "permanent": true
+    },
+    {
+      "source": "/ar/sa/dubai",
+      "destination": "/ar/web-design-dubai",
+      "permanent": true
+    },
+    {
+      "source": "/en/sa/dubai",
+      "destination": "/en/web-design-dubai",
+      "permanent": true
+    },
+    {
+      "source": "/sa/abu-dhabi",
+      "destination": "/ar/web-design-abu-dhabi",
+      "permanent": true
+    },
+    {
+      "source": "/ar/sa/abu-dhabi",
+      "destination": "/ar/web-design-abu-dhabi",
+      "permanent": true
+    },
+    {
+      "source": "/en/sa/abu-dhabi",
+      "destination": "/en/web-design-abu-dhabi",
+      "permanent": true
+    },
+    {
+      "source": "/sa/sharjah",
+      "destination": "/ar/web-design-sharjah",
+      "permanent": true
+    },
+    {
+      "source": "/ar/sa/sharjah",
+      "destination": "/ar/web-design-sharjah",
+      "permanent": true
+    },
+    {
+      "source": "/en/sa/sharjah",
+      "destination": "/en/web-design-sharjah",
+      "permanent": true
+    },
+    {
       "source": "/services/ui-ux-design",
       "destination": "/ar/services/ui-ux",
       "permanent": true
@@ -300,7 +445,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://apis.google.com https://*.firebaseapp.com 'unsafe-inline'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://images.unsplash.com https://firebasestorage.googleapis.com https://*.googleapis.com https://*.googleusercontent.com https://i.ibb.co https://*.ibb.co; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firebasestorage.googleapis.com https://www.google-analytics.com https://region1.google-analytics.com https://*.google-analytics.com https://www.google.com https://analytics.google.com https://api.imgbb.com; frame-src 'self' https://*.firebaseapp.com https://www.googletagmanager.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+          "value": "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://apis.google.com https://*.firebaseapp.com https://connect.facebook.net 'unsafe-inline'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://images.unsplash.com https://firebasestorage.googleapis.com https://*.googleapis.com https://*.googleusercontent.com https://i.ibb.co https://*.ibb.co https://www.facebook.com https://*.facebook.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firebasestorage.googleapis.com https://www.google-analytics.com https://region1.google-analytics.com https://*.google-analytics.com https://www.google.com https://analytics.google.com https://api.imgbb.com https://www.facebook.com https://connect.facebook.net; frame-src 'self' https://*.firebaseapp.com https://www.googletagmanager.com https://www.facebook.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
         }
       ]
     }

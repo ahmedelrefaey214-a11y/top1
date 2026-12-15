@@ -114,7 +114,7 @@ describe("blog post head", () => {
     const langs = en.links.filter((l) => l.rel === "alternate").map((l) => `${l.hrefLang}=${l.href}`);
     assert.ok(langs.some((l) => /^ar=.*\/ar\/blog\/bilingual-test$/.test(l)));
     assert.ok(langs.some((l) => /^en=.*\/en\/blog\/bilingual-test$/.test(l)));
-    assert.ok(langs.some((l) => /^x-default=.*\/ar\/blog\/bilingual-test$/.test(l)));
+    assert.ok(langs.some((l) => /^x-default=.*\/en\/blog\/bilingual-test$/.test(l)));
   });
 });
 

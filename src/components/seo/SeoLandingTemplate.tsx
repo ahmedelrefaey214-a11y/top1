@@ -4,6 +4,9 @@ import type { LandingPageContent } from "@/lib/seo/landing-pages";
 import { BreadcrumbNav } from "@/components/seo/BreadcrumbNav";
 import { InternalLinksBlock } from "@/components/seo/InternalLinksBlock";
 import { LocaleLink } from "@/components/site/LocaleLink";
+import { BidiText } from "@/components/site/BidiText";
+import { publicServicePath } from "@/lib/seo/service-money-pages";
+import { LOCATION_LINKS, SEO_LOCATION_LINKS, SERVICE_LINKS } from "@/lib/seo/internal-links";
 import { localizeLanding } from "@/lib/i18n/localize-landing";
 import { withLocalePrefix } from "@/lib/i18n/locale-path";
 import { whatsAppHref } from "@/lib/whatsapp";
@@ -43,13 +46,13 @@ export function SeoLandingTemplate({ page: rawPage }: SeoLandingTemplateProps) {
             </span>
 
             <h1 className="text-3xl md:text-5xl font-bold tracking-tight leading-[1.2]">
-              {page.h1}
+              <BidiText text={page.h1} />
             </h1>
 
             <div className="mt-5 space-y-3">
               {page.intro.map((p) => (
                 <p key={p.slice(0, 40)} className="text-lg text-muted-foreground leading-relaxed">
-                  {p}
+                  <BidiText text={p} />
                 </p>
               ))}
             </div>
@@ -72,8 +75,7 @@ export function SeoLandingTemplate({ page: rawPage }: SeoLandingTemplateProps) {
               ) : null}
               {page.relatedServiceSlug ? (
                 <LocaleLink
-                  to="/services/$slug"
-                  params={{ slug: page.relatedServiceSlug }}
+                  to={publicServicePath(page.relatedServiceSlug)}
                   className="btn-ghost"
                 >
                   {m.landing.serviceDetails}
@@ -89,7 +91,7 @@ export function SeoLandingTemplate({ page: rawPage }: SeoLandingTemplateProps) {
                     className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-surface/80 px-3 py-1.5 text-xs font-medium text-foreground/80"
                   >
                     <CheckCircle2 className="h-3.5 w-3.5 text-primary shrink-0" aria-hidden />
-                    {item}
+                    <BidiText text={item} />
                   </li>
                 ))}
               </ul>
@@ -116,7 +118,7 @@ export function SeoLandingTemplate({ page: rawPage }: SeoLandingTemplateProps) {
                 className="flex items-start gap-3 rounded-2xl border border-border bg-surface p-4 hover:shadow-[var(--shadow-card-hover)] hover:-translate-y-0.5 transition-all duration-300"
               >
                 <CheckCircle2 className="h-5 w-5 mt-0.5 text-primary shrink-0" aria-hidden />
-                <span className="text-sm leading-relaxed">{f}</span>
+                <BidiText className="text-sm leading-relaxed" text={f} />
               </li>
             ))}
           </ul>
@@ -159,9 +161,11 @@ export function SeoLandingTemplate({ page: rawPage }: SeoLandingTemplateProps) {
                     {String(i + 1).padStart(2, "0")}
                   </span>
                 </div>
-                <h3 className="font-bold text-base">{step.title}</h3>
+                <h3 className="font-bold text-base">
+                  <BidiText text={step.title} />
+                </h3>
                 <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                  {step.description}
+                  <BidiText text={step.description} />
                 </p>
               </div>
             ))}
@@ -208,13 +212,21 @@ export function SeoLandingTemplate({ page: rawPage }: SeoLandingTemplateProps) {
       )}
 
       {/* ─── Related links ─── */}
-      {page.relatedLinks && page.relatedLinks.length > 0 && (
-        <section className="section tone-tinted">
-          <div className="container-page">
+      <section className="section tone-tinted">
+        <div className="container-page space-y-8">
+          <InternalLinksBlock title={m.landing.relatedServices} links={SERVICE_LINKS} />
+          <InternalLinksBlock
+            title={m.landing.relatedCities}
+            links={[
+              ...LOCATION_LINKS.filter((l) => l.href !== page.path),
+              ...SEO_LOCATION_LINKS.filter((l) => l.href !== page.path && l.href !== "/seo-services"),
+            ]}
+          />
+          {page.relatedLinks && page.relatedLinks.length > 0 ? (
             <InternalLinksBlock title={m.common.usefulLinks} links={page.relatedLinks} />
-          </div>
-        </section>
-      )}
+          ) : null}
+        </div>
+      </section>
 
       {/* ─── CTA ─── */}
       <section className="section pb-20">
@@ -265,7 +277,7 @@ function FaqList({ faqs }: { faqs: LandingPageContent["faqs"] }) {
               className="w-full flex items-center justify-between gap-3 px-5 py-4 text-start"
               aria-expanded={isOpen}
             >
-              <span className="font-semibold text-sm leading-snug min-w-0">{faq.question}</span>
+              <BidiText className="font-semibold text-sm leading-snug min-w-0" text={faq.question} />
               <span
                 className={`h-6 w-6 rounded-full grid place-items-center shrink-0 transition-all ${
                   isOpen
@@ -279,7 +291,7 @@ function FaqList({ faqs }: { faqs: LandingPageContent["faqs"] }) {
             </button>
             {isOpen && (
               <p className="px-5 pb-5 text-sm text-muted-foreground leading-relaxed">
-                {faq.answer}
+                <BidiText text={faq.answer} />
               </p>
             )}
           </div>

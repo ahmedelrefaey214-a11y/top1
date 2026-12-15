@@ -1,5 +1,6 @@
 import type { BlogPost, PortfolioItem } from "@/types/cms";
 import { preferredServiceSlug } from "@/lib/seo/service-slug-aliases";
+import { publicServicePath } from "@/lib/seo/service-money-pages";
 import { cityMoneyLinksForBlogPost } from "@/lib/seo/city-blog-support";
 
 export type InternalLink = { label: string; href: string };
@@ -94,6 +95,85 @@ export function serviceLinksForPortfolio(item: PortfolioItem): InternalLink[] {
   return links.slice(0, 2);
 }
 
+const SERVICE_PAGE_PHRASES: Array<{ href: string; phrases: string[] }> = [
+  {
+    href: "/web-design-saudi-arabia",
+    phrases: ["تصميم مواقع", "تصميم موقع", "web design", "website design"],
+  },
+  {
+    href: "/seo-services",
+    phrases: ["تحسين محركات البحث", "خدمات SEO", "SEO"],
+  },
+  {
+    href: "/ecommerce-development",
+    phrases: ["متجر إلكتروني", "متاجر إلكترونية", "ecommerce", "e-commerce"],
+  },
+  {
+    href: "/digital-marketing",
+    phrases: ["تسويق رقمي", "digital marketing"],
+  },
+  {
+    href: "/services/ui-ux",
+    phrases: ["UI/UX", "تجربة المستخدم", "واجهة المستخدم"],
+  },
+];
+
+function supportingServiceHref(post: BlogPost): string {
+  const haystack = `${post.category} ${post.tags.join(" ")} ${post.title} ${post.slug}`.toLowerCase();
+  if (/\bseo\b|تحسين محركات/.test(haystack)) return "/seo-services";
+  if (/ecommerce|e-commerce|متجر|تجارة/.test(haystack)) return "/ecommerce-development";
+  if (/marketing|تسويق|إعلان/.test(haystack)) return "/digital-marketing";
+  if (/ui|ux|واجهة/.test(haystack)) return "/services/ui-ux";
+  return "/web-design-saudi-arabia";
+}
+
+/** 2–3 contextual links to the service page this post supports. */
+export function contextualServiceLinksForBlogPost(post: BlogPost): InternalLink[] {
+  const href = supportingServiceHref(post);
+  const city = cityMoneyLinksForBlogPost(post);
+  const primary = SERVICE_LINKS.find((l) => l.href === href) ?? {
+    label: "تصميم المواقع",
+    href,
+  };
+  const extras = SERVICE_LINKS.filter((l) => l.href !== href).slice(0, 2);
+  const links = [primary, ...city, ...extras];
+  const unique: InternalLink[] = [];
+  for (const link of links) {
+    if (!unique.some((item) => item.href === link.href)) unique.push(link);
+  }
+  return unique.slice(0, 3);
+}
+
+export function injectContextualServiceLinks(html: string, post: BlogPost, localePathPrefix: string): string {
+  const links = contextualServiceLinksForBlogPost(post);
+  const support = links[0];
+  if (!support) return html;
+  const supportHref = `${localePathPrefix}${support.href}`;
+  const supportAnchor = new RegExp(
+    `href=["']${supportHref.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}["']`,
+    "g",
+  );
+  let next = html;
+  let supportCount = (next.match(supportAnchor) || []).length;
+
+  const phrases = SERVICE_PAGE_PHRASES.find((row) => row.href === support.href)?.phrases ?? [support.label];
+  for (const phrase of phrases) {
+    if (supportCount >= 3) break;
+    const re = new RegExp(`(?![^<]*>)(${phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "i");
+    if (!re.test(next)) continue;
+    next = next.replace(re, `<a href="${supportHref}">$1</a>`);
+    supportCount = (next.match(supportAnchor) || []).length;
+  }
+
+  if (supportCount < 2) {
+    const extra = Array.from({ length: 2 - supportCount }, () => `<a href="${supportHref}">${support.label}</a>`).join(
+      " · ",
+    );
+    next += `<p>${extra}</p>`;
+  }
+  return next;
+}
+
 export function serviceLinksForBlogPost(post: BlogPost): InternalLink[] {
   const links: InternalLink[] = [...cityMoneyLinksForBlogPost(post)];
   const haystack = `${post.category} ${post.tags.join(" ")} ${post.title} ${post.slug}`.toLowerCase();
@@ -130,7 +210,7 @@ export function servicesPageInternalLinks(
 ): InternalLink[] {
   const links: InternalLink[] = services.map((service) => ({
     label: service.title,
-    href: `/services/${preferredServiceSlug(service.slug)}`,
+    href: publicServicePath(preferredServiceSlug(service.slug)),
   }));
 
   for (const link of [

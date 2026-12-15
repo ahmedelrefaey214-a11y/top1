@@ -12,6 +12,7 @@ import {
 } from "@/lib/cms/content-service";
 import { FALLBACK_BLOG_POSTS, FALLBACK_SERVICES } from "@/lib/cms/fallback-data";
 import { sanitizeCmsHtml } from "@/lib/server/sanitize-cms-html";
+import { getRelatedPosts } from "@/lib/seo/blog-utils";
 import { serviceSlugCandidates } from "@/lib/seo/service-slug-aliases";
 import type { Author, BlogPost, PortfolioItem, Service, WithId } from "@/types/cms";
 
@@ -92,6 +93,20 @@ export async function loadBlogPostForSeo(slug: string): Promise<WithId<BlogPost>
   );
 }
 
+export async function loadBlogPostRouteForSeo(slug: string): Promise<{
+  post: WithId<BlogPost> | null;
+  related: WithId<BlogPost>[];
+}> {
+  const post = await loadBlogPostForSeo(slug);
+  if (!post) return { post: null, related: [] };
+  const published = await getBlogPosts();
+  const all =
+    published.length > 0
+      ? published
+      : FALLBACK_BLOG_POSTS.map((item) => sanitizeFallbackPost({ ...item }));
+  return { post, related: getRelatedPosts(post, all, 3) };
+}
+
 export async function loadPortfolioItemForSeo(slug: string): Promise<WithId<PortfolioItem> | null> {
   return getPortfolioItemBySlug(slug);
 }
@@ -101,12 +116,15 @@ export async function loadSitemapEntries(): Promise<{
   blog: WithId<BlogPost>[];
   portfolio: WithId<PortfolioItem>[];
   authors: WithId<Author>[];
+  pages: WithId<import("@/types/cms").CmsPage>[];
 }> {
+  const { getPublishedPages } = await import("@/lib/cms/content-service");
   const settled = await Promise.allSettled([
     getServices(),
     getBlogPosts(),
     getPortfolio(),
     getAuthors(),
+    getPublishedPages(),
   ]);
 
   const services =
@@ -119,6 +137,7 @@ export async function loadSitemapEntries(): Promise<{
       : FALLBACK_BLOG_POSTS.map((p) => ({ ...p }));
   const portfolio = settled[2].status === "fulfilled" ? settled[2].value : [];
   const authors = settled[3].status === "fulfilled" ? settled[3].value : [];
+  const pages = settled[4].status === "fulfilled" ? settled[4].value : [];
 
-  return { services, blog, portfolio, authors };
+  return { services, blog, portfolio, authors, pages };
 }

@@ -5,6 +5,8 @@ import { useService } from "@/hooks/use-cms";
 import { getServiceIcon } from "@/lib/cms/icons";
 import { SiteImage } from "@/components/site/SiteImage";
 import { LocaleLink } from "@/components/site/LocaleLink";
+import { BidiText } from "@/components/site/BidiText";
+import { isolateBidiInHtml } from "@/lib/bidi";
 import { BreadcrumbNav } from "@/components/seo/BreadcrumbNav";
 import { InternalLinksBlock } from "@/components/seo/InternalLinksBlock";
 import { loadServiceForSeoFn } from "@/lib/seo/cms-seo.functions";
@@ -141,7 +143,7 @@ export function ServiceDetail() {
         <section className="section">
           <div
             className="container-page max-w-3xl prose-section space-y-4 text-[17px] leading-[1.85] text-foreground/85 [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:md:text-3xl [&_h2]:font-bold [&_h2]:tracking-tight [&_h3]:mt-8 [&_h3]:text-xl [&_h3]:font-bold [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-4 [&_ul]:list-disc [&_ul]:pe-6 [&_ul]:space-y-2"
-            dangerouslySetInnerHTML={{ __html: s.description }}
+            dangerouslySetInnerHTML={{ __html: isolateBidiInHtml(s.description) }}
           />
         </section>
       ) : introParagraphs.length > 0 ? (
@@ -150,7 +152,9 @@ export function ServiceDetail() {
             <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-6">{m.serviceDetail.overview}</h2>
             <div className="space-y-4 text-[17px] leading-[1.85] text-foreground/85">
               {introParagraphs.map((p) => (
-                <p key={p.slice(0, 48)}>{p}</p>
+                <p key={p.slice(0, 48)}>
+                  <BidiText text={p} />
+                </p>
               ))}
             </div>
           </div>

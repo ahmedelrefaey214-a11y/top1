@@ -23,7 +23,7 @@ describe("normalizeInternalHref", () => {
   });
 
   it("applies permanent redirects directly (no redirect hop)", () => {
-    assert.equal(normalizeInternalHref("/services/seo-optimization"), "/ar/services/seo");
+    assert.equal(normalizeInternalHref("/services/seo-optimization"), "/ar/seo-services");
     assert.equal(normalizeInternalHref("https://www.top1markting.com/pricing"), "/ar/contact");
   });
 

@@ -74,6 +74,6 @@ export function hreflangPair(anyPath: string): { ar: string; en: string; xDefaul
   return {
     ar,
     en: withLocalePrefix("en", base),
-    xDefault: ar,
+    xDefault: withLocalePrefix("en", base),
   };
 }

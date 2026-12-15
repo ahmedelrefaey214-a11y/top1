@@ -38,16 +38,14 @@ describe("legacy service slug aliases", () => {
 
 describe("permanent redirects for dead service paths", () => {
   it("redirects web-apps and ecommerce legacy paths", () => {
-    assert.equal(PERMANENT_REDIRECTS["/services/web-apps"], "/ar/services/web-design");
-    assert.equal(PERMANENT_REDIRECTS["/ar/services/web-apps"], "/ar/services/web-design");
-    assert.equal(PERMANENT_REDIRECTS["/en/services/web-apps"], "/en/services/web-design");
+    assert.equal(PERMANENT_REDIRECTS["/services/web-apps"], "/ar/web-design-saudi-arabia");
+    assert.equal(PERMANENT_REDIRECTS["/ar/services/web-apps"], "/ar/web-design-saudi-arabia");
+    assert.equal(PERMANENT_REDIRECTS["/en/services/web-apps"], "/en/web-design-saudi-arabia");
+    assert.equal(PERMANENT_REDIRECTS["/services/ecommerce"], "/ar/ecommerce-development");
+    assert.equal(PERMANENT_REDIRECTS["/ar/services/ecommerce"], "/ar/ecommerce-development");
     assert.equal(
-      PERMANENT_REDIRECTS["/services/ecommerce"],
-      "/ar/services/ecommerce-development",
-    );
-    assert.equal(
-      PERMANENT_REDIRECTS["/ar/services/ecommerce"],
-      "/ar/services/ecommerce-development",
+      PERMANENT_REDIRECTS["/ar/services/ecommerce-development"],
+      "/ar/ecommerce-development",
     );
   });
 });

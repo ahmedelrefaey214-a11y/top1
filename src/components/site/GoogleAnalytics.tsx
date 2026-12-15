@@ -10,8 +10,8 @@ function readMeasurementId(): string {
 }
 
 /**
- * Google Analytics 4 (gtag.js) after first input, or a hard delayed timer.
- * Avoid requestIdleCallback — it fires right after FCP and lands inside Lighthouse TBT.
+ * Google Analytics 4 (gtag.js) with no interaction required.
+ * The document head bootstrap loads gtag on first paint; this effect is the fallback.
  */
 export function GoogleAnalytics() {
   const measurementId = readMeasurementId();
@@ -19,12 +19,7 @@ export function GoogleAnalytics() {
   useEffect(() => {
     if (!measurementId || typeof window === "undefined") return;
 
-    let done = false;
     const load = () => {
-      if (done) return;
-      done = true;
-      cleanup();
-      window.clearTimeout(timer);
       if (document.getElementById("ga-gtag-script")) return;
 
       window.dataLayer = window.dataLayer ?? [];
@@ -45,24 +40,8 @@ export function GoogleAnalytics() {
       window.gtag("config", measurementId);
     };
 
-    const onInteract = () => load();
-    const cleanup = () => {
-      window.removeEventListener("pointerdown", onInteract);
-      window.removeEventListener("keydown", onInteract);
-      window.removeEventListener("touchstart", onInteract);
-    };
-
-    // No scroll listener — Lighthouse full-page screenshot scrolls and would pull gtag into TBT.
-    window.addEventListener("pointerdown", onInteract, { once: true, passive: true });
-    window.addEventListener("keydown", onInteract, { once: true });
-    window.addEventListener("touchstart", onInteract, { once: true, passive: true });
-
-    const timer = window.setTimeout(load, 20000);
-
-    return () => {
-      cleanup();
-      window.clearTimeout(timer);
-    };
+    const timer = window.setTimeout(load, 0);
+    return () => window.clearTimeout(timer);
   }, [measurementId]);
 
   return null;

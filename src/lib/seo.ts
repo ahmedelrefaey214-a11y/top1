@@ -18,6 +18,7 @@ import { stripHtml } from "@/lib/seo/blog-utils";
 import { normalizeIntlPhone } from "@/lib/phone";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/locale";
 import { hreflangPair, stripLocalePrefix, withLocalePrefix } from "@/lib/i18n/locale-path";
+import { absolutePublicUrl, encodePublicPath } from "@/lib/seo/public-url";
 import { localizeBlogPost } from "@/lib/i18n/localize-cms";
 import { getMessages } from "@/lib/i18n/messages";
 import { isCityServiceBlogSlug, stripCityFromBlogCopy } from "@/lib/seo/city-blog-support";
@@ -235,9 +236,7 @@ export function hreflangLinksForPath(path: string): Array<Record<string, string>
 export type BreadcrumbItem = { name: string; path: string };
 
 export function absoluteUrl(path: string): string {
-  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
-  const base = resolvePublicSiteUrl(SITE_URL || SITE_PRODUCTION_URL).replace(/\/$/, "");
-  return `${base}${normalizedPath}`;
+  return absolutePublicUrl(encodePublicPath(path));
 }
 
 export function absoluteImageUrl(src: string): string {
@@ -476,7 +475,11 @@ export function articleSchema(post: BlogPost, slug: string, locale: Locale = DEF
       },
     },
     datePublished: post.publishedAt ?? post.createdAt,
-    dateModified: post.updatedAt,
+    dateModified: (() => {
+      const raw = post.updatedAt || post.publishedAt || post.createdAt;
+      const date = raw ? new Date(raw) : null;
+      return date && !Number.isNaN(date.getTime()) ? date.toISOString() : raw;
+    })(),
     mainEntityOfPage: absoluteUrl(path),
     timeRequired: `PT${post.readTime}M`,
     inLanguage: locale === "en" ? "en" : "ar-SA",
@@ -643,7 +646,7 @@ export function buildStaticPageHead(
     path: localizedPath,
     type: options?.type,
     image,
-    canonicalUrl: resolveCanonicalUrl(localizedPath, options?.cms),
+    canonicalUrl: absoluteUrl(localizedPath),
     noIndex: options?.cms?.noIndex,
     scripts,
     extraLinks: options?.extraLinks,

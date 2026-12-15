@@ -14,7 +14,12 @@ import {
   injectHeadingIds,
   resolveReadTime,
 } from "@/lib/seo/blog-utils";
-import { serviceLinksForBlogPost } from "@/lib/seo/internal-links";
+import {
+  contextualServiceLinksForBlogPost,
+  injectContextualServiceLinks,
+} from "@/lib/seo/internal-links";
+import { isolateBidiInHtml } from "@/lib/bidi";
+import { withLocalePrefix } from "@/lib/i18n/locale-path";
 import {
   isCityServiceBlogSlug,
   stripCityFromBlogCopy,
@@ -35,8 +40,9 @@ export const Route = createFileRoute("/blog/$slug")({
 
 export function Post() {
   const { slug } = useParams({ strict: false }) as { slug: string };
-  const { post: loaderPost } = (useLoaderData({ strict: false }) ?? {}) as {
+  const { post: loaderPost, related: loaderRelated = [] } = (useLoaderData({ strict: false }) ?? {}) as {
     post?: import("@/types/cms").BlogPost;
+    related?: import("@/types/cms").WithId<import("@/types/cms").BlogPost>[];
   };
   const { data: hookPost, isLoading } = useBlogPost(slug);
   const { m, t, locale } = useLocale();
@@ -58,11 +64,17 @@ export function Post() {
   const bodyHtml = isCityServiceBlogSlug(slug)
     ? stripCityFromBlogHtml(post.content, slug)
     : post.content;
-  const contentWithIds = injectHeadingIds(bodyHtml);
+  const withServiceLinks = injectContextualServiceLinks(
+    bodyHtml,
+    post,
+    withLocalePrefix(locale, "/").replace(/\/$/, "") || "",
+  );
+  const contentWithIds = isolateBidiInHtml(injectHeadingIds(withServiceLinks));
   const toc = extractTocFromHtml(contentWithIds);
   const showToc = toc.length >= 3;
-  const related = getRelatedPosts(post, allPosts, 3);
-  const serviceLinks = serviceLinksForBlogPost(post);
+  const related =
+    allPosts.length > 0 ? getRelatedPosts(post, allPosts, 3) : loaderRelated.slice(0, 3);
+  const serviceLinks = contextualServiceLinksForBlogPost(post);
   const displayTitle = isCityServiceBlogSlug(slug)
     ? stripCityFromBlogCopy(post.title, slug) || post.title
     : post.title;

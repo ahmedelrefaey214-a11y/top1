@@ -16,6 +16,20 @@ export function moneyPageForService(slug: string): string | undefined {
   return SERVICE_MONEY_PAGE[slug];
 }
 
+/**
+ * One public URL per service. Sitemap forms win:
+ * web-design/seo/ecommerce/marketing → money landings
+ * ui-ux → `/services/ui-ux` (the only 200 capability URL in the sitemap)
+ */
+export function publicServicePath(slug: string): string {
+  const key = slug.trim().toLowerCase();
+  if (key === "ecommerce" || key === "ecommerce-development") return "/ecommerce-development";
+  if (key === "digital-marketing" || key === "digital-solutions") return "/digital-marketing";
+  const money = moneyPageForService(key);
+  if (money) return money;
+  return `/services/${key}`;
+}
+
 /** City / geo cluster links for a service capability page (anti-cannibalization). */
 export function serviceLocationClusterLinks(serviceSlug: string): InternalLink[] {
   if (serviceSlug === "web-design") {

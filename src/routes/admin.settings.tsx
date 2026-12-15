@@ -233,6 +233,19 @@ function AdminSettingsPage() {
                 className={adminInputClass("text-start")}
               />
             </AdminField>
+            <AdminField label="Meta Pixel ID" id="meta-pixel">
+              <input
+                id="meta-pixel"
+                dir="ltr"
+                value={form.integrations.metaPixelId ?? ""}
+                onChange={(e) =>
+                  patch({
+                    integrations: { ...form.integrations, metaPixelId: e.target.value },
+                  })
+                }
+                className={adminInputClass("text-start")}
+              />
+            </AdminField>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

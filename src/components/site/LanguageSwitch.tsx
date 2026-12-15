@@ -8,44 +8,36 @@ export function LanguageSwitch({ className = "" }: { className?: string }) {
   const router = useRouter();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
-  function go(target: Locale) {
-    const path = window.location.pathname || pathname;
+  const target: Locale = locale === "ar" ? "en" : "ar";
+  const path = pathname || "/";
+  const nextPath = isLocaleExemptPath(path) ? path : alternateLocalePath(path, target);
+  const href = nextPath;
+
+  function go(event: { preventDefault: () => void }) {
+    event.preventDefault();
+    const livePath = window.location.pathname || pathname;
     const search = window.location.search;
     const hash = window.location.hash;
-    if (isLocaleExemptPath(path)) {
-      if (target === locale) return;
+    if (isLocaleExemptPath(livePath)) {
       setLocale(target);
       return;
     }
-    // Swap only `/ar` ↔ `/en`. Slug, extra segments, query, and hash stay as-is.
-    const nextPath = alternateLocalePath(path, target);
-    if (nextPath === path) return;
+    const dest = alternateLocalePath(livePath, target);
+    if (dest === livePath) return;
     setLocale(target);
-    void router.navigate({ href: `${nextPath}${search}${hash}` });
+    void router.navigate({ href: `${dest}${search}${hash}` });
   }
 
   return (
-    <div className={`lang-switch ${className}`.trim()} role="group" aria-label={m.lang.group} dir="ltr">
-      <button
-        type="button"
-        className="lang-switch-opt"
-        data-active={locale === "en"}
-        aria-pressed={locale === "en"}
-        aria-label={m.lang.switchToEn}
-        onClick={() => go("en")}
-      >
-        EN
-      </button>
-      <button
-        type="button"
-        className="lang-switch-opt"
-        data-active={locale === "ar"}
-        aria-pressed={locale === "ar"}
-        aria-label={m.lang.switchToAr}
-        onClick={() => go("ar")}
-      >
-        ع
-      </button>
-    </div>
+    <a
+      href={href}
+      className={`lang-switch lang-switch-opt ${className}`.trim()}
+      aria-label={target === "en" ? m.lang.switchToEn : m.lang.switchToAr}
+      hrefLang={target}
+      dir="ltr"
+      onClick={go}
+    >
+      {target === "en" ? "EN" : "ع"}
+    </a>
   );
 }

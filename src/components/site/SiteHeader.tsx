@@ -7,6 +7,7 @@ import { LocaleLink } from "@/components/site/LocaleLink";
 import { useSiteSettings } from "@/hooks/use-cms";
 import { useLocale } from "@/providers/LocaleProvider";
 import { stripLocalePrefix } from "@/lib/i18n/locale-path";
+import { SERVICE_LINKS } from "@/lib/seo/internal-links";
 import { cn } from "@/lib/utils";
 
 const DEFAULT_NAV = [
@@ -101,8 +102,21 @@ export function SiteHeader() {
             <SiteLogo />
           </LocaleLink>
 
-          <nav className="hidden lg:flex items-center gap-1" aria-label={m.nav.main}>
+          <nav className="hidden lg:flex flex-wrap items-center justify-end gap-1" aria-label={m.nav.main}>
             {navLinks.map((l) => (
+              <LocaleLink
+                key={l.href}
+                to={l.href}
+                className={cn("nav-link", isActive(l.href) && "nav-link-active")}
+              >
+                {labelForHref(l.href, l.label)}
+              </LocaleLink>
+            ))}
+            {[
+              ...SERVICE_LINKS,
+              { label: "متاجر إلكترونية", href: "/ecommerce-development" },
+              { label: "تسويق رقمي", href: "/digital-marketing" },
+            ].map((l) => (
               <LocaleLink
                 key={l.href}
                 to={l.href}
@@ -174,6 +188,20 @@ export function SiteHeader() {
                   ? "bg-accent text-primary font-semibold"
                   : "text-foreground hover:bg-muted",
               )}
+            >
+              {labelForHref(l.href, l.label)}
+            </LocaleLink>
+          ))}
+          {[
+            ...SERVICE_LINKS,
+            { label: "متاجر إلكترونية", href: "/ecommerce-development" },
+            { label: "تسويق رقمي", href: "/digital-marketing" },
+          ].map((l) => (
+            <LocaleLink
+              key={`svc-${l.href}`}
+              to={l.href}
+              onClick={() => setOpen(false)}
+              className="flex min-h-11 items-center rounded-xl px-4 py-3 text-sm font-medium text-foreground hover:bg-muted"
             >
               {labelForHref(l.href, l.label)}
             </LocaleLink>

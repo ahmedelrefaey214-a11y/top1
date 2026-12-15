@@ -38,6 +38,7 @@ function DeferredWhatsAppButton() {
 import { IdleSeoOverlays } from "../components/site/IdleSeoOverlays";
 import { GoogleAnalytics } from "../components/site/GoogleAnalytics";
 import { GoogleTagManager } from "../components/site/GoogleTagManager";
+import { MetaPixel } from "../components/site/MetaPixel";
 import { ToastProvider } from "../components/site/Toast";
 import { SITE_NAME } from "@/lib/site-config";
 import { rootJsonLdScripts } from "@/lib/seo";
@@ -166,6 +167,12 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang={locale} dir={locale === "en" ? "ltr" : "rtl"} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: LOCALE_BOOTSTRAP_SCRIPT }} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{var p=location.pathname;if(p==='/admin'||p.indexOf('/admin/')===0)return;var id='G-KQB0TRPEL2';window.dataLayer=window.dataLayer||[];if(!window.gtag){window.gtag=function(){window.dataLayer.push(arguments);};window.gtag('js',new Date());window.gtag('config',id);}if(!document.getElementById('ga-gtag-script')){var s=document.createElement('script');s.id='ga-gtag-script';s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(s);}}catch(e){}})();",
+          }}
+        />
         <style dangerouslySetInnerHTML={{ __html: CRITICAL_CSS }} />
         <HeadContent />
         {/* Async full stylesheet — critical CSS covers shell/hero until this applies. */}
@@ -204,6 +211,7 @@ function RootComponent() {
           {/* One public analytics path only (gtag). Firebase Analytics duplicated G-09* + TBT. */}
           {!isAdminRoute ? <IdleSeoOverlays /> : null}
           {!isAdminRoute ? <GoogleAnalytics /> : null}
+          {!isAdminRoute ? <MetaPixel /> : null}
           <GoogleTagManager />
           {isAdminRoute ? (
             <Outlet />
