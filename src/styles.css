@@ -4,105 +4,106 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Self-hosted Tajawal — must pair with public/fonts/*.woff2 preloads */
+/* Self-hosted IBM Plex Sans Arabic — public/fonts/*.woff2, no Google Fonts request */
 @font-face {
-  font-family: "Tajawal Fallback";
-  src: local("Tahoma"), local("Segoe UI"), local("Arial");
-  size-adjust: 100%;
-  ascent-override: 64.3%;
-  descent-override: 35.7%;
-  line-gap-override: 20%;
+  font-family: "IBM Plex Sans Arabic Fallback";
+  src: local("Segoe UI"), local("Tahoma"), local("Arial");
+  size-adjust: 90.15%;
+  ascent-override: 120.91%;
+  descent-override: 46.59%;
+  line-gap-override: 0%;
 }
 @font-face {
-  font-family: "Tajawal";
+  font-family: "IBM Plex Sans Arabic";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/tajawal-400-arabic.woff2") format("woff2");
-  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF,
-    U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+  src: url("/fonts/ibm-plex-sans-arabic-400-arabic.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E,
+    U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E,
+    U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24,
+    U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B,
+    U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62,
+    U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89,
+    U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
 }
 @font-face {
-  font-family: "Tajawal";
+  font-family: "IBM Plex Sans Arabic";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/tajawal-400-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
-    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src: url("/fonts/ibm-plex-sans-arabic-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Tajawal";
+  font-family: "IBM Plex Sans Arabic";
   font-style: normal;
   font-weight: 500;
-  /* optional: avoid CLS when mid-weights arrive after first paint */
-  font-display: optional;
-  src: url("/fonts/tajawal-500-arabic.woff2") format("woff2");
-  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF,
-    U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-sans-arabic-500-arabic.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E,
+    U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E,
+    U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24,
+    U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B,
+    U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62,
+    U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89,
+    U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
 }
 @font-face {
-  font-family: "Tajawal";
+  font-family: "IBM Plex Sans Arabic";
   font-style: normal;
   font-weight: 500;
-  font-display: optional;
-  src: url("/fonts/tajawal-500-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
-    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-sans-arabic-500-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Tajawal";
+  font-family: "IBM Plex Sans Arabic";
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("/fonts/tajawal-700-arabic.woff2") format("woff2");
-  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF,
-    U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+  src: url("/fonts/ibm-plex-sans-arabic-600-arabic.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E,
+    U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E,
+    U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24,
+    U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B,
+    U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62,
+    U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89,
+    U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
 }
 @font-face {
-  font-family: "Tajawal";
+  font-family: "IBM Plex Sans Arabic";
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("/fonts/tajawal-700-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
-    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src: url("/fonts/ibm-plex-sans-arabic-600-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Tajawal";
+  font-family: "IBM Plex Sans Arabic";
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("/fonts/tajawal-700-arabic.woff2") format("woff2");
-  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF,
-    U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+  src: url("/fonts/ibm-plex-sans-arabic-700-arabic.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E,
+    U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E,
+    U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24,
+    U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B,
+    U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62,
+    U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89,
+    U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
 }
 @font-face {
-  font-family: "Tajawal";
+  font-family: "IBM Plex Sans Arabic";
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("/fonts/tajawal-700-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
-    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Tajawal";
-  font-style: normal;
-  font-weight: 800;
-  font-display: optional;
-  src: url("/fonts/tajawal-800-arabic.woff2") format("woff2");
-  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF,
-    U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
-}
-@font-face {
-  font-family: "Tajawal";
-  font-style: normal;
-  font-weight: 800;
-  font-display: optional;
-  src: url("/fonts/tajawal-800-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
-    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src: url("/fonts/ibm-plex-sans-arabic-700-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 /* Top1Markting — Premium Arabic Design System */
@@ -137,8 +138,8 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --font-sans: "Tajawal", "Tajawal Fallback", "Tahoma", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Tajawal", "Tajawal Fallback", "Tahoma", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans Arabic", "IBM Plex Sans Arabic Fallback", system-ui, sans-serif;
+  --font-display: "IBM Plex Sans Arabic", "IBM Plex Sans Arabic Fallback", system-ui, sans-serif;
 
   --shadow-soft: 0 1px 2px rgb(17 28 54 / 0.04);
   --shadow-card: 0 2px 16px -4px rgb(17 28 54 / 0.06), 0 0 0 1px rgb(17 28 54 / 0.03);
@@ -236,6 +237,10 @@
     max-width: 100%;
   }
 
+  html[dir="rtl"] body * {
+    letter-spacing: 0 !important;
+  }
+
   /* Lock brand font on controls / CMS prose (avoid system UI fonts). */
   button,
   input,
@@ -260,7 +265,7 @@
   h3 { font-size: 1.25rem; font-weight: 600; }
 
   p {
-    line-height: 1.85;
+    line-height: 1.7;
   }
 
   ::selection {
@@ -473,7 +478,8 @@
 }
 
 @utility hero-bg {
-  background-image: var(--gradient-hero);
+  background-color: var(--background);
+  background-image: none;
   position: relative;
 }
 
@@ -590,7 +596,7 @@
 /* ─── Hero — split copy + image inside container-page ─── */
 .hero-studio {
   position: relative;
-  padding-block: clamp(2.5rem, 5vw, 4rem) clamp(1rem, 2vw, 1.5rem);
+  padding-block: 0.7rem 0.55rem;
 }
 
 .hero-studio-grid {
@@ -611,7 +617,15 @@
 @media (min-width: 1024px) {
   .hero-studio-grid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(2.5rem, 5vw, 4rem);
+    gap: 1.5rem;
+  }
+
+  .hero-studio-copy {
+    max-width: none;
+  }
+
+  .hero-studio-desc {
+    max-width: none;
   }
 
   /* لابتوب RTL: نص يمين / صورة شمال */
@@ -643,7 +657,7 @@
 }
 
 .hero-studio-title {
-  margin: 0.75rem 0 0;
+  margin: 0.5rem 0 0;
   font-family: var(--font-display);
   font-weight: 800;
   font-size: clamp(1.75rem, 3.8vw, 2.75rem);
@@ -662,15 +676,22 @@
 }
 
 .hero-studio-desc {
-  margin: 1.1rem 0 0;
+  margin: 0.75rem 0 0;
   max-width: 32rem;
   font-size: clamp(1rem, 1.6vw, 1.125rem);
   line-height: 1.75;
   color: var(--muted-foreground);
 }
 
+@media (min-width: 1024px) {
+  .hero-studio-copy,
+  .hero-studio-desc {
+    max-width: none;
+  }
+}
+
 .hero-studio-actions {
-  margin-top: 1.75rem;
+  margin-top: 1.1rem;
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
@@ -2379,7 +2400,20 @@
 }
 
 .hero-markets-serve {
-  margin: 0.65rem 0 0.15rem;
+  margin: 0.4rem 0 0;
+}
+
+.hero-studio .container-page,
+.home-below-hero .container-page {
+  max-width: 80rem;
+}
+
+.home-below-hero .section {
+  padding-block: clamp(1.45rem, 2.6vw, 2.1rem);
+}
+
+.home-below-hero .section-body {
+  margin-top: clamp(1rem, 2vw, 1.3rem);
 }
 
 @media (max-width: 1023px) {
@@ -3261,8 +3295,9 @@
     -webkit-overflow-scrolling: touch;
   }
 
-  .site-header .container-page {
-    height: 3.75rem;
+  .site-header .container-page,
+  .site-header-bar {
+    min-height: 3.35rem;
   }
 
   .home-marquee-wrap {
@@ -3491,29 +3526,6 @@
   }
 }
 
-/* ─── A11y / UX utilities (P2) ─── */
-.skip-link {
-  position: absolute;
-  inset-inline-start: 1rem;
-  top: -100%;
-  z-index: 10000;
-  padding: 0.625rem 1rem;
-  min-height: 2.75rem;
-  border-radius: 999px;
-  background: var(--primary);
-  color: var(--primary-foreground);
-  font-weight: 600;
-  font-size: 0.875rem;
-  box-shadow: var(--shadow-elevated);
-  transition: top 0.2s ease;
-}
-.skip-link:focus,
-.skip-link:focus-visible {
-  top: 0.75rem;
-  outline: 2px solid var(--color-ring);
-  outline-offset: 3px;
-}
-
 .lang-switch {
   display: inline-flex;
   align-items: center;
@@ -3552,12 +3564,12 @@
 }
 a.lang-switch {
   text-decoration: none;
-  color: inherit;
-  background: #fff;
+  background: rgb(255 255 255 / 0.92);
   color: #0f172a;
-  box-shadow: 0 1px 3px rgb(15 23 42 / 0.16);
-  min-width: 2.2rem;
-  padding: 0 0.55rem;
+  box-shadow: inset 0 0 0 1px rgb(17 73 176 / 0.12);
+  min-width: 2.35rem;
+  height: 2.35rem;
+  padding: 0 0.6rem;
 }
 bdi[dir="ltr"],
 .bidi-ltr {
@@ -4829,24 +4841,98 @@ bdi[dir="ltr"],
 }
 
 html:has(.site-header) {
-  scroll-padding-top: 5rem;
+  --site-header-offset: 4.7rem;
+  scroll-padding-top: 5.4rem;
 }
 
-/* Header — لاصق وزجاجي */
+/* Header — شريط عائم زجاجي */
 .site-shell .site-header {
   position: sticky;
   top: 0;
-  background: rgb(247 246 243 / 0.62);
-  border-bottom-color: var(--glass-border);
-  box-shadow: var(--glass-highlight), 0 6px 24px -18px rgb(17 40 100 / 0.35);
+  z-index: 50;
+  padding: 0.65rem 0.7rem 0.35rem;
+  background: var(--background);
+  border: 0;
+  box-shadow: none;
+}
+
+.site-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  min-height: 3.35rem;
+  padding: 0.3rem 0.4rem 0.3rem 0.65rem;
+  border: 1px solid rgb(17 28 54 / 0.08);
+  border-radius: 1.3rem;
+  background: rgb(255 255 255 / 0.92);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.95);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
 }
 
-.site-header button.rounded-full.bg-surface {
-  background: var(--glass-bg-strong);
-  border-color: var(--glass-border);
-  box-shadow: var(--glass-highlight);
+.site-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.site-header-cta {
+  min-height: 2.45rem !important;
+  padding: 0.45rem 1rem !important;
+  font-size: 0.875rem !important;
+  white-space: nowrap;
+  box-shadow: 0 8px 18px -12px rgb(17 73 176 / 0.7);
+}
+
+.site-header-menu {
+  display: grid;
+  place-items: center;
+  width: 2.45rem;
+  height: 2.45rem;
+  border: 1px solid rgb(17 73 176 / 0.12);
+  border-radius: 0.9rem;
+  background: rgb(255 255 255 / 0.88);
+  color: #0f172a;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9);
+}
+
+.site-header-menu:hover {
+  border-color: rgb(17 73 176 / 0.24);
+  background: #fff;
+}
+
+@media (min-width: 1024px) {
+  html:has(.site-header) {
+    --site-header-offset: 5.1rem;
+    scroll-padding-top: 5.8rem;
+  }
+
+  .site-shell .site-header {
+    padding: 0.75rem 1rem 0.4rem;
+  }
+
+  .site-header-bar {
+    min-height: 3.7rem;
+    padding-inline: 0.7rem 0.55rem;
+  }
+
+  .site-header-nav {
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    justify-content: center;
+    min-width: 0;
+  }
+
+  .site-header-nav .nav-link {
+    padding: 0.4rem 0.55rem;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  .site-header-menu {
+    display: none;
+  }
 }
 
 .site-shell [role="dialog"] > nav {
@@ -4859,10 +4945,8 @@ html:has(.site-header) {
 }
 
 .site-shell .lang-switch {
-  background: rgb(17 73 176 / 0.09);
-  box-shadow: inset 0 0 0 1px var(--glass-border), inset 0 1px 2px rgb(15 23 42 / 0.06);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
+  background: rgb(255 255 255 / 0.9);
+  box-shadow: inset 0 0 0 1px rgb(17 73 176 / 0.12);
 }
 
 .site-shell .nav-link-active {

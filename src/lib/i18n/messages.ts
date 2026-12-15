@@ -1,7 +1,6 @@
 import type { Locale } from "./locale";
 
 const ar = {
-  skipToContent: "تخطّي إلى المحتوى",
   nav: {
     home: "الرئيسية",
     services: "الخدمات",
@@ -428,7 +427,6 @@ const ar = {
 } as const;
 
 const en: typeof ar = {
-  skipToContent: "Skip to content",
   nav: {
     home: "Home",
     services: "Services",

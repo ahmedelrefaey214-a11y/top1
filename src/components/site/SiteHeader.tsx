@@ -7,24 +7,19 @@ import { LocaleLink } from "@/components/site/LocaleLink";
 import { useSiteSettings } from "@/hooks/use-cms";
 import { useLocale } from "@/providers/LocaleProvider";
 import { stripLocalePrefix } from "@/lib/i18n/locale-path";
-import { SERVICE_LINKS } from "@/lib/seo/internal-links";
 import { cn } from "@/lib/utils";
 
-const DEFAULT_NAV = [
-  { label: "الرئيسية", href: "/", order: 0 },
-  { label: "الخدمات", href: "/services", order: 1 },
-  { label: "أعمالنا", href: "/portfolio", order: 2 },
-  { label: "من نحن", href: "/about", order: 3 },
-  { label: "المدونة", href: "/blog", order: 4 },
-  { label: "تواصل", href: "/contact", order: 5 },
+const HEADER_NAV = [
+  { label: "الرئيسية", href: "/" },
+  { label: "المدونة", href: "/blog" },
+  { label: "أعمالنا", href: "/portfolio" },
+  { label: "من نحن", href: "/about" },
 ];
 
 export function SiteHeader() {
   const { data: settings } = useSiteSettings();
   const { m, labelForHref } = useLocale();
-  const navLinks = (settings?.headerNav?.length ? settings.headerNav : DEFAULT_NAV)
-    .slice()
-    .sort((a, b) => a.order - b.order);
+  const navLinks = HEADER_NAV;
   const [open, setOpen] = useState(false);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const basePath = stripLocalePrefix(pathname);
@@ -92,31 +87,18 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className="site-header relative z-40 w-full border-b border-border/80 bg-background/95 backdrop-blur-sm">
-        <div className="container-page flex h-[3.75rem] lg:h-[4.25rem] items-center justify-between gap-3">
+      <header className="site-header relative z-50">
+        <div className="container-page site-header-bar">
           <LocaleLink
             to="/"
-            className="group flex items-center min-w-0 shrink-0"
+            className="site-header-brand group flex items-center min-w-0 shrink-0"
             aria-label={`${settings?.siteName ?? "Top1Markting"} — ${m.nav.homeAria}`}
           >
-            <SiteLogo />
+            <SiteLogo imageClassName="!h-9 !max-w-[7.75rem] sm:!h-10 sm:!max-w-[8.75rem]" />
           </LocaleLink>
 
-          <nav className="hidden lg:flex flex-wrap items-center justify-end gap-1" aria-label={m.nav.main}>
+          <nav className="site-header-nav hidden lg:flex items-center justify-center gap-1" aria-label={m.nav.main}>
             {navLinks.map((l) => (
-              <LocaleLink
-                key={l.href}
-                to={l.href}
-                className={cn("nav-link", isActive(l.href) && "nav-link-active")}
-              >
-                {labelForHref(l.href, l.label)}
-              </LocaleLink>
-            ))}
-            {[
-              ...SERVICE_LINKS,
-              { label: "متاجر إلكترونية", href: "/ecommerce-development" },
-              { label: "تسويق رقمي", href: "/digital-marketing" },
-            ].map((l) => (
               <LocaleLink
                 key={l.href}
                 to={l.href}
@@ -127,11 +109,11 @@ export function SiteHeader() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="site-header-actions">
             <LanguageSwitch />
             <LocaleLink
               to="/contact"
-              className="hidden sm:inline-flex btn-primary !py-2.5 !px-5 !text-[0.9375rem] min-h-11"
+              className="hidden sm:inline-flex btn-primary site-header-cta"
             >
               {m.nav.contactCta}
             </LocaleLink>
@@ -141,7 +123,7 @@ export function SiteHeader() {
               aria-label={open ? m.nav.closeMenu : m.nav.openMenu}
               aria-expanded={open}
               aria-controls={menuId}
-              className="lg:hidden grid h-11 w-11 place-items-center rounded-full border border-border bg-surface"
+              className="site-header-menu lg:hidden"
               onClick={() => setOpen((v) => !v)}
             >
               {open ? (
@@ -169,12 +151,12 @@ export function SiteHeader() {
         aria-modal="true"
         aria-label={m.nav.menu}
         className={cn(
-          "fixed top-[3.75rem] lg:top-[4.25rem] inset-x-0 z-40 lg:hidden transition-all duration-300",
+          "fixed top-[var(--site-header-offset)] inset-x-0 z-[45] lg:hidden transition-all duration-300",
           open ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2 pointer-events-none",
         )}
       >
         <nav
-          className="mx-4 rounded-2xl border border-border bg-surface p-2 shadow-[var(--shadow-card-hover)]"
+          className="site-header-panel mx-3 rounded-[1.35rem] border border-border bg-surface p-2 shadow-[var(--shadow-card-hover)]"
           aria-label={m.nav.main}
         >
           {navLinks.map((l) => (
@@ -188,20 +170,6 @@ export function SiteHeader() {
                   ? "bg-accent text-primary font-semibold"
                   : "text-foreground hover:bg-muted",
               )}
-            >
-              {labelForHref(l.href, l.label)}
-            </LocaleLink>
-          ))}
-          {[
-            ...SERVICE_LINKS,
-            { label: "متاجر إلكترونية", href: "/ecommerce-development" },
-            { label: "تسويق رقمي", href: "/digital-marketing" },
-          ].map((l) => (
-            <LocaleLink
-              key={`svc-${l.href}`}
-              to={l.href}
-              onClick={() => setOpen(false)}
-              className="flex min-h-11 items-center rounded-xl px-4 py-3 text-sm font-medium text-foreground hover:bg-muted"
             >
               {labelForHref(l.href, l.label)}
             </LocaleLink>

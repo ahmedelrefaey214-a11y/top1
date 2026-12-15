@@ -135,11 +135,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       meta,
       links: [
         // Do not preload full CSS — it races the LCP hero; RootShell loads it async (media=print).
-        // Preload arabic+latin 400/700 only — mid/extra-bold use font-display:optional (CLS).
-        { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/tajawal-400-arabic.woff2", crossOrigin: "anonymous" },
-        { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/tajawal-400-latin.woff2", crossOrigin: "anonymous" },
-        { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/tajawal-700-arabic.woff2", crossOrigin: "anonymous" },
-        { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/tajawal-700-latin.woff2", crossOrigin: "anonymous" },
+        { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/ibm-plex-sans-arabic-400-arabic.woff2", crossOrigin: "anonymous" },
+        { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/ibm-plex-sans-arabic-400-latin.woff2", crossOrigin: "anonymous" },
+        { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/ibm-plex-sans-arabic-700-arabic.woff2", crossOrigin: "anonymous" },
+        { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/ibm-plex-sans-arabic-700-latin.woff2", crossOrigin: "anonymous" },
         { rel: "icon", href: "/favicon.ico", sizes: "any" },
         { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32x32.png" },
         { rel: "icon", type: "image/png", sizes: "16x16", href: "/favicon-16x16.png" },
@@ -225,12 +224,8 @@ function RootComponent() {
 }
 
 function PublicShell() {
-  const m = useT();
   return (
     <div className="site-shell flex min-h-screen flex-col overflow-x-clip">
-      <a href="#main-content" className="skip-link">
-        {m.skipToContent}
-      </a>
       <SiteHeader />
       <main id="main-content" className="flex-1" tabIndex={-1}>
         <Outlet />
