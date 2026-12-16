@@ -15,6 +15,10 @@ function isServerRuntime(): boolean {
 }
 
 export function getReadTimeoutMs(): number {
+  const fromEnv = Number(process.env.CMS_READ_TIMEOUT_MS);
+  if (Number.isFinite(fromEnv) && fromEnv >= 1_000 && fromEnv <= 60_000) {
+    return Math.floor(fromEnv);
+  }
   // Vercel/serverless: أول اتصال Firestore قد يأخذ وقتاً أطول
   return isServerRuntime() ? 30_000 : 8_000;
 }

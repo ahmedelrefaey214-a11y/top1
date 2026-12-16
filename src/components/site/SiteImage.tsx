@@ -3,8 +3,10 @@ import {
   CARD_MEDIA_WIDTHS,
   HERO_MEDIA_WIDTHS,
   isMediaPath,
+  isStaticServiceImagePath,
   mediaSrcSet,
   mediaVariant,
+  staticServiceImageSrcSet,
 } from "@/lib/cms/media-srcset";
 import { useT } from "@/providers/LocaleProvider";
 import { useEffect, useRef, useState } from "react";
@@ -70,6 +72,8 @@ export function SiteImage({
   );
   const unsplash = optimizedFormats(typeof src === "string" ? src : undefined);
   const media = typeof src === "string" && isMediaPath(src);
+  const staticService = typeof src === "string" && isStaticServiceImagePath(src);
+  const staticServiceSrcSet = staticService ? staticServiceImageSrcSet(src) : undefined;
   const widths = priority ? [...HERO_MEDIA_WIDTHS] : [...CARD_MEDIA_WIDTHS];
   const imgClassName = cn(
     "h-full w-full max-w-full object-cover",
@@ -78,7 +82,12 @@ export function SiteImage({
     className,
   );
   const resolvedSizes =
-    sizes ?? (loading === "eager" ? undefined : "(max-width: 768px) 100vw, 50vw");
+    sizes ??
+    (staticService
+      ? "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+      : loading === "eager"
+        ? undefined
+        : "(max-width: 768px) 100vw, 50vw");
 
   useEffect(() => {
     if (!src) {
@@ -154,6 +163,8 @@ export function SiteImage({
             {unsplash.webp ? <source type="image/webp" srcSet={unsplash.webp} /> : null}
             <img {...imgProps} />
           </picture>
+        ) : staticServiceSrcSet ? (
+          <img {...imgProps} srcSet={staticServiceSrcSet} />
         ) : (
           <img {...imgProps} />
         )

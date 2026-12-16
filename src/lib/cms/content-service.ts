@@ -63,17 +63,24 @@ async function getPublished<T>(
       return items;
     }
   } catch (err) {
+    // Do not chain a second timed-out scan — that doubled homepage TTFB when Firestore is down.
     console.error(`[cms] published query failed for ${collectionName}:`, err);
+    return [];
   }
 
-  // مستندات قديمة بدون حقل status
-  const snap = await withFirestoreTimeout(getDocs(collection(getDb(), collectionName)), READ_MS);
-  let items = snap.docs
-    .map((d) => mapDoc<T>(d))
-    .filter((item) => isPublicCmsItem(item as unknown as Record<string, unknown>));
-  items = sortByField(items, orderField, "asc");
-  if (max) items = items.slice(0, max);
-  return items;
+  // مستندات قديمة بدون حقل status (only when the published query succeeded but was empty)
+  try {
+    const snap = await withFirestoreTimeout(getDocs(collection(getDb(), collectionName)), READ_MS);
+    let items = snap.docs
+      .map((d) => mapDoc<T>(d))
+      .filter((item) => isPublicCmsItem(item as unknown as Record<string, unknown>));
+    items = sortByField(items, orderField, "asc");
+    if (max) items = items.slice(0, max);
+    return items;
+  } catch (err) {
+    console.error(`[cms] legacy list failed for ${collectionName}:`, err);
+    return [];
+  }
 }
 
 async function safeList<T>(
@@ -329,19 +336,26 @@ async function fetchPublishedBlogPosts(max?: number): Promise<WithId<BlogPost>[]
       return items;
     }
   } catch (err) {
+    // Avoid a second timed-out scan when Firestore is unreachable (was doubling home TTFB).
     console.error("[cms] blog published query failed:", err);
+    return [];
   }
 
-  const snap = await withFirestoreTimeout(
-    getDocs(collection(getDb(), COLLECTIONS.blogPosts)),
-    READ_MS,
-  );
-  let items = snap.docs
-    .map((d) => normalizeBlogPost(d.id, mapDoc<BlogPost>(d)))
-    .filter((item) => isPublicCmsItem(item as unknown as Record<string, unknown>));
-  items = sortByField(items, "publishedAt", "desc");
-  if (max) items = items.slice(0, max);
-  return items;
+  try {
+    const snap = await withFirestoreTimeout(
+      getDocs(collection(getDb(), COLLECTIONS.blogPosts)),
+      READ_MS,
+    );
+    let items = snap.docs
+      .map((d) => normalizeBlogPost(d.id, mapDoc<BlogPost>(d)))
+      .filter((item) => isPublicCmsItem(item as unknown as Record<string, unknown>));
+    items = sortByField(items, "publishedAt", "desc");
+    if (max) items = items.slice(0, max);
+    return items;
+  } catch (err) {
+    console.error("[cms] blog legacy list failed:", err);
+    return [];
+  }
 }
 
 export async function getBlogPostBySlug(slug: string): Promise<WithId<BlogPost> | null> {

@@ -6,6 +6,7 @@ import { applySecurityHeaders } from "./lib/security/headers";
 import { legacyToArabicPath } from "./lib/i18n/locale-path";
 import { PERMANENT_REDIRECTS } from "./lib/seo/permanent-redirects";
 import { stripNonCriticalModulePreloads } from "./lib/seo/strip-modulepreloads";
+import { stripRenderBlockingStylesheets } from "./lib/seo/strip-blocking-css";
 import { normalizeSeoHtml } from "./lib/seo/seo-html";
 import { saLegacyTarget } from "./lib/seo/sa-legacy-redirects";
 
@@ -64,7 +65,10 @@ async function maybeStripModulePreloads(response: Response, pathname: string): P
   // Avoid buffering streamed responses that are not fully HTML yet when possible —
   // marketing HTML from Nitro is complete bodies in practice on Vercel.
   const html = await response.text();
-  const next = normalizeSeoHtml(stripNonCriticalModulePreloads(html), pathname);
+  const next = normalizeSeoHtml(
+    stripRenderBlockingStylesheets(stripNonCriticalModulePreloads(html)),
+    pathname,
+  );
   const headers = new Headers(response.headers);
   headers.delete("content-length");
   return new Response(next, { status: response.status, statusText: response.statusText, headers });

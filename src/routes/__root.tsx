@@ -35,10 +35,18 @@ function DeferredWhatsAppButton() {
     </Suspense>
   );
 }
-import { IdleSeoOverlays } from "../components/site/IdleSeoOverlays";
-import { GoogleAnalytics } from "../components/site/GoogleAnalytics";
-import { GoogleTagManager } from "../components/site/GoogleTagManager";
-import { MetaPixel } from "../components/site/MetaPixel";
+const IdleSeoOverlays = lazy(() =>
+  import("../components/site/IdleSeoOverlays").then((m) => ({ default: m.IdleSeoOverlays })),
+);
+const GoogleAnalytics = lazy(() =>
+  import("../components/site/GoogleAnalytics").then((m) => ({ default: m.GoogleAnalytics })),
+);
+const GoogleTagManager = lazy(() =>
+  import("../components/site/GoogleTagManager").then((m) => ({ default: m.GoogleTagManager })),
+);
+const MetaPixel = lazy(() =>
+  import("../components/site/MetaPixel").then((m) => ({ default: m.MetaPixel })),
+);
 import { ToastProvider } from "../components/site/Toast";
 import { SITE_NAME } from "@/lib/site-config";
 import { rootJsonLdScripts } from "@/lib/seo";
@@ -135,10 +143,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       meta,
       links: [
         // Do not preload full CSS — it races the LCP hero; RootShell loads it async (media=print).
+        // Above-the-fold only: body 400 + headings 700 (arabic). Latin subsets load with the deferred stylesheet.
         { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/ibm-plex-sans-arabic-400-arabic.woff2", crossOrigin: "anonymous" },
-        { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/ibm-plex-sans-arabic-400-latin.woff2", crossOrigin: "anonymous" },
         { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/ibm-plex-sans-arabic-700-arabic.woff2", crossOrigin: "anonymous" },
-        { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/ibm-plex-sans-arabic-700-latin.woff2", crossOrigin: "anonymous" },
         { rel: "icon", href: "/favicon.ico", sizes: "any" },
         { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32x32.png" },
         { rel: "icon", type: "image/png", sizes: "16x16", href: "/favicon-16x16.png" },
@@ -174,12 +181,11 @@ function RootShell({ children }: { children: ReactNode }) {
         />
         <style dangerouslySetInnerHTML={{ __html: CRITICAL_CSS }} />
         <HeadContent />
-        {/* Async full stylesheet — critical CSS covers shell/hero until this applies. */}
-        <link id="app-full-css" rel="stylesheet" href={appCss} media="print" />
+        {/* Non-blocking full CSS: start download immediately (media=print), swap to all on load.
+            Vite's sync stylesheet is stripped in server.ts so this never blocks first paint. */}
         <script
           dangerouslySetInnerHTML={{
-            __html:
-              "(function(l){if(!l)return;function f(){l.media='all'}l.addEventListener('load',f);if(l.sheet)f();setTimeout(f,2500)})(document.getElementById('app-full-css'));",
+            __html: `(function(){if(document.getElementById('app-full-css'))return;var l=document.createElement('link');l.id='app-full-css';l.rel='stylesheet';l.href=${JSON.stringify(appCss)};l.media='print';l.onload=function(){l.media='all'};document.head.appendChild(l)})();`,
           }}
         />
         <noscript>
@@ -207,11 +213,13 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <LocaleProvider initialLocale={initialLocale}>
         <ToastProvider>
-          {/* One public analytics path only (gtag). Firebase Analytics duplicated G-09* + TBT. */}
-          {!isAdminRoute ? <IdleSeoOverlays /> : null}
-          {!isAdminRoute ? <GoogleAnalytics /> : null}
-          {!isAdminRoute ? <MetaPixel /> : null}
-          <GoogleTagManager />
+          {/* Analytics + SEO overlays stay off the critical shell chunk. */}
+          <Suspense fallback={null}>
+            {!isAdminRoute ? <IdleSeoOverlays /> : null}
+            {!isAdminRoute ? <GoogleAnalytics /> : null}
+            {!isAdminRoute ? <MetaPixel /> : null}
+            <GoogleTagManager />
+          </Suspense>
           {isAdminRoute ? (
             <Outlet />
           ) : (

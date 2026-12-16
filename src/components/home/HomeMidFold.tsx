@@ -62,7 +62,9 @@ function Services() {
                       alt={s.title}
                       width={640}
                       height={360}
-                      sizes="(max-width: 768px) 100vw, 33vw"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      loading={i === 0 ? "eager" : "lazy"}
+                      fetchPriority={i === 0 ? "low" : "auto"}
                       wrapperClassName="aspect-[16/9] w-full overflow-hidden"
                       className="transition-transform duration-500 group-hover:scale-105 object-cover object-top"
                     />

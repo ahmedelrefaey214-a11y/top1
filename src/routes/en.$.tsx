@@ -1,12 +1,8 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { lazy, Suspense } from "react";
 import { notFoundHead } from "@/lib/seo";
+import { SeoLandingTemplate } from "@/components/seo/SeoLandingTemplate";
 
 const NOINDEX_HEADERS = { "X-Robots-Tag": "noindex, nofollow" };
-
-const SeoLandingTemplate = lazy(() =>
-  import("@/components/seo/SeoLandingTemplate").then((m) => ({ default: m.SeoLandingTemplate })),
-);
 
 export const Route = createFileRoute("/en/$")({
   loader: async ({ params }) => {
@@ -31,9 +27,5 @@ export const Route = createFileRoute("/en/$")({
 
 function EnLanding() {
   const { page } = Route.useLoaderData();
-  return (
-    <Suspense fallback={null}>
-      <SeoLandingTemplate page={page} />
-    </Suspense>
-  );
+  return <SeoLandingTemplate page={page} />;
 }

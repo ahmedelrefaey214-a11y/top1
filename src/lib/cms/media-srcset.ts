@@ -59,6 +59,32 @@ export const CARD_MEDIA_WIDTHS = [480, 960] as const;
 
 export const HERO_IMAGE_SIZES = "(max-width: 1024px) 100vw, 560px";
 
+const STATIC_SERVICE_IMG = /^\/img\/services\/([a-z0-9-]+)\.webp$/i;
+
+/** Brand service cards already ship -480/-960 siblings under public/img/services. */
+export function isStaticServiceImagePath(src: string | undefined): src is string {
+  if (!src || src.startsWith("data:") || src.startsWith("blob:")) return false;
+  try {
+    const path = src.startsWith("/")
+      ? (src.split("?")[0] || "")
+      : new URL(src, "https://www.top1markting.com").pathname;
+    return STATIC_SERVICE_IMG.test(path);
+  } catch {
+    return false;
+  }
+}
+
+export function staticServiceImageSrcSet(src: string): string | undefined {
+  if (!isStaticServiceImagePath(src)) return undefined;
+  const path = src.startsWith("/")
+    ? (src.split("?")[0] || src)
+    : new URL(src, "https://www.top1markting.com").pathname;
+  const match = STATIC_SERVICE_IMG.exec(path);
+  if (!match) return undefined;
+  const base = match[1];
+  return `/img/services/${base}-480.webp 480w, /img/services/${base}-960.webp 960w, /img/services/${base}.webp 1280w`;
+}
+
 /** Single hero preload aligned with SiteImage media picture sources. */
 export function heroMediaPreloadLinks(
   heroUrl: string,

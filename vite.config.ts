@@ -108,6 +108,8 @@ export default defineConfig(({ command, mode }) => {
     plugins.push(
       nitro({
         preset: nitroPreset,
+        // Precompress static assets so local node preview matches CDN gzip transfer sizes.
+        compressPublicAssets: true,
         routeRules: hybridRouteRules,
         ...(nitroPreset === "vercel" && revalidateSecret
           ? {
@@ -176,8 +178,22 @@ export default defineConfig(({ command, mode }) => {
             ) {
               return "seo-overlays";
             }
-            // Hydration shell (not preloaded): i18n/CMS helpers, SEO utils, mid-weight UI.
-            if (norm.includes("/src/lib/i18n/localize-cms") || norm.includes("/src/lib/i18n/messages")) {
+            // Keep lucide / admin helpers out of the marketing shell.
+            if (norm.includes("/lucide-react/")) return "vendor-icons";
+            if (norm.includes("/src/lib/cms/admin-utils") || norm.includes("/src/lib/cms/icons")) {
+              return "vendor-icons";
+            }
+            // CMS locale tables are large and mostly unused on first paint — keep off app-shell.
+            if (
+              norm.includes("/src/lib/i18n/localize-cms") ||
+              norm.includes("/src/lib/i18n/blog-copy") ||
+              norm.includes("/src/lib/i18n/cms-en") ||
+              norm.includes("/src/lib/i18n/cms-misc-en")
+            ) {
+              return "cms-i18n";
+            }
+            // Hydration shell (not preloaded): UI messages + SEO helpers used on every public page.
+            if (norm.includes("/src/lib/i18n/messages")) {
               return "app-shell";
             }
             if (
@@ -185,9 +201,6 @@ export default defineConfig(({ command, mode }) => {
               !norm.includes("landing-pages") &&
               !norm.includes("landing-head")
             ) {
-              return "app-shell";
-            }
-            if (norm.includes("/src/lib/cms/admin-utils") || norm.includes("/src/lib/cms/icons")) {
               return "app-shell";
             }
             if (norm.includes("/src/lib/utils") || norm.includes("/src/utils")) {
@@ -210,7 +223,6 @@ export default defineConfig(({ command, mode }) => {
             if (norm.includes("/@tanstack/react-query") || norm.includes("/@tanstack/query-core")) {
               return "app-shell";
             }
-            if (norm.includes("/lucide-react/")) return "app-shell";
             // Admin-heavy: keep off the marketing critical path.
             if (norm.includes("@firebase/firestore") || norm.includes("/firebase/firestore")) {
               return "vendor-firestore";

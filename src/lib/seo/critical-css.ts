@@ -58,6 +58,8 @@ a.lang-switch{display:grid;place-items:center;min-width:2.35rem;height:2.35rem;p
 .hero-studio-title,.hero-bg h1,h1.text-3xl{margin:.5rem 0 0;font-size:clamp(1.75rem,3.8vw,2.75rem);line-height:1.2;font-weight:800;letter-spacing:-.025em}
 .hero-studio-title-line{display:block;margin-top:.2rem}
 .hero-studio-desc,.hero-bg .text-lg,p.text-lg{margin:.75rem 0 0;max-width:32rem;font-size:clamp(1rem,1.6vw,1.125rem);line-height:1.75;color:#475569}
+.text-muted-foreground{color:#475569}
+.leading-relaxed{line-height:1.7}
 @media (min-width:1024px){.hero-studio-copy{max-width:none}.hero-studio-desc{max-width:none}}
 .hero-studio-copy .mt-4{margin-top:1rem}
 .hero-studio-actions{margin-top:1.1rem;display:flex;flex-wrap:wrap;gap:.75rem}
@@ -70,7 +72,7 @@ a.lang-switch{display:grid;place-items:center;min-width:2.35rem;height:2.35rem;p
 .skeleton-block{border-radius:.75rem;background:linear-gradient(90deg,#f1f5f9,#e2e8f0,#f1f5f9);background-size:200% 100%;animation:sk 1.2s ease-in-out infinite}
 @keyframes sk{0%{background-position:100% 0}100%{background-position:-100% 0}}
 .hero-bg .mt-5{margin-top:1.25rem}
-.hero-bg .mt-5>*+*{margin-top:.75rem}
+.hero-bg .mt-5>*+*,.hero-bg .space-y-3>*+*{margin-top:.75rem}
 .hero-bg .mt-8{margin-top:2rem}
 .hero-bg .max-w-3xl{max-width:48rem}
 .home-below-hero,footer, .home-marquee-wrap{content-visibility:auto;contain-intrinsic-size:auto 720px}
