@@ -17,8 +17,8 @@ html[dir=rtl] body *{letter-spacing:0!important}
 #main-content{flex:1;min-width:0}
 .container-page{width:100%;max-width:72rem;margin-inline:auto;padding-inline:1rem}
 @media (min-width:768px){.container-page{padding-inline:1.5rem}}
-.site-header{position:sticky;top:0;z-index:50;width:100%;padding:.65rem .7rem .35rem;background:#f7f6f3}
-.site-header .container-page,.site-header-bar{display:flex;align-items:center;justify-content:space-between;gap:.65rem;min-height:3.35rem;padding:.3rem .4rem .3rem .65rem;border:1px solid rgba(17,28,54,.08);border-radius:1.3rem;background:rgba(255,255,255,.92)}
+.site-header{position:sticky;top:0;z-index:50;width:100%;padding:.65rem 0 .35rem;background:#f7f6f3}
+.site-header-bar{display:flex;align-items:center;justify-content:space-between;gap:.65rem;width:100%;min-height:3.35rem;padding:.3rem .4rem .3rem .65rem;border:1px solid rgba(17,28,54,.08);border-radius:1.3rem;background:rgba(255,255,255,.92)}
 .site-header-brand{display:flex;align-items:center;min-width:0;flex-shrink:0}
 .site-header-brand picture{display:block}
 .site-header-brand img{display:block;height:2.25rem;width:2.925rem;max-width:7.75rem;object-fit:contain}
@@ -31,8 +31,8 @@ a.lang-switch{display:grid;place-items:center;min-width:2.35rem;height:2.35rem;p
 .site-header+div+[role=dialog]{position:fixed;top:4.7rem;inset-inline:0;z-index:45}
 .site-header+div[class*="opacity-0"],.site-header+div+[role=dialog][class*="opacity-0"]{opacity:0;pointer-events:none}
 @media (min-width:640px){.site-header-brand img{height:2.5rem;width:3.246rem;max-width:8.75rem}}
-@media (min-width:1024px){.site-header{padding:.75rem 1rem .4rem}.site-header .container-page,.site-header-bar{min-height:3.7rem}.site-header-nav{display:flex;align-items:center;justify-content:center;gap:.25rem;flex:1 1 auto}.site-header-menu{display:none}}
-.hero-studio .container-page{max-width:80rem}
+@media (min-width:1024px){.site-header{padding:.75rem 0 .4rem}.site-header-bar{min-height:3.7rem}.site-header-nav{display:flex;align-items:center;justify-content:center;gap:.25rem;flex:1 1 auto}.site-header-menu{display:none}}
+.site-header .container-page,.hero-studio .container-page{max-width:80rem}
 .markets-serve-wrap{display:flex;flex-direction:column;gap:.4rem}
 .hero-markets-serve{margin:.4rem 0 0}
 .markets-serve{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:0;padding:0;list-style:none}

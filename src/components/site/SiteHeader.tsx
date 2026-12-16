@@ -88,50 +88,52 @@ export function SiteHeader() {
   return (
     <>
       <header className="site-header relative z-50">
-        <div className="container-page site-header-bar">
-          <LocaleLink
-            to="/"
-            className="site-header-brand group flex items-center min-w-0 shrink-0"
-            aria-label={`${settings?.siteName ?? "Top1Markting"} — ${m.nav.homeAria}`}
-          >
-            <SiteLogo imageClassName="!h-9 !max-w-[7.75rem] sm:!h-10 sm:!max-w-[8.75rem]" />
-          </LocaleLink>
-
-          <nav className="site-header-nav hidden lg:flex items-center justify-center gap-1" aria-label={m.nav.main}>
-            {navLinks.map((l) => (
-              <LocaleLink
-                key={l.href}
-                to={l.href}
-                className={cn("nav-link", isActive(l.href) && "nav-link-active")}
-              >
-                {labelForHref(l.href, l.label)}
-              </LocaleLink>
-            ))}
-          </nav>
-
-          <div className="site-header-actions">
-            <LanguageSwitch />
+        <div className="container-page">
+          <div className="site-header-bar">
             <LocaleLink
-              to="/contact"
-              className="hidden sm:inline-flex btn-primary site-header-cta"
+              to="/"
+              className="site-header-brand group flex items-center min-w-0 shrink-0"
+              aria-label={`${settings?.siteName ?? "Top1Markting"} — ${m.nav.homeAria}`}
             >
-              {m.nav.contactCta}
+              <SiteLogo imageClassName="!h-9 !max-w-[7.75rem] sm:!h-10 sm:!max-w-[8.75rem]" />
             </LocaleLink>
-            <button
-              ref={menuBtnRef}
-              type="button"
-              aria-label={open ? m.nav.closeMenu : m.nav.openMenu}
-              aria-expanded={open}
-              aria-controls={menuId}
-              className="site-header-menu lg:hidden"
-              onClick={() => setOpen((v) => !v)}
-            >
-              {open ? (
-                <X className="h-4 w-4" aria-hidden />
-              ) : (
-                <Menu className="h-4 w-4" aria-hidden />
-              )}
-            </button>
+
+            <nav className="site-header-nav hidden lg:flex items-center justify-center gap-1" aria-label={m.nav.main}>
+              {navLinks.map((l) => (
+                <LocaleLink
+                  key={l.href}
+                  to={l.href}
+                  className={cn("nav-link", isActive(l.href) && "nav-link-active")}
+                >
+                  {labelForHref(l.href, l.label)}
+                </LocaleLink>
+              ))}
+            </nav>
+
+            <div className="site-header-actions">
+              <LanguageSwitch />
+              <LocaleLink
+                to="/contact"
+                className="hidden sm:inline-flex btn-primary site-header-cta"
+              >
+                {m.nav.contactCta}
+              </LocaleLink>
+              <button
+                ref={menuBtnRef}
+                type="button"
+                aria-label={open ? m.nav.closeMenu : m.nav.openMenu}
+                aria-expanded={open}
+                aria-controls={menuId}
+                className="site-header-menu lg:hidden"
+                onClick={() => setOpen((v) => !v)}
+              >
+                {open ? (
+                  <X className="h-4 w-4" aria-hidden />
+                ) : (
+                  <Menu className="h-4 w-4" aria-hidden />
+                )}
+              </button>
+            </div>
           </div>
         </div>
       </header>

@@ -1,0 +1,10 @@
+import { readFileSync } from "node:fs";
+const j = JSON.parse(readFileSync(process.argv[2], "utf8"));
+console.log("fetchTime", j.fetchTime);
+console.log("LCP", Math.round(j.audits["largest-contentful-paint"].numericValue));
+console.log("FCP", Math.round(j.audits["first-contentful-paint"].numericValue));
+console.log("TTFB audit", j.audits["server-response-time"]?.numericValue);
+const phases = j.audits["largest-contentful-paint-element"]?.details?.items?.[1]?.items;
+console.log("phases", phases);
+console.log("bench", j.environment?.benchmarkIndex);
+console.log("host", j.environment?.hostUserAgent);
