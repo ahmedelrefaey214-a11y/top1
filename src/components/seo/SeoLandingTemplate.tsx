@@ -42,7 +42,7 @@ export function SeoLandingTemplate({ page: rawPage }: SeoLandingTemplateProps) {
           <div className="max-w-3xl">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold text-primary bg-primary/10 rounded-full px-3 py-1 mb-5">
               <Sparkles className="h-3 w-3" aria-hidden />
-              {page.tagline}
+              <BidiText text={page.tagline} />
             </span>
 
             <h1 className="text-3xl md:text-5xl font-bold tracking-tight leading-[1.2]">
@@ -105,10 +105,10 @@ export function SeoLandingTemplate({ page: rawPage }: SeoLandingTemplateProps) {
         <div className="container-page">
           <div className="text-center max-w-xl mx-auto mb-10">
             <h2 className="text-2xl md:text-3xl font-bold tracking-tight">
-              {page.featuresTitle || m.landing.why}
+              <BidiText text={page.featuresTitle || m.landing.why} />
             </h2>
             <p className="mt-2 text-sm text-muted-foreground">
-              {page.featuresDesc || m.landing.whyDesc}
+              <BidiText text={page.featuresDesc || m.landing.whyDesc} />
             </p>
           </div>
           <ul className="grid sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
@@ -130,10 +130,10 @@ export function SeoLandingTemplate({ page: rawPage }: SeoLandingTemplateProps) {
         <div className="container-page">
           <div className="text-center max-w-xl mx-auto mb-10">
             <h2 className="text-2xl md:text-3xl font-bold tracking-tight">
-              {page.processTitle || m.home.processEyebrow}
+              <BidiText text={page.processTitle || m.home.processEyebrow} />
             </h2>
             <p className="mt-2 text-sm text-muted-foreground">
-              {page.processDesc || m.home.processDesc}
+              <BidiText text={page.processDesc || m.home.processDesc} />
             </p>
           </div>
 
@@ -174,7 +174,8 @@ export function SeoLandingTemplate({ page: rawPage }: SeoLandingTemplateProps) {
       </section>
 
       {/* ─── Works teaser ─── */}
-      {page.worksTitle ? (
+      {/* TODO(أحمد): empty until approved city work is added. */}
+      {page.worksTitle && page.worksDesc ? (
         <section className="section tone-tinted">
           <div className="container-page">
             <div className="mx-auto max-w-2xl text-center">
@@ -200,7 +201,7 @@ export function SeoLandingTemplate({ page: rawPage }: SeoLandingTemplateProps) {
 
       {/* ─── FAQs ─── */}
       {page.faqs.length > 0 && (
-        <section className={`section ${page.worksTitle ? "" : "tone-tinted"}`}>
+        <section className={`section ${page.worksTitle && page.worksDesc ? "" : "tone-tinted"}`}>
           <div className="container-page max-w-2xl mx-auto">
             <div className="text-center mb-10">
               <h2 className="text-2xl md:text-3xl font-bold tracking-tight">{m.home.faqEyebrow}</h2>

@@ -57,7 +57,7 @@ export const DEFAULT_OG_IMAGE = SITE_LOGO_URL;
 
 /** Hard title fixes for known duplicate / wrong-language public URLs (no Firestore --apply). */
 const TITLE_OVERRIDES_AR: Record<string, string> = {
-  "/blog/seo-services-jeddah": "خدمات SEO في جدة — تحسين ظهور المتاجر والمواقع",
+  "/blog/seo-services-jeddah": "خدمات SEO — تحسين ظهور المتاجر والمواقع",
   "/blog/seo-services-dubai": "خدمات SEO في دبي — تحسين ظهور المتاجر والمواقع",
   "/blog/furniture-furnishings-ecommerce-store-uae":
     "متجر أثاث ومفروشات إلكتروني في الإمارات — دراسة حالة",

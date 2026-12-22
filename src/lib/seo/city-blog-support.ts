@@ -2,9 +2,9 @@ import type { BlogPost } from "@/types/cms";
 import type { InternalLink } from "@/lib/seo/internal-links";
 
 /**
- * City × service pages. Blog titles keep the city name.
- * Generic duplicates 301 to the landing; SEO posts for cities without an SEO
- * landing stay published and link here plus the national SEO page.
+ * City × service pages. Titles keep the city only when that service landing exists.
+ * SEO posts for cities without an SEO landing stay published and link here
+ * plus the national SEO page. City-blog 301s live on chore/city-post-redirects.
  */
 const CITY_MONEY_PAGES: Array<{
   slugToken: string;
@@ -115,6 +115,17 @@ function cityForSlug(slug: string) {
   return CITY_MONEY_PAGES.find(
     (city) => slugHasCityToken(normalized, city.slugToken) || normalized.includes(city.slugToken),
   );
+}
+
+/** City landing for this article's own service, or null when that city page does not exist. */
+export function cityServiceLandingForBlog(slug: string, title = ""): InternalLink | null {
+  const city = cityForSlug(slug);
+  if (!city) return null;
+  const bucket = detectServiceBucket(slug.trim().toLowerCase(), title);
+  if (bucket === "seo") return city.seo ?? null;
+  if (bucket === "ecommerce") return null;
+  if (bucket === "marketing") return null;
+  return city.webDesign ?? null;
 }
 
 /** Money page for a city-targeting blog slug, if one exists. */

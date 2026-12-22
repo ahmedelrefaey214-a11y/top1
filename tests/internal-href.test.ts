@@ -12,12 +12,12 @@ describe("normalizeInternalHref", () => {
     );
     assert.equal(
       normalizeInternalHref("https://top1markting.com/blog/web-design-dubai?utm_source=chatgpt.com&x=1#faq"),
-      "/ar/web-design-dubai?x=1#faq",
+      "/ar/blog/web-design-dubai?x=1#faq",
     );
   });
 
   it("resolves unprefixed paths to the /ar URL the server already 301s to", () => {
-    assert.equal(normalizeInternalHref("/blog/seo-services-dubai"), "/ar/seo-dubai");
+    assert.equal(normalizeInternalHref("/blog/seo-services-dubai"), "/ar/blog/seo-services-dubai");
     assert.equal(normalizeInternalHref("https://www.top1markting.com/"), "/ar");
     assert.equal(normalizeInternalHref("/portfolio/"), "/ar/portfolio");
   });

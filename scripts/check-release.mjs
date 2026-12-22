@@ -22,14 +22,6 @@ const fromTs = [...redirectsMod.matchAll(/"(\/[^"]+)"\s*:\s*"(\/[^"]+)"/g)].map(
   m[1],
   m[2],
 ]);
-const cityBlogMod = read("src/lib/seo/city-blog-redirects.ts");
-for (const match of cityBlogMod.matchAll(/"([^"]+)"\s*:\s*"(\/[^"]+)"/g)) {
-  const slug = match[1];
-  const landing = match[2];
-  fromTs.push([`/blog/${slug}`, `/ar${landing}`]);
-  fromTs.push([`/ar/blog/${slug}`, `/ar${landing}`]);
-  fromTs.push([`/en/blog/${slug}`, `/en${landing}`]);
-}
 const fromVercel = (vercel.redirects || []).map((r) => [r.source, r.destination]);
 
 for (const [src, dest] of fromTs) {

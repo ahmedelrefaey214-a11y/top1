@@ -1,7 +1,7 @@
 import type { LandingEnCopy } from "@/lib/i18n/cms-en";
 
-const WORKS_EN =
-  "TODO(Ahmed): add approved work from this city here. Do not name clients or results that are not confirmed.";
+// TODO(أحمد): add approved work from this city here. Do not name clients or results that are not confirmed.
+const WORKS_EN = "";
 
 /** Unique English overlays for the expanded weak city landings. */
 export const WEAK_CITY_EN: Record<string, LandingEnCopy> = {
@@ -12,15 +12,15 @@ export const WEAK_CITY_EN: Record<string, LandingEnCopy> = {
     intro: [
       "This page is for Dammam companies that sell to a local buyer: an industrial contractor who needs project and scope pages, or a clinic that needs a clear booking path. Visitors in Dammam usually open the site on a phone and compare more than one supplier before they call. We write the offer in the language of that sector, put WhatsApp and a short request on the first screen, and target Dammam search terms instead of copying Khobar or Riyadh.",
       "The first sector is industrial contracting and supply around the port and the industrial areas. That site needs separate service pages, a scope or certificate list, and project photos only after the owner approves them. The second sector is clinics and medical centres in districts such as Al Shati and Al Faisaliyah. There the priority is clear appointments, written specialties, and a phone number that stays in the correct order inside Arabic text.",
-      "We work with Dammam teams remotely in short meetings. Before design we fix the audience, language, and page count. A brochure website starts from SAR 750, the starting price already published on this site. A store or booking integration is quoted after scope. A brochure site usually takes two to four weeks after content approval, and the scope covers the agreed pages, the Arabic version, search basics, and one revision round.",
+      "We work with Dammam teams remotely in short meetings. Before design we fix the audience, language, and page count. TODO(أحمد). A store or booking integration is quoted after scope. A brochure site usually takes two to four weeks after content approval, and the scope covers the agreed pages, the Arabic version, search basics, and one revision round.",
     ],
-    highlights: ["From SAR 750", "Delivery in 2–4 weeks", "Contracting and clinics", "Saudi WhatsApp"],
+    highlights: ["TODO(أحمد)", "Delivery in 2–4 weeks", "Contracting and clinics", "Saudi WhatsApp"],
     featuresTitle: "Three local differences for Dammam",
     featuresDesc: "Copy and structure written for Dammam search intent, not a shared Eastern Province template.",
     features: [
       "Contracting pages that describe scope and projects instead of generic Eastern Province slogans.",
       "A clinic path that shows the specialty, the appointment, and the request on mobile.",
-      "A riyal starting price and a written delivery window before design starts.",
+      "TODO(أحمد) and a written delivery window before design starts.",
       "An internal link to the Dammam SEO article, because the city has no separate SEO landing.",
       "Arabic first, with English when buyers do not read Arabic.",
       "One revision round inside the agreed delivery scope.",
@@ -36,7 +36,7 @@ export const WEAK_CITY_EN: Record<string, LandingEnCopy> = {
     worksDesc: WORKS_EN,
     faqs: [
       { question: "Who is the Dammam web design page for?", answer: "Dammam companies that need enquiries, especially industrial contractors and clinics. It does not target Khobar, and its links are different." },
-      { question: "What does a Dammam website start from?", answer: "A brochure website starts from SAR 750, the published starting price. The final quote is written after page count, languages, and any booking or payment link." },
+      { question: "What does a Dammam website start from?", answer: "TODO(أحمد). The final quote is written after page count, languages, and any booking or payment link." },
       { question: "How long is delivery and what is included?", answer: "A brochure site usually takes two to four weeks after content approval. Scope includes the agreed pages, Arabic, search basics, and one revision round." },
       { question: "Where is Dammam SEO covered?", answer: "Dammam has no separate SEO landing. The Dammam SEO article stays published and links to this page and to the national SEO page." },
     ],
@@ -53,15 +53,15 @@ export const WEAK_CITY_EN: Record<string, LandingEnCopy> = {
     intro: [
       "The Khobar page is for businesses whose visitor decides quickly: a retail showroom or restaurant that needs a menu, a branch, and WhatsApp, and a professional office such as accounting or consulting that needs service pages, a short profile, and trust. Khobar visitors behave more like a fast mobile decision than a long brochure read, so the offer, the rough price, and the contact method come before a long gallery.",
       "Retail and hospitality need light images, opening hours, and the branch location. Professional offices need tighter language: what the service covers, who it suits, and how an engagement starts. We keep those two paths separate so an office site does not look like a showroom copy. The copy names Khobar, and it links Dammam only when a branch or a shared audience actually exists.",
-      "A brochure website in Khobar starts from SAR 750, the published website-design starting price. Stores and booking links cost more after the catalogue and payment scope. Delivery usually takes two to five weeks after content approval, because branch pages and menus need a closer review. Scope covers the agreed pages, Arabic, local search basics, and one revision round. Work with the Khobar team is remote, with a meeting when photos or the service list need to be arranged.",
+      "TODO(أحمد). Stores and booking links cost more after the catalogue and payment scope. Delivery usually takes two to five weeks after content approval, because branch pages and menus need a closer review. Scope covers the agreed pages, Arabic, local search basics, and one revision round. Work with the Khobar team is remote, with a meeting when photos or the service list need to be arranged.",
     ],
-    highlights: ["From SAR 750", "Delivery in 2–5 weeks", "Retail and offices", "Saudi WhatsApp"],
+    highlights: ["TODO(أحمد)", "Delivery in 2–5 weeks", "Retail and offices", "Saudi WhatsApp"],
     featuresTitle: "Three local differences for Khobar",
     featuresDesc: "A different structure from the industrial Dammam page, because the visitor intent is shorter.",
     features: [
       "A retail path that shows the branch, opening hours, and a WhatsApp request on the first screen.",
       "An office path that explains the service and its limits before the contact form.",
-      "A riyal starting price and a slightly longer window when branches or menus are included.",
+      "TODO(أحمد) and a slightly longer window when branches or menus are included.",
       "An internal link to the Khobar SEO article, because the city has no separate SEO landing.",
       "Compressed images so the site stays fast on mobile networks.",
       "One revision after the owner reviews the site.",
@@ -77,7 +77,7 @@ export const WEAK_CITY_EN: Record<string, LandingEnCopy> = {
     worksDesc: WORKS_EN,
     faqs: [
       { question: "Is the Khobar page a copy of Dammam?", answer: "No. Dammam focuses on contracting and clinics. Khobar focuses on retail and professional offices. Links, copy, and timing differ." },
-      { question: "What does a Khobar website start from?", answer: "A brochure website starts from SAR 750. Branches, a product list, or booking get a new quote after scope." },
+      { question: "What does a Khobar website start from?", answer: "TODO(أحمد). Branches, a product list, or booking get a new quote after scope." },
       { question: "How long does delivery take?", answer: "Usually two to five weeks after content approval. Scope includes the agreed pages, Arabic, search basics, and one revision round." },
       { question: "Where is the Khobar SEO article?", answer: "The Khobar SEO article stays published because Khobar has no separate SEO landing. It links to this page and to the national SEO page." },
     ],
@@ -94,7 +94,7 @@ export const WEAK_CITY_EN: Record<string, LandingEnCopy> = {
     intro: [
       "Sharjah has a different buyer from Dubai: a light factory or workshop that needs product and specification pages in Arabic and English, and a school, nursery, or training centre that needs a programme, a timetable, and a parent registration path. This page serves those two sectors. It does not reuse Dubai lines about towers and business districts. The visitor here looks for a clear price and a request method more than a visual showcase.",
       "Light manufacturing needs an ordered catalogue, specification files, and a quote request. Education and family services need calmer language, a schedule, and a short form. We set the primary language from the Sharjah audience, then add English when the buyer is a company or a parent who reads English. UAE WhatsApp is the reply channel, and the number stays in a fixed direction inside Arabic text.",
-      "Pricing is in UAE dirhams. The site does not publish a dirham starting figure, so the starting number is written in the quote after pages, languages, and catalogue size are fixed. A brochure site usually takes two to four weeks after content approval. Scope covers the agreed pages, the primary language, search basics, and one revision round. A large catalogue or online registration extends the window and is written into the quote before work starts.",
+      "Pricing is in UAE dirhams according to scope. A brochure site usually takes two to four weeks after content approval. Scope covers the agreed pages, the primary language, search basics, and one revision round. A large catalogue or online registration extends the window and is written into the quote before work starts.",
     ],
     highlights: ["Priced in AED", "Delivery in 2–4 weeks", "Industry and education", "UAE WhatsApp"],
     featuresTitle: "Three local differences for Sharjah",
@@ -118,7 +118,7 @@ export const WEAK_CITY_EN: Record<string, LandingEnCopy> = {
     worksDesc: WORKS_EN,
     faqs: [
       { question: "Who does the Sharjah web design page serve?", answer: "Light factories and workshops, plus education and family-service centres. The copy does not repeat the Dubai or Abu Dhabi pages." },
-      { question: "How is the dirham price set?", answer: "Pricing is in UAE dirhams. The starting number is written in the quote after page count and languages, because the site does not publish a fixed dirham price." },
+      { question: "How is the dirham price set?", answer: "Pricing is in UAE dirhams according to scope." },
       { question: "What are the delivery time and scope?", answer: "A brochure site usually takes two to four weeks after content approval. Scope includes the agreed pages, the primary language, search basics, and one revision round." },
       { question: "Where is Sharjah SEO?", answer: "Sharjah has no separate SEO landing. The Sharjah SEO article stays published and links to Sharjah web design and to SEO services." },
     ],
@@ -134,7 +134,7 @@ export const WEAK_CITY_EN: Record<string, LandingEnCopy> = {
     intro: [
       "Abu Dhabi asks for a calm, clear site. An institution or contractor dealing with an organisation needs compliance, scope, and project pages. A hotel or hospitality operator needs rooms or packages and a booking method. This page serves those two sectors and leaves Dubai commercial terms to the Dubai page. The reader often reviews the site from an office before a meeting, so the text matters more than decoration.",
       "Institutions and contractors need a profile, certificates only after the owner approves them, and a quote request. Hospitality needs light images, a booking policy, and WhatsApp or a date form. Arabic is the primary language, and English is added when procurement or the guest reads English. Project names are not published before approval.",
-      "Pricing is in UAE dirhams, and the starting number is written in the quote after pages, languages, and the booking system are fixed. The Saudi riyal starting price is not used on this page. A brochure site usually takes three to five weeks after content approval, because institutional review is longer than a showroom site. Scope covers the agreed pages, both languages when needed, search basics, and one revision round after the team review.",
+      "Pricing is in UAE dirhams according to scope. The Saudi riyal starting price is not used on this page. A brochure site usually takes three to five weeks after content approval, because institutional review is longer than a showroom site. Scope covers the agreed pages, both languages when needed, search basics, and one revision round after the team review.",
     ],
     highlights: ["Priced in AED", "Delivery in 3–5 weeks", "Institutions and hospitality", "UAE WhatsApp"],
     featuresTitle: "Three local differences for Abu Dhabi web design",
@@ -158,7 +158,7 @@ export const WEAK_CITY_EN: Record<string, LandingEnCopy> = {
     worksDesc: WORKS_EN,
     faqs: [
       { question: "Who is the Abu Dhabi web design page for?", answer: "Institutions and contractors presenting to an organisation, and hospitality operators. It is separate from Abu Dhabi SEO and from Dubai web design." },
-      { question: "Is the price in dirhams, and is there a fixed start?", answer: "Pricing is in UAE dirhams. The starting number is written in the quote after scope, because the site does not publish a fixed dirham price." },
+      { question: "Is the price in dirhams, and is there a fixed start?", answer: "Pricing is in UAE dirhams according to scope." },
       { question: "Why is delivery longer than in some cities?", answer: "Institutional and hospitality review needs time to approve text and images. Delivery is usually three to five weeks after content approval, and scope includes one revision round." },
       { question: "When do I need the Abu Dhabi SEO page instead?", answer: "This page is for building the site. If the goal is ranking for Abu Dhabi terms and a monthly plan, the path is the Abu Dhabi SEO page." },
     ],
@@ -174,7 +174,7 @@ export const WEAK_CITY_EN: Record<string, LandingEnCopy> = {
     intro: [
       "This page is not a web-design page. It is for a clinic in Abu Dhabi that wants a patient to find the specialty and the area, and for a professional office such as consulting or business services that wants visibility for service terms rather than build terms. Competition here depends on the service page, the local business profile, and the speed of the current site. We start with an audit before any ranking promise.",
       "Clinics need specialty pages, patient questions, and a map listing that matches the name, address, and phone. Professional offices need service pages that separate advice from delivery, and copy that answers the buyer before the meeting. A clinic plan is not mixed with an office plan, and the Dubai plan is not copied, because the terms and competitors differ.",
-      "An Abu Dhabi SEO plan is priced in UAE dirhams after the audit. No monthly price is published, so the starting number is written in the quote after the site and competitors are reviewed. First technical fixes usually appear within weeks. Competitive terms need three to six months of execution. The monthly scope is whatever the quote lists: fixes, pages, and a report that ties visits to enquiries. First place is not guaranteed.",
+      "An Abu Dhabi SEO plan is priced in UAE dirhams according to scope after the audit. First technical fixes usually appear within weeks. Competitive terms need three to six months of execution. The monthly scope is whatever the quote lists: fixes, pages, and a report that ties visits to enquiries. First place is not guaranteed.",
     ],
     highlights: ["AED quote after audit", "Measured over 3–6 months", "Clinics and offices", "UAE WhatsApp"],
     featuresTitle: "Three local differences for Abu Dhabi SEO",
@@ -198,7 +198,7 @@ export const WEAK_CITY_EN: Record<string, LandingEnCopy> = {
     worksDesc: WORKS_EN,
     faqs: [
       { question: "Is Abu Dhabi SEO the same as web design?", answer: "No. Web design builds the pages. Abu Dhabi SEO improves an existing site for clinics and professional offices so it can appear in local search." },
-      { question: "How is Abu Dhabi SEO priced?", answer: "The plan is priced in dirhams after the audit. The starting number is written in the quote. No fixed monthly price is published on the site." },
+      { question: "How is Abu Dhabi SEO priced?", answer: "The plan is priced in dirhams according to scope after the audit." },
       { question: "When do results show, and what is the monthly scope?", answer: "Technical fixes can show within weeks. Competitive terms usually need three to six months. Monthly scope is whatever the quote lists: fixes, pages, or a report." },
       { question: "Do you guarantee first place?", answer: "No. We commit to a clear audit, written execution, and a report that ties visibility to enquiries. A first-place guarantee is not a professional promise." },
     ],

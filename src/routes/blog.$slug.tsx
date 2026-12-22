@@ -22,7 +22,6 @@ import { isolateBidiInHtml } from "@/lib/bidi";
 import { BidiText } from "@/components/site/BidiText";
 import { withLocalePrefix } from "@/lib/i18n/locale-path";
 import { normalizeBlogTitle } from "@/lib/seo/blog-title";
-import { cityBlogLandingPath } from "@/lib/seo/city-blog-redirects";
 import { buildBlogPostHead, notFoundHead } from "@/lib/seo";
 import { SITE_NAME } from "@/lib/site-config";
 import { localizeBlogPost } from "@/lib/i18n/localize-cms";
@@ -32,8 +31,7 @@ const NOINDEX_HEADERS = { "X-Robots-Tag": "noindex, nofollow" };
 
 export const Route = createFileRoute("/blog/$slug")({
   beforeLoad: ({ params }) => {
-    const landing = cityBlogLandingPath(params.slug);
-    throw redirect({ href: landing ? `/ar${landing}` : `/ar/blog/${params.slug}`, statusCode: 301 });
+    throw redirect({ href: `/ar/blog/${params.slug}`, statusCode: 301 });
   },
 });
 
@@ -205,7 +203,7 @@ export function Post() {
                 <li key={entry.id} className="flex items-start gap-2 text-sm text-muted-foreground">
                   <span className="text-primary font-bold shrink-0 w-5">{i + 1}.</span>
                   <a href={`#${entry.id}`} className="hover:text-primary transition-colors leading-snug">
-                    {entry.title}
+                    <BidiText text={entry.title} />
                   </a>
                 </li>
               ))}
@@ -285,7 +283,7 @@ export function Post() {
                       {r.category}
                     </span>
                     <h3 className="font-semibold leading-snug group-hover:text-primary line-clamp-2">
-                      {r.title}
+                      <BidiText text={normalizeBlogTitle(r.title, blogPostSlug(r), locale)} />
                     </h3>
                     <div className="mt-auto flex items-center justify-between pt-2 border-t border-border/50">
                       <span className="inline-flex items-center gap-1 text-xs font-semibold text-primary">
