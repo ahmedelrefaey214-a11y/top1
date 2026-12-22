@@ -42,6 +42,8 @@ function benefitLabel(slug: string, locale: Locale): string {
 
 function stripBannedTitleBits(title: string): string {
   return title
+    .replace(/\s*[|–—-]\s*(?:من|from)\s*Top1Markting\b/gi, "")
+    .replace(/\s*(?:من|from)\s*Top1Markting\b/gi, "")
     .replace(/\s*[|–—-]\s*Top1Markting\b/gi, "")
     .replace(/\bTop1Markting\b/gi, "")
     .replace(/ب?خصم(?:\s*\d+\s*%|\s*خاص)?/gi, "")

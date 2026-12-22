@@ -110,14 +110,23 @@ describe("blog titles", () => {
       ["شركة برمجة أنظمة إدارية | خصم 10% – Top1Markting", "administrative-systems-development-qassim", "ar"],
       ["شركة تصميم مواقع للمكاتب الهندسية | خصم 10%", "engineering-office-website-design-qassim", "ar"],
       ["تصميم مواقع شركات | خصم 10% من Top1Markting", "company-website-design-al-qassim", "ar"],
+    ];
+    const qassimCompany = normalizeBlogTitle(
+      "تصميم مواقع شركات | خصم 10% من Top1Markting",
+      "company-website-design-al-qassim",
+      "ar",
+    );
+    assert.equal(qassimCompany, "تصميم مواقع شركات في القصيم");
+    const rest: Array<[string, string, string]> = [
       ["تصميم مواقع | يبدأ من 750 ريال", "website-design-company-qassim-buraidah", "ar"],
       ["SEO Company | 11% Discount", "seo-company-riyadh", "en"],
       ["Website Design in Madinah | From SAR 750", "madinah-website-design-company", "en"],
       ["تصميم منيو QR| 500 ريال | تصميم منيو QR بخصم خاص", "qr-menu-design-al-bahah", "ar"],
     ];
-    for (const [raw, slug, locale] of samples) {
+    for (const [raw, slug, locale] of [...samples, ...rest]) {
       const title = normalizeBlogTitle(raw, slug, locale as "ar" | "en");
       assert.doesNotMatch(title, /خصم|discount|750|SAR/i, `${slug}: ${title}`);
+      assert.doesNotMatch(title, /\|\s*من\s/, `${slug}: ${title}`);
       assert.ok(title.length > 0 && title.length < 60, `${slug}: ${title}`);
     }
   });
