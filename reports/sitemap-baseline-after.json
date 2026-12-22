@@ -1,0 +1,1970 @@
+{
+  "crawledAt": "2026-12-22T13:42:40.658Z",
+  "sitemap": "http://127.0.0.1:5173/sitemap.xml",
+  "count": 280,
+  "statusCounts": {
+    "200": 280
+  },
+  "rows": [
+    {
+      "url": "http://127.0.0.1:5173/ar",
+      "status": 200,
+      "location": "",
+      "title": "Top1Markting | توب 1 ماركتينج - تصميم مواقع ومتاجر إلكترونية وتحسين محركات البحث",
+      "h1": "تصميم مواقع وSEO يحوّلان الزوار إلى عملاء."
+    },
+    {
+      "url": "http://127.0.0.1:5173/en",
+      "status": 200,
+      "location": "",
+      "title": "Top1Markting | Digital Agency — Saudi Arabia & UAE",
+      "h1": "Web design & SEO that turn visitors into customers."
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/about",
+      "status": 200,
+      "location": "",
+      "title": "عن Top1Markting | حلول رقمية مبتكرة",
+      "h1": "وكالة رقمية للسعودية والإمارات."
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/about",
+      "status": 200,
+      "location": "",
+      "title": "About Us | Top1Markting",
+      "h1": "A digital agency for KSA & the UAE."
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog",
+      "status": 200,
+      "location": "",
+      "title": "مدونة Top1Markting | SEO وتصميم المواقع",
+      "h1": "مقالات في التصميم والـ SEO."
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog",
+      "status": 200,
+      "location": "",
+      "title": "Top1Markting Blog | Web Design, Digital Marketing & SEO",
+      "h1": "Notes on design & SEO."
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/contact",
+      "status": 200,
+      "location": "",
+      "title": "تواصل مع Top1Markting | تصميم مواقع وتسويق رقمي",
+      "h1": "نبني معك من أول محادثة."
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/contact",
+      "status": 200,
+      "location": "",
+      "title": "Contact Top1Markting | Saudi Arabia & UAE",
+      "h1": "We start from the first conversation."
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/digital-marketing",
+      "status": 200,
+      "location": "",
+      "title": "تسويق رقمي في السعودية — إعلانات Google وMeta",
+      "h1": "خدمات التسويق الرقمي في السعودية"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/digital-marketing",
+      "status": 200,
+      "location": "",
+      "title": "Digital marketing",
+      "h1": "Digital marketing services in Saudi Arabia"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/ecommerce-development",
+      "status": 200,
+      "location": "",
+      "title": "تصميم متجر إلكتروني في السعودية — جاهز للمبيعات",
+      "h1": "تصميم وتطوير متاجر إلكترونية في السعودية"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/ecommerce-development",
+      "status": 200,
+      "location": "",
+      "title": "E-commerce development",
+      "h1": "E-commerce website design & development in Saudi Arabia"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/portfolio",
+      "status": 200,
+      "location": "",
+      "title": "أعمال Top1Markting | مشاريع رقمية احترافية",
+      "h1": "مشاريع تصميم مواقع نفتخر بها."
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/portfolio",
+      "status": 200,
+      "location": "",
+      "title": "Our Work — Web & Ecommerce Projects",
+      "h1": "Web projects we’re proud of."
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/privacy",
+      "status": 200,
+      "location": "",
+      "title": "سياسة الخصوصية | Top1Markting",
+      "h1": "سياسة الخصوصية"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/privacy",
+      "status": 200,
+      "location": "",
+      "title": "Privacy Policy | Top1Markting",
+      "h1": "Privacy policy"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/seo-abu-dhabi",
+      "status": 200,
+      "location": "",
+      "title": "خدمات SEO في أبوظبي — عيادات وخدمات مهنية",
+      "h1": "تحسين محركات البحث ( SEO ) في أبوظبي"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/seo-abu-dhabi",
+      "status": 200,
+      "location": "",
+      "title": "SEO services in Abu Dhabi",
+      "h1": "SEO services in Abu Dhabi"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/seo-buraidah",
+      "status": 200,
+      "location": "",
+      "title": "خدمات SEO في بريدة — تحسين محركات البحث",
+      "h1": "خدمات SEO وتحسين محركات البحث في بريدة"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/seo-buraidah",
+      "status": 200,
+      "location": "",
+      "title": "SEO services Buraidah",
+      "h1": "SEO services in Buraidah"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/seo-dubai",
+      "status": 200,
+      "location": "",
+      "title": "خدمات SEO في دبي — ظهور في Google الإمارات",
+      "h1": "تحسين محركات البحث ( SEO ) في دبي"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/seo-dubai",
+      "status": 200,
+      "location": "",
+      "title": "SEO services Dubai",
+      "h1": "SEO services in Dubai"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/seo-qassim",
+      "status": 200,
+      "location": "",
+      "title": "خدمات SEO في القصيم — ظهور محلي في Google",
+      "h1": "خدمات SEO وتحسين محركات البحث في القصيم"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/seo-qassim",
+      "status": 200,
+      "location": "",
+      "title": "SEO services Qassim",
+      "h1": "SEO services in Qassim"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/seo-riyadh",
+      "status": 200,
+      "location": "",
+      "title": "خدمات SEO في الرياض — ترتيب وكلمات تجارية",
+      "h1": "خدمات SEO وتحسين محركات البحث في الرياض"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/seo-riyadh",
+      "status": 200,
+      "location": "",
+      "title": "SEO services Riyadh",
+      "h1": "SEO services in Riyadh"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/seo-services",
+      "status": 200,
+      "location": "",
+      "title": "خدمات SEO في السعودية — تحسين ظهور Google",
+      "h1": "خدمات تحسين محركات البحث ( SEO ) في السعودية"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/seo-services",
+      "status": 200,
+      "location": "",
+      "title": "SEO services Saudi Arabia",
+      "h1": "SEO services in Saudi Arabia"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/services",
+      "status": 200,
+      "location": "",
+      "title": "خدمات Top1Markting | تصميم مواقع وSEO",
+      "h1": "خدمات تصميم مواقع وSEO للإطلاق والنمو."
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/services",
+      "status": 200,
+      "location": "",
+      "title": "Our Services — Web Design, Ecommerce & SEO",
+      "h1": "Web design & SEO to launch and grow."
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/terms",
+      "status": 200,
+      "location": "",
+      "title": "الشروط والأحكام | Top1Markting",
+      "h1": "الشروط والأحكام"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/terms",
+      "status": 200,
+      "location": "",
+      "title": "Terms & Conditions | Top1Markting",
+      "h1": "Terms & conditions"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/web-design-abu-dhabi",
+      "status": 200,
+      "location": "",
+      "title": "تصميم مواقع في أبوظبي — مؤسسات وضيافة",
+      "h1": "تصميم مواقع إلكترونية في أبوظبي"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/web-design-abu-dhabi",
+      "status": 200,
+      "location": "",
+      "title": "Web design in Abu Dhabi",
+      "h1": "Website design in Abu Dhabi"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/web-design-buraidah",
+      "status": 200,
+      "location": "",
+      "title": "تصميم مواقع في بريدة — مواقع محلية جاهزة لـ Google",
+      "h1": "تصميم مواقع إلكترونية في بريدة"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/web-design-buraidah",
+      "status": 200,
+      "location": "",
+      "title": "Web design in Buraidah",
+      "h1": "Professional website design in Buraidah"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/web-design-dammam",
+      "status": 200,
+      "location": "",
+      "title": "تصميم مواقع في الدمام — مقاولات وعيادات",
+      "h1": "تصميم مواقع إلكترونية في الدمام"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/web-design-dammam",
+      "status": 200,
+      "location": "",
+      "title": "Web design in Dammam",
+      "h1": "Website design in Dammam"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/web-design-dubai",
+      "status": 200,
+      "location": "",
+      "title": "تصميم مواقع في دبي — مواقع بالعربي والإنجليزي",
+      "h1": "شركة تصميم مواقع في دبي — مواقع تحوّل الزوار إلى عملاء"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/web-design-dubai",
+      "status": 200,
+      "location": "",
+      "title": "Web design company in Dubai",
+      "h1": "Web design company in Dubai — sites that turn visitors into customers"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/web-design-jeddah",
+      "status": 200,
+      "location": "",
+      "title": "تصميم مواقع في جدة — مواقع للتجارة والخدمات",
+      "h1": "تصميم مواقع إلكترونية في جدة"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/web-design-jeddah",
+      "status": 200,
+      "location": "",
+      "title": "Web design in Jeddah",
+      "h1": "Professional website design in Jeddah"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/web-design-khobar",
+      "status": 200,
+      "location": "",
+      "title": "تصميم مواقع في الخبر — تجزئة ومكاتب",
+      "h1": "تصميم مواقع إلكترونية في الخبر"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/web-design-khobar",
+      "status": 200,
+      "location": "",
+      "title": "Web design in Khobar",
+      "h1": "Website design in Khobar"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/web-design-qassim",
+      "status": 200,
+      "location": "",
+      "title": "تصميم مواقع في القصيم — مواقع للشركات والمتاجر",
+      "h1": "تصميم مواقع إلكترونية في القصيم"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/web-design-qassim",
+      "status": 200,
+      "location": "",
+      "title": "Web design in Qassim",
+      "h1": "Professional website design in Qassim"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/web-design-riyadh",
+      "status": 200,
+      "location": "",
+      "title": "تصميم مواقع في الرياض — مواقع عربية وSEO محلي",
+      "h1": "تصميم مواقع إلكترونية في الرياض"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/web-design-riyadh",
+      "status": 200,
+      "location": "",
+      "title": "Web design in Riyadh",
+      "h1": "Professional website design in Riyadh"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/web-design-saudi-arabia",
+      "status": 200,
+      "location": "",
+      "title": "تصميم مواقع في السعودية — مواقع سريعة وSEO",
+      "h1": "تصميم مواقع إلكترونية احترافية في السعودية"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/web-design-saudi-arabia",
+      "status": 200,
+      "location": "",
+      "title": "Web design in Saudi Arabia",
+      "h1": "Professional website design in Saudi Arabia"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/web-design-sharjah",
+      "status": 200,
+      "location": "",
+      "title": "تصميم مواقع في الشارقة — تصنيع وتعليم",
+      "h1": "تصميم مواقع إلكترونية في الشارقة"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/web-design-sharjah",
+      "status": 200,
+      "location": "",
+      "title": "Web design in Sharjah",
+      "h1": "Website design in Sharjah"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/services/ui-ux",
+      "status": 200,
+      "location": "",
+      "title": "تصميم واجهات وتجربة المستخدم (UI/UX) | واجهات احترافية للمواقع والتطبيقات",
+      "h1": "تصميم واجهات وتجربة المستخدم (UI/UX)"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/services/ui-ux",
+      "status": 200,
+      "location": "",
+      "title": "UI/UX design",
+      "h1": "UI/UX design"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/restaurant-cafe-website-design-dubai",
+      "status": 200,
+      "location": "",
+      "title": "تصميم مواقع المطاعم والكافيهات في دبي | برمجة خاصة",
+      "h1": "تصميم مواقع المطاعم والكافيهات في دبي | برمجة خاصة"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/restaurant-cafe-website-design-dubai",
+      "status": 200,
+      "location": "",
+      "title": "Restaurant & Café Website Design in Dubai",
+      "h1": "Restaurant and Caf é Website Design in Dubai"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/restaurant-cafe-reservation-system-dubai",
+      "status": 200,
+      "location": "",
+      "title": "نظام حجوزات المطاعم والكافيهات في دبي | برمجة خاصة",
+      "h1": "نظام حجوزات المطاعم والكافيهات في دبي | برمجة خاصة"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/restaurant-cafe-reservation-system-dubai",
+      "status": 200,
+      "location": "",
+      "title": "Restaurant & Café Reservation System in Dubai",
+      "h1": "Restaurant and Caf é Reservation System in Dubai"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/google-ads-campaign-management-buraidah-qassim",
+      "status": 200,
+      "location": "",
+      "title": "شركة إدارة حملات إعلانات جوجل في بريدة والقصيم",
+      "h1": "شركة إدارة حملات إعلانات جوجل في بريدة والقصيم"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/google-ads-campaign-management-buraidah-qassim",
+      "status": 200,
+      "location": "",
+      "title": "Google Ads Management for Buraidah and Qassim Companies",
+      "h1": "Google Ads Management for Buraidah and Qassim Companies"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/website-design-company-ras-al-khaimah",
+      "status": 200,
+      "location": "",
+      "title": "تصميم مواقع في رأس الخيمة: موقع سريع بلغتين وصفحات خدمات",
+      "h1": "تصميم مواقع في رأس الخيمة: موقع سريع بلغتين وصفحات خدمات"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/website-design-company-ras-al-khaimah",
+      "status": 200,
+      "location": "",
+      "title": "Website Design Company in Ras Al Khaimah",
+      "h1": "Website Design Company in Ras Al Khaimah"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/geo-company-sharjah",
+      "status": 200,
+      "location": "",
+      "title": "شركة GEO في الشارقة: ظهور شركتك في إجابات ChatGPT",
+      "h1": "شركة GEO في الشارقة: ظهور شركتك في إجابات ChatGPT"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/geo-company-sharjah",
+      "status": 200,
+      "location": "",
+      "title": "Answer Visibility Company in Sharjah — fast mobile pages",
+      "h1": "Answer Visibility Company in Sharjah — fast mobile pages"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/seo-company-makkah",
+      "status": 200,
+      "location": "",
+      "title": "شركة SEO في مكة المكرمة: خريطة كلمات وصفحات تُجيب",
+      "h1": "شركة SEO في مكة المكرمة: خريطة كلمات وصفحات تُجيب"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/seo-company-makkah",
+      "status": 200,
+      "location": "",
+      "title": "SEO Company in Makkah — technical audit",
+      "h1": "SEO Company in Makkah — technical audit"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/geo-company-abu-dhabi",
+      "status": 200,
+      "location": "",
+      "title": "شركة GEO في أبوظبي: تهيئة موقعك لإجابات الذكاء الاصطناعي",
+      "h1": "شركة GEO في أبوظبي: تهيئة موقعك لإجابات الذكاء الاصطناعي"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/geo-company-abu-dhabi",
+      "status": 200,
+      "location": "",
+      "title": "Answer Visibility Company in Abu Dhabi — fast mobile pages",
+      "h1": "Answer Visibility Company in Abu Dhabi — fast mobile pages"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/seo-company-khobar",
+      "status": 200,
+      "location": "",
+      "title": "شركة SEO في الخبر: تدقيق فني ومحتوى وصفحات خدمات",
+      "h1": "شركة SEO في الخبر: تدقيق فني ومحتوى وصفحات خدمات"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/seo-company-khobar",
+      "status": 200,
+      "location": "",
+      "title": "SEO Company in Khobar — technical audit",
+      "h1": "SEO Company in Khobar — technical audit"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/geo-company-ajman",
+      "status": 200,
+      "location": "",
+      "title": "شركة GEO في عجمان: محتوى يُقتبس وبيانات منظمة",
+      "h1": "شركة GEO في عجمان: محتوى يُقتبس وبيانات منظمة"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/geo-company-ajman",
+      "status": 200,
+      "location": "",
+      "title": "AI Answer Visibility in Ajman — fast mobile pages",
+      "h1": "AI Answer Visibility in Ajman — fast mobile pages"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/ecommerce-store-design-company-ajman",
+      "status": 200,
+      "location": "",
+      "title": "تصميم متجر إلكتروني في عجمان: منتجات وسلة ودفع — دفع محلي",
+      "h1": "تصميم متجر إلكتروني في عجمان: منتجات وسلة ودفع — دفع محلي"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/ecommerce-store-design-company-ajman",
+      "status": 200,
+      "location": "",
+      "title": "Ecommerce Store Design in Ajman — local checkout",
+      "h1": "Ecommerce Store Design in Ajman — local checkout"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/geo-company-dammam",
+      "status": 200,
+      "location": "",
+      "title": "شركة GEO في الدمام: تدقيق محتوى وقياس شهري",
+      "h1": "شركة GEO في الدمام: تدقيق محتوى وقياس شهري"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/geo-company-dammam",
+      "status": 200,
+      "location": "",
+      "title": "AI Answer Visibility Company in Dammam — fast mobile pages",
+      "h1": "AI Answer Visibility Company in Dammam — fast mobile pages"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/seo-company-ajman",
+      "status": 200,
+      "location": "",
+      "title": "شركة SEO في عجمان: تدقيق فني ومحتوى عربي وإنجليزي",
+      "h1": "شركة SEO في عجمان: تدقيق فني ومحتوى عربي وإنجليزي"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/seo-company-ajman",
+      "status": 200,
+      "location": "",
+      "title": "SEO Company in Ajman — technical audit",
+      "h1": "SEO Company in Ajman — technical audit"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/geo-company-riyadh",
+      "status": 200,
+      "location": "",
+      "title": "شركة GEO في الرياض: الكيان الرقمي والبيانات المنظمة",
+      "h1": "شركة تحسين الظهور في الذكاء الاصطناعي في الرياض"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/geo-company-riyadh",
+      "status": 200,
+      "location": "",
+      "title": "Answer Visibility Company in Riyadh — fast mobile pages",
+      "h1": "Answer Visibility Company in Riyadh — fast mobile pages"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/website-design-company-ajman",
+      "status": 200,
+      "location": "",
+      "title": "تصميم مواقع في عجمان: سرعة على الهاتف وتعديل سهل",
+      "h1": "شركة تصميم مواقع في عجمان — صفحات سريعة للجوال"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/website-design-company-ajman",
+      "status": 200,
+      "location": "",
+      "title": "Website Design Company in Ajman — fast mobile pages",
+      "h1": "Website Design Company in Ajman — fast mobile pages"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/seo-company-dammam",
+      "status": 200,
+      "location": "",
+      "title": "خدمات SEO في الدمام — تدقيق فني",
+      "h1": "خدمات SEO في الدمام — تدقيق فني"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/seo-company-dammam",
+      "status": 200,
+      "location": "",
+      "title": "SEO services in Dammam — technical audit",
+      "h1": "SEO services in Dammam — technical audit"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/geo-company-al-ain",
+      "status": 200,
+      "location": "",
+      "title": "تحسين الظهور في الذكاء الاصطناعي في العين",
+      "h1": "تحسين الظهور في الذكاء الاصطناعي في العين"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/geo-company-al-ain",
+      "status": 200,
+      "location": "",
+      "title": "AI Search Visibility Company in Al Ain — fast mobile pages",
+      "h1": "AI Search Visibility Company in Al Ain — fast mobile pages"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/ecommerce-store-design-company-dammam",
+      "status": 200,
+      "location": "",
+      "title": "تصميم متاجر إلكترونية في الدمام: دفع وشحن محلي — دفع محلي",
+      "h1": "تصميم متاجر إلكترونية في الدمام: دفع وشحن محلي — دفع محلي"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/ecommerce-store-design-company-dammam",
+      "status": 200,
+      "location": "",
+      "title": "Ecommerce store design in Dammam — local checkout",
+      "h1": "Ecommerce store design in Dammam — local checkout"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/seo-company-al-ain",
+      "status": 200,
+      "location": "",
+      "title": "شركة تحسين محركات البحث في العين — تدقيق فني",
+      "h1": "شركة تحسين محركات البحث في العين — تدقيق فني"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/seo-company-al-ain",
+      "status": 200,
+      "location": "",
+      "title": "SEO Company in Al Ain — technical audit",
+      "h1": "SEO Company in Al Ain — technical audit"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/ecommerce-store-design-company-al-ain",
+      "status": 200,
+      "location": "",
+      "title": "شركة تصميم متاجر إلكترونية في العين — دفع محلي",
+      "h1": "شركة تصميم متاجر إلكترونية في العين — دفع محلي"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/ecommerce-store-design-company-al-ain",
+      "status": 200,
+      "location": "",
+      "title": "Ecommerce Store Design Company in Al Ain — local checkout",
+      "h1": "Ecommerce Store Design Company in Al Ain — local checkout"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/ecommerce-store-design-company-riyadh",
+      "status": 200,
+      "location": "",
+      "title": "تصميم متاجر إلكترونية في الرياض: دفع وشحن محلي — دفع محلي",
+      "h1": "تصميم متاجر إلكترونية في الرياض: دفع وشحن محلي — دفع محلي"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/ecommerce-store-design-company-riyadh",
+      "status": 200,
+      "location": "",
+      "title": "Ecommerce store design in Riyadh — local checkout",
+      "h1": "Ecommerce store design in Riyadh — local checkout"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/website-design-company-makkah",
+      "status": 200,
+      "location": "",
+      "title": "شركة تصميم مواقع في مكة — صفحات سريعة للجوال",
+      "h1": "شركة تصميم مواقع في مكة — صفحات سريعة للجوال"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/website-design-company-makkah",
+      "status": 200,
+      "location": "",
+      "title": "Website Design Company in Makkah — fast mobile pages",
+      "h1": "Website Design Company in Makkah — fast mobile pages"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/website-design-company-al-ain",
+      "status": 200,
+      "location": "",
+      "title": "تصميم مواقع في العين: شركات ومتاجر وعيادات",
+      "h1": "تصميم مواقع في العين: شركات ومتاجر وعيادات"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/website-design-company-al-ain",
+      "status": 200,
+      "location": "",
+      "title": "Website Design Company in Al Ain — fast mobile pages",
+      "h1": "Website Design Company in Al Ain — fast mobile pages"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/crm-system-development-company-saudi-arabia",
+      "status": 200,
+      "location": "",
+      "title": "برمجة نظام CRM بالسعودية: عملاء ومبيعات وصفقات",
+      "h1": "برمجة نظام CRM بالسعودية: عملاء ومبيعات وصفقات"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/crm-system-development-company-saudi-arabia",
+      "status": 200,
+      "location": "",
+      "title": "Best CRM System Development Company in Saudi Arabia",
+      "h1": "Best CRM System Development Company in Saudi Arabia"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/web-application-development-company-uae",
+      "status": 200,
+      "location": "",
+      "title": "أفضل شركة تطوير تطبيقات الويب بالإمارات",
+      "h1": "أفضل شركة تطوير تطبيقات الويب بالإمارات"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/web-application-development-company-uae",
+      "status": 200,
+      "location": "",
+      "title": "Best Web Application Development Company in the UAE",
+      "h1": "Best Web Application Development Company in the UAE"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/custom-website-development-company-saudi-arabia",
+      "status": 200,
+      "location": "",
+      "title": "أفضل شركة برمجة وتطوير مواقع إلكترونية مخصصة بالسعودية",
+      "h1": "أفضل شركة برمجة وتطوير مواقع إلكترونية مخصصة بالسعودية"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/custom-website-development-company-saudi-arabia",
+      "status": 200,
+      "location": "",
+      "title": "Best Custom Website Development Company in Saudi Arabia",
+      "h1": "Best Custom Website Development Company in Saudi Arabia"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/generative-engine-optimization-company-uae",
+      "status": 200,
+      "location": "",
+      "title": "أفضل شركة GEO بالإمارات: الظهور في إجابات الذكاء الاصطناعي",
+      "h1": "أفضل شركة GEO بالإمارات: الظهور في إجابات الذكاء الاصطناعي"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/generative-engine-optimization-company-uae",
+      "status": 200,
+      "location": "",
+      "title": "Best GEO Company in the UAE: Visibility in AI Answers",
+      "h1": "Best GEO Company in the UAE: Visibility in AI Answers"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/seo-campaign-management-company-saudi-arabia",
+      "status": 200,
+      "location": "",
+      "title": "أفضل شركة إدارة SEO وتحسين محركات البحث بالسعودية",
+      "h1": "أفضل شركة إدارة SEO وتحسين محركات البحث بالسعودية"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/seo-campaign-management-company-saudi-arabia",
+      "status": 200,
+      "location": "",
+      "title": "Best SEO Campaign Management Company in Saudi Arabia",
+      "h1": "Best SEO Campaign Management Company in Saudi Arabia"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/custom-software-development-company-uae",
+      "status": 200,
+      "location": "",
+      "title": "شركة برمجة برمجيات مخصصة للشركات بالإمارات",
+      "h1": "شركة برمجة وتطوير برمجيات مخصصة للشركات بالإمارات"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/custom-software-development-company-uae",
+      "status": 200,
+      "location": "",
+      "title": "Custom Software Development Company in the UAE",
+      "h1": "Custom Software Development Company for Businesses in the"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/ecommerce-store-design-company-saudi-arabia",
+      "status": 200,
+      "location": "",
+      "title": "شركة تصميم متاجر إلكترونية بالسعودية",
+      "h1": "شركة تصميم متاجر إلكترونية بالسعودية"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/ecommerce-store-design-company-saudi-arabia",
+      "status": 200,
+      "location": "",
+      "title": "E-Commerce Store Design Company in Saudi Arabia",
+      "h1": "E-Commerce Store Design Company in Saudi Arabia"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/urniture-ecommerce-store-design-jeddah",
+      "status": 200,
+      "location": "",
+      "title": "تصميم متجر إلكتروني في جدة — دفع محلي",
+      "h1": "تصميم متجر إلكتروني في جدة — دفع محلي"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/urniture-ecommerce-store-design-jeddah",
+      "status": 200,
+      "location": "",
+      "title": "Ecommerce store design in Jeddah — local checkout",
+      "h1": "Ecommerce store design in Jeddah — local checkout"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/construction-company-website-systems-jeddah",
+      "status": 200,
+      "location": "",
+      "title": "تصميم مواقع في جدة — صفحات سريعة للجوال",
+      "h1": "تصميم مواقع في جدة — صفحات سريعة للجوال"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/construction-company-website-systems-jeddah",
+      "status": 200,
+      "location": "",
+      "title": "Website design in Jeddah — fast mobile pages",
+      "h1": "Website design in Jeddah — fast mobile pages"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/geo-company-jeddah",
+      "status": 200,
+      "location": "",
+      "title": "تصميم مواقع في جدة — صفحات سريعة للجوال",
+      "h1": "تصميم مواقع في جدة — صفحات سريعة للجوال"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/geo-company-jeddah",
+      "status": 200,
+      "location": "",
+      "title": "Website design in Jeddah — fast mobile pages",
+      "h1": "Website design in Jeddah — fast mobile pages"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/hospital-management-system-development-jeddah",
+      "status": 200,
+      "location": "",
+      "title": "تصميم مواقع في جدة — صفحات سريعة للجوال",
+      "h1": "تصميم مواقع في جدة — صفحات سريعة للجوال"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/hospital-management-system-development-jeddah",
+      "status": 200,
+      "location": "",
+      "title": "Website design in Jeddah — fast mobile pages",
+      "h1": "Website design in Jeddah — fast mobile pages"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/hospital-clinic-management-software-uae",
+      "status": 200,
+      "location": "",
+      "title": "برمجة نظام مستشفيات وعيادات طبية في الإمارات",
+      "h1": "برمجة نظام مستشفيات وعيادات طبية في الإمارات"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/hospital-clinic-management-software-uae",
+      "status": 200,
+      "location": "",
+      "title": "Hospital & Clinic Management Software UAE",
+      "h1": "Hospital & Clinic Management Software UAE"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/sports-club-fitness-website-design-uae",
+      "status": 200,
+      "location": "",
+      "title": "شركة تصميم مواقع الأندية الرياضية بالإمارات",
+      "h1": "شركة تصميم مواقع الأندية الرياضية بالإمارات"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/sports-club-fitness-website-design-uae",
+      "status": 200,
+      "location": "",
+      "title": "Sports Club Website Design UAE",
+      "h1": "Sports Club Website Design UAE"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/geo-services-construction-engineering-uae",
+      "status": 200,
+      "location": "",
+      "title": "خدمات GEO لشركات المقاولات والهندسة بالإمارات",
+      "h1": "خدمات GEO لشركات المقاولات والهندسة بالإمارات"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/geo-services-construction-engineering-uae",
+      "status": 200,
+      "location": "",
+      "title": "GEO Services for Construction & Engineering Companies UAE",
+      "h1": "GEO Services for Construction & Engineering Companies UAE"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/furniture-furnishings-ecommerce-store-uae",
+      "status": 200,
+      "location": "",
+      "title": "متجر أثاث ومفروشات إلكتروني في الإمارات — دراسة حالة",
+      "h1": "تصميم متجر إلكتروني للأثاث بالإمارات | إدارة المنتجات"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/furniture-furnishings-ecommerce-store-uae",
+      "status": 200,
+      "location": "",
+      "title": "Furniture & Furnishings Ecommerce Store UAE",
+      "h1": "Furniture & Furnishings Ecommerce Store UAE"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/facility-management-website-design-uae",
+      "status": 200,
+      "location": "",
+      "title": "تصميم مواقع شركات إدارة المرافق بالإمارات",
+      "h1": "تصميم مواقع شركات إدارة المرافق بالإمارات"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/facility-management-website-design-uae",
+      "status": 200,
+      "location": "",
+      "title": "Facility Management Website Design UAE",
+      "h1": "Facility Management Website Design UAE"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/crm-system-development-uae",
+      "status": 200,
+      "location": "",
+      "title": "شركة برمجة نظام CRM وإدارة العملاء والمبيعات بالإمارات",
+      "h1": "شركة برمجة نظام CRM وإدارة العملاء والمبيعات بالإمارات"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/crm-system-development-uae",
+      "status": 200,
+      "location": "",
+      "title": "CRM Development Company in UAE | Customer & Sales",
+      "h1": "CRM Development Company in UAE | Customer & Sales"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/seo-services-uae",
+      "status": 200,
+      "location": "",
+      "title": "خدمات تحسين محركات البحث بالإمارات | شركة SEO للمواقع",
+      "h1": "خدمات تحسين محركات البحث بالإمارات | شركة SEO للمواقع"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/seo-services-uae",
+      "status": 200,
+      "location": "",
+      "title": "Best SEO Company in UAE | SEO & GEO Services",
+      "h1": "Best SEO Company in UAE | SEO & GEO Services"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/ecommerce-store-design-uae",
+      "status": 200,
+      "location": "",
+      "title": "شركة تصميم متاجر إلكترونية بالإمارات | إنشاء وبرمجة متجر",
+      "h1": "شركة تصميم متاجر إلكترونية بالإمارات | إنشاء وبرمجة متجر"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/ecommerce-store-design-uae",
+      "status": 200,
+      "location": "",
+      "title": "Ecommerce Store Design Company in UAE | Online Store",
+      "h1": "Ecommerce Store Design Company in UAE | Online Store"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/supermarket-website-design-qassim",
+      "status": 200,
+      "location": "",
+      "title": "تصميم مواقع في القصيم — صفحات سريعة للجوال",
+      "h1": "تصميم مواقع في القصيم — صفحات سريعة للجوال"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/supermarket-website-design-qassim",
+      "status": 200,
+      "location": "",
+      "title": "Website design in Qassim — fast mobile pages",
+      "h1": "Website design in Qassim — fast mobile pages"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/crm-system-development-qassim",
+      "status": 200,
+      "location": "",
+      "title": "تصميم مواقع في القصيم — صفحات سريعة للجوال",
+      "h1": "تصميم مواقع في القصيم — صفحات سريعة للجوال"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/crm-system-development-qassim",
+      "status": 200,
+      "location": "",
+      "title": "Website design in Qassim — fast mobile pages",
+      "h1": "Website design in Qassim — fast mobile pages"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/sports-fields-website-design-booking-qassim",
+      "status": 200,
+      "location": "",
+      "title": "تصميم مواقع في القصيم — صفحات سريعة للجوال",
+      "h1": "تصميم مواقع في القصيم — صفحات سريعة للجوال"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/sports-fields-website-design-booking-qassim",
+      "status": 200,
+      "location": "",
+      "title": "Website design in Qassim — fast mobile pages",
+      "h1": "Website design in Qassim — fast mobile pages"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/tourism-website-design-uae",
+      "status": 200,
+      "location": "",
+      "title": "تصميم مواقع شركات السياحة في الإمارات وبرمجة نظام حجز",
+      "h1": "تصميم مواقع شركات السياحة في الإمارات وبرمجة نظام حجز"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/tourism-website-design-uae",
+      "status": 200,
+      "location": "",
+      "title": "Tourism Website Design & Booking System UAE",
+      "h1": "Tourism Website Design & Booking System UAE"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/ai-seo-geo-management-uae",
+      "status": 200,
+      "location": "",
+      "title": "إدارة تحسين محركات البحث بالذكاء الاصطناعي في الإمارات",
+      "h1": "إدارة تحسين محركات البحث بالذكاء الاصطناعي في الإمارات"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/ai-seo-geo-management-uae",
+      "status": 200,
+      "location": "",
+      "title": "AI-Powered SEO Management in the UAE",
+      "h1": "AI-Powered SEO Management in the UAE"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/seo-geo-ai-search-optimization",
+      "status": 200,
+      "location": "",
+      "title": "شركة SEO وGEO في السعودية | إدارة تحسين محركات البحث",
+      "h1": "إدارة تحسين محركات البحث بالذكاء الاصطناعي في السعودية |"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/seo-geo-ai-search-optimization",
+      "status": 200,
+      "location": "",
+      "title": "SEO and GEO Company in Saudi Arabia | Search and AI",
+      "h1": "AI-Powered SEO Management in Saudi Arabia | Website"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/furniture-moving-company-website-design-uae",
+      "status": 200,
+      "location": "",
+      "title": "تصميم مواقع شركات نقل العفش في الإمارات | شركة برمجة مواقع",
+      "h1": "تصميم مواقع شركات نقل العفش في الإمارات | شركة برمجة مواقع"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/furniture-moving-company-website-design-uae",
+      "status": 200,
+      "location": "",
+      "title": "Furniture Moving Company Website Design UAE",
+      "h1": "Furniture Moving Company Website Design UAE"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/furniture-moving-company-website-design-saudi-arabia",
+      "status": 200,
+      "location": "",
+      "title": "تصميم مواقع شركات نقل العفش بالسعودية | موقع وطلبات حجز",
+      "h1": "تصميم مواقع شركات نقل العفش بالسعودية | موقع وطلبات حجز"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/furniture-moving-company-website-design-saudi-arabia",
+      "status": 200,
+      "location": "",
+      "title": "Furniture Moving Company Website Design in Saudi Arabia",
+      "h1": "Furniture Moving Company Website Design in Saudi Arabia"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/real-estate-seo-dubai",
+      "status": 200,
+      "location": "",
+      "title": "خدمات SEO في دبي — تدقيق فني",
+      "h1": "خدمات SEO في دبي — تدقيق فني"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/real-estate-seo-dubai",
+      "status": 200,
+      "location": "",
+      "title": "SEO services in Dubai — technical audit",
+      "h1": "SEO services in Dubai — technical audit"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/auto-parts-ecommerce-store-qassim",
+      "status": 200,
+      "location": "",
+      "title": "تصميم متجر قطع غيار السيارات في القصيم | بحث بالماركة",
+      "h1": "تصميم متجر إلكتروني في القصيم — دفع محلي"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/auto-parts-ecommerce-store-qassim",
+      "status": 200,
+      "location": "",
+      "title": "Auto Parts Ecommerce Store Design in Qassim | Search by",
+      "h1": "Ecommerce store design in Qassim — local checkout"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/sports-field-booking-system-jeddah",
+      "status": 200,
+      "location": "",
+      "title": "تصميم مواقع في جدة — صفحات سريعة للجوال",
+      "h1": "تصميم مواقع في جدة — صفحات سريعة للجوال"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/sports-field-booking-system-jeddah",
+      "status": 200,
+      "location": "",
+      "title": "Website design in Jeddah — fast mobile pages",
+      "h1": "Website design in Jeddah — fast mobile pages"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/tourism-website-design-saudi-arabia",
+      "status": 200,
+      "location": "",
+      "title": "شركة تصميم مواقع سياحية بالسعودية | برمجة مواقع حجز الرحلات",
+      "h1": "شركة تصميم مواقع سياحية بالسعودية | برمجة مواقع حجز الرحلات"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/tourism-website-design-saudi-arabia",
+      "status": 200,
+      "location": "",
+      "title": "Tourism Website Design Company in Saudi Arabia | Tour",
+      "h1": "Tourism Website Design Company in Saudi Arabia | Tour"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/ecommerce-store-development-madinah",
+      "status": 200,
+      "location": "",
+      "title": "شركة تطوير متاجر إلكترونية بالمدينة المنورة | برمجة وظائف",
+      "h1": "شركة تطوير متاجر إلكترونية بالمدينة المنورة | برمجة وظائف"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/ecommerce-store-development-madinah",
+      "status": 200,
+      "location": "",
+      "title": "E-commerce Store Development in Madinah | Custom Store",
+      "h1": "E-commerce Store Development in Madinah | Custom Store"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/ecommerce-store-design-al-bahah",
+      "status": 200,
+      "location": "",
+      "title": "شركة تصميم متاجر إلكترونية بالباحة | إنشاء وبرمجة متجر",
+      "h1": "شركة تصميم متاجر إلكترونية بالباحة | إنشاء وبرمجة متجر"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/ecommerce-store-design-al-bahah",
+      "status": 200,
+      "location": "",
+      "title": "Ecommerce Store Design Company in Al Baha — local checkout",
+      "h1": "Ecommerce Store Design Company in Al Baha — local checkout"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/seo-Company-services-jeddah",
+      "status": 200,
+      "location": "",
+      "title": "خدمات SEO في جدة — تدقيق فني",
+      "h1": "خدمات SEO في جدة — تدقيق فني"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/seo-Company-services-jeddah",
+      "status": 200,
+      "location": "",
+      "title": "SEO services in Jeddah — technical audit",
+      "h1": "SEO services in Jeddah — technical audit"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/ecommerce-store-design-qassim",
+      "status": 200,
+      "location": "",
+      "title": "تصميم متجر إلكتروني في القصيم — دفع محلي",
+      "h1": "تصميم متجر إلكتروني في القصيم — دفع محلي"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/ecommerce-store-design-qassim",
+      "status": 200,
+      "location": "",
+      "title": "Ecommerce store design in Qassim — local checkout",
+      "h1": "Ecommerce store design in Qassim — local checkout"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/web-development-programming-madinah",
+      "status": 200,
+      "location": "",
+      "title": "شركة برمجة وتطوير مواقع إلكترونية بالمدينة المنورة",
+      "h1": "شركة برمجة وتطوير مواقع إلكترونية بالمدينة المنورة"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/web-development-programming-madinah",
+      "status": 200,
+      "location": "",
+      "title": "Web Development Company in Madinah — fast mobile pages",
+      "h1": "Web Development Company in Madinah — fast mobile pages"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/seo-company-madinah",
+      "status": 200,
+      "location": "",
+      "title": "تحسين محركات البحث بالمدينة المنورة للشركات — تدقيق فني",
+      "h1": "تحسين محركات البحث بالمدينة المنورة للشركات — تدقيق فني"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/seo-company-madinah",
+      "status": 200,
+      "location": "",
+      "title": "SEO Company in Madinah | Call — technical audit",
+      "h1": "SEO Company in Madinah | Call — technical audit"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/ecommerce-store-design-madinah",
+      "status": 200,
+      "location": "",
+      "title": "تصميم متجر إلكتروني بالمدينة المنورة — دفع محلي",
+      "h1": "تصميم متجر إلكتروني بالمدينة المنورة — دفع محلي"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/ecommerce-store-design-madinah",
+      "status": 200,
+      "location": "",
+      "title": "E-commerce Store Design Company in Madinah | Call",
+      "h1": "تصميم متجر إلكتروني بالمدينة المنورة — local checkout"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/madinah-website-design-company",
+      "status": 200,
+      "location": "",
+      "title": "تصميم مواقع في المدينة المنورة | يبدأ من 750 ريال",
+      "h1": "شركة تصميم مواقع إلكترونية بالمدينة المنورة للشركات"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/madinah-website-design-company",
+      "status": 200,
+      "location": "",
+      "title": "Website Design in Madinah | From SAR 750",
+      "h1": "Website Design Company in Madinah for Businesses &"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/sales-representative-management-system-jeddah",
+      "status": 200,
+      "location": "",
+      "title": "تصميم مواقع في جدة — صفحات سريعة للجوال",
+      "h1": "تصميم مواقع في جدة — صفحات سريعة للجوال"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/sales-representative-management-system-jeddah",
+      "status": 200,
+      "location": "",
+      "title": "Website design in Jeddah — fast mobile pages",
+      "h1": "Website design in Jeddah — fast mobile pages"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/company-website-design-suppliers-jeddah",
+      "status": 200,
+      "location": "",
+      "title": "تصميم مواقع في جدة — صفحات سريعة للجوال",
+      "h1": "تصميم مواقع في جدة — صفحات سريعة للجوال"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/company-website-design-suppliers-jeddah",
+      "status": 200,
+      "location": "",
+      "title": "Website design in Jeddah — fast mobile pages",
+      "h1": "Website design in Jeddah — fast mobile pages"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/custom-web-application-development-abu-dhabi",
+      "status": 200,
+      "location": "",
+      "title": "شركة برمجة تطبيقات ويب بأبو ظبي | حلول مخصصة للشركات",
+      "h1": "شركة برمجة تطبيقات ويب بأبو ظبي | حلول مخصصة للشركات"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/custom-web-application-development-abu-dhabi",
+      "status": 200,
+      "location": "",
+      "title": "Website design in Abu Dhabi — fast mobile pages",
+      "h1": "Website design in Abu Dhabi — fast mobile pages"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/law-firm-website-design-abu-dhabi",
+      "status": 200,
+      "location": "",
+      "title": "شركة تصميم مواقع مكاتب محاماة بأبو ظبي — صفحات سريعة للجوال",
+      "h1": "شركة تصميم مواقع مكاتب محاماة بأبو ظبي — صفحات سريعة للجوال"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/law-firm-website-design-abu-dhabi",
+      "status": 200,
+      "location": "",
+      "title": "Website design in Abu Dhabi — fast mobile pages",
+      "h1": "Website design in Abu Dhabi — fast mobile pages"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/restaurant-order-management-system-al-bahah",
+      "status": 200,
+      "location": "",
+      "title": "شركة برمجة أنظمة طلبات للمطاعم بالباحة — صفحات سريعة للجوال",
+      "h1": "شركة برمجة أنظمة طلبات للمطاعم بالباحة — صفحات سريعة للجوال"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/restaurant-order-management-system-al-bahah",
+      "status": 200,
+      "location": "",
+      "title": "Restaurant Order Management System Development in Al Bahah",
+      "h1": "Restaurant Order Management System Development in Al Bahah"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/school-website-design-company-al-bahah",
+      "status": 200,
+      "location": "",
+      "title": "شركة تصميم مواقع مدارس بالباحة | مواقع تعليمية احترافية",
+      "h1": "شركة تصميم مواقع مدارس بالباحة | مواقع تعليمية احترافية"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/school-website-design-company-al-bahah",
+      "status": 200,
+      "location": "",
+      "title": "School Website Design Company in Al Bahah",
+      "h1": "School Website Design Company in Al Bahah"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/web-portal-development-company-dubai",
+      "status": 200,
+      "location": "",
+      "title": "تصميم مواقع في دبي — صفحات سريعة للجوال",
+      "h1": "تصميم مواقع في دبي — صفحات سريعة للجوال"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/web-portal-development-company-dubai",
+      "status": 200,
+      "location": "",
+      "title": "Website design in Dubai — fast mobile pages",
+      "h1": "Website design in Dubai — fast mobile pages"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/shipping-company-website-design-dubai",
+      "status": 200,
+      "location": "",
+      "title": "تصميم مواقع في دبي — صفحات سريعة للجوال",
+      "h1": "تصميم مواقع في دبي — صفحات سريعة للجوال"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/shipping-company-website-design-dubai",
+      "status": 200,
+      "location": "",
+      "title": "Website design in Dubai — fast mobile pages",
+      "h1": "Website design in Dubai — fast mobile pages"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/administrative-systems-development-qassim",
+      "status": 200,
+      "location": "",
+      "title": "تصميم مواقع في القصيم — صفحات سريعة للجوال",
+      "h1": "تصميم مواقع في القصيم — صفحات سريعة للجوال"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/administrative-systems-development-qassim",
+      "status": 200,
+      "location": "",
+      "title": "Website design in Qassim — fast mobile pages",
+      "h1": "Website design in Qassim — fast mobile pages"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/engineering-office-website-design-qassim",
+      "status": 200,
+      "location": "",
+      "title": "تصميم مواقع في القصيم — صفحات سريعة للجوال",
+      "h1": "تصميم مواقع في القصيم — صفحات سريعة للجوال"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/engineering-office-website-design-qassim",
+      "status": 200,
+      "location": "",
+      "title": "Website design in Qassim — fast mobile pages",
+      "h1": "Website design in Qassim — fast mobile pages"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/clinic-website-design-dubai",
+      "status": 200,
+      "location": "",
+      "title": "تصميم مواقع في دبي — صفحات سريعة للجوال",
+      "h1": "تصميم مواقع في دبي — صفحات سريعة للجوال"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/clinic-website-design-dubai",
+      "status": 200,
+      "location": "",
+      "title": "Website design in Dubai — fast mobile pages",
+      "h1": "Website design in Dubai — fast mobile pages"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/real-estate-website-design-dubai",
+      "status": 200,
+      "location": "",
+      "title": "تصميم مواقع شركات العقارات في دبي — صفحات سريعة للجوال",
+      "h1": "تصميم مواقع شركات العقارات في دبي — صفحات سريعة للجوال"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/real-estate-website-design-dubai",
+      "status": 200,
+      "location": "",
+      "title": "Real Estate Website Design in Dubai — fast mobile pages",
+      "h1": "Real Estate Website Design in Dubai — fast mobile pages"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/qr-menu-design-al-bahah",
+      "status": 200,
+      "location": "",
+      "title": "تصميم منيو QR بالباحة | 500 ريال — صفحات سريعة للجوال",
+      "h1": "تصميم منيو QR بالباحة بخصم خاص — صفحات سريعة للجوال"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/qr-menu-design-al-bahah",
+      "status": 200,
+      "location": "",
+      "title": "QR Menu Design in Al Bahah | SAR 500 — fast mobile pages",
+      "h1": "QR Menu Design in Al Bahah | Special Discount"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/seo-company-al-bahah",
+      "status": 200,
+      "location": "",
+      "title": "شركة SEO بالباحة | تحسين محركات البحث للمواقع والمتاجر",
+      "h1": "شركة SEO بالباحة | تحسين محركات البحث للمواقع والمتاجر"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/seo-company-al-bahah",
+      "status": 200,
+      "location": "",
+      "title": "SEO Company in Al Bahah | Website SEO Services",
+      "h1": "SEO Company in Al Bahah | Website SEO Services"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/best-website-design-company-al-bahah",
+      "status": 200,
+      "location": "",
+      "title": "أفضل شركة تصميم مواقع بالباحة — صفحات سريعة للجوال",
+      "h1": "أفضل شركة تصميم مواقع بالباحة — صفحات سريعة للجوال"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/best-website-design-company-al-bahah",
+      "status": 200,
+      "location": "",
+      "title": "Best Website Design Company in Al Bahah — fast mobile pages",
+      "h1": "Best Website Design Company in Al Bahah — fast mobile pages"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/best-website-design-company-saudi-arabia",
+      "status": 200,
+      "location": "",
+      "title": "أفضل شركة تصميم مواقع بالسعودية",
+      "h1": "أفضل شركة تصميم مواقع بالسعودية"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/best-website-design-company-saudi-arabia",
+      "status": 200,
+      "location": "",
+      "title": "Best Website Design Company in Saudi Arabia",
+      "h1": "Best Website Design Company in Saudi Arabia"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/ecommerce-store-design-abu-dhabi",
+      "status": 200,
+      "location": "",
+      "title": "تصميم متجر إلكتروني بأبو ظبي — دفع محلي",
+      "h1": "تصميم متجر إلكتروني بأبو ظبي — دفع محلي"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/ecommerce-store-design-abu-dhabi",
+      "status": 200,
+      "location": "",
+      "title": "Ecommerce store design in Abu Dhabi — local checkout",
+      "h1": "Ecommerce store design in Abu Dhabi — local checkout"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/seo-services-jeddah",
+      "status": 200,
+      "location": "",
+      "title": "خدمات SEO في جدة — تحسين ظهور المتاجر والمواقع",
+      "h1": "خدمات SEO في جدة — تدقيق فني"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/seo-services-jeddah",
+      "status": 200,
+      "location": "",
+      "title": "SEO services in Jeddah — technical audit",
+      "h1": "SEO services in Jeddah — technical audit"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/ecommerce-store-design-jeddah",
+      "status": 200,
+      "location": "",
+      "title": "تصميم متجر إلكتروني في جدة — دفع محلي",
+      "h1": "تصميم متجر إلكتروني في جدة — دفع محلي"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/ecommerce-store-design-jeddah",
+      "status": 200,
+      "location": "",
+      "title": "Ecommerce store design in Jeddah — local checkout",
+      "h1": "Ecommerce store design in Jeddah — local checkout"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/seo-friendly-ecommerce-store-dubai",
+      "status": 200,
+      "location": "",
+      "title": "خدمات SEO في دبي — تدقيق فني",
+      "h1": "خدمات SEO في دبي — تدقيق فني"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/seo-friendly-ecommerce-store-dubai",
+      "status": 200,
+      "location": "",
+      "title": "SEO services in Dubai — technical audit",
+      "h1": "SEO services in Dubai — technical audit"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/why-business-website-not-appearing-google-dubai",
+      "status": 200,
+      "location": "",
+      "title": "تصميم مواقع في دبي — صفحات سريعة للجوال",
+      "h1": "تصميم مواقع في دبي — صفحات سريعة للجوال"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/why-business-website-not-appearing-google-dubai",
+      "status": 200,
+      "location": "",
+      "title": "Website design in Dubai — fast mobile pages",
+      "h1": "Website design in Dubai — fast mobile pages"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/how-to-choose-website-design-company-in-dubai-based-on-business",
+      "status": 200,
+      "location": "",
+      "title": "تصميم مواقع في دبي — صفحات سريعة للجوال",
+      "h1": "تصميم مواقع في دبي — صفحات سريعة للجوال"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/how-to-choose-website-design-company-in-dubai-based-on-business",
+      "status": 200,
+      "location": "",
+      "title": "Website design in Dubai — fast mobile pages",
+      "h1": "Website design in Dubai — fast mobile pages"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/geo-dubai",
+      "status": 200,
+      "location": "",
+      "title": "GEO في دبي | تحسين ظهور الشركات في نتائج الذكاء الاصطناعي",
+      "h1": "GEO في دبي | تحسين ظهور الشركات في نتائج الذكاء الاصطناعي"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/geo-dubai",
+      "status": 200,
+      "location": "",
+      "title": "GEO in Dubai | Improve Business Visibility in AI Search",
+      "h1": "GEO in Dubai | Improve Business Visibility in AI Search"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/ecommerce-developments-dubai",
+      "status": 200,
+      "location": "",
+      "title": "برمجة متاجر إلكترونية في دبي | تطوير متجر ببرمجة خاصة",
+      "h1": "برمجة متاجر إلكترونية في دبي | تطوير متجر ببرمجة خاصة"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/ecommerce-developments-dubai",
+      "status": 200,
+      "location": "",
+      "title": "E-commerce Store Development in Dubai — local checkout",
+      "h1": "E-commerce Store Development in Dubai | Custom Programming"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/ecommerce-development-dubai",
+      "status": 200,
+      "location": "",
+      "title": "تصميم متجر إلكتروني في دبي — دفع محلي",
+      "h1": "تصميم متجر إلكتروني في دبي — دفع محلي"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/ecommerce-development-dubai",
+      "status": 200,
+      "location": "",
+      "title": "Ecommerce store design in Dubai — local checkout",
+      "h1": "Ecommerce store design in Dubai — local checkout"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/best-advertising-company-dubai",
+      "status": 200,
+      "location": "",
+      "title": "تسويق رقمي في دبي — استفسارات مؤهلة",
+      "h1": "تسويق رقمي في دبي — استفسارات مؤهلة"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/best-advertising-company-dubai",
+      "status": 200,
+      "location": "",
+      "title": "Digital marketing in Dubai — qualified leads",
+      "h1": "Digital marketing in Dubai — qualified leads"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/ecommerce-seo-dubai",
+      "status": 200,
+      "location": "",
+      "title": "خدمات SEO في دبي — تدقيق فني",
+      "h1": "خدمات SEO في دبي — تدقيق فني"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/ecommerce-seo-dubai",
+      "status": 200,
+      "location": "",
+      "title": "SEO services in Dubai — technical audit",
+      "h1": "SEO services in Dubai — technical audit"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/restaurant-cafe-marketing-dubai",
+      "status": 200,
+      "location": "",
+      "title": "تسويق المطاعم والكافيهات في دبي | خدمات تسويق رقمي",
+      "h1": "تسويق المطاعم والكافيهات في دبي | خدمات تسويق رقمي"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/restaurant-cafe-marketing-dubai",
+      "status": 200,
+      "location": "",
+      "title": "Restaurant & Café Marketing in Dubai — qualified leads",
+      "h1": "Restaurant & Caf é Marketing in Dubai | Digital Marketing"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/software-systems-development-dubai",
+      "status": 200,
+      "location": "",
+      "title": "تصميم مواقع في دبي — صفحات سريعة للجوال",
+      "h1": "تصميم مواقع في دبي — صفحات سريعة للجوال"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/software-systems-development-dubai",
+      "status": 200,
+      "location": "",
+      "title": "Website design in Dubai — fast mobile pages",
+      "h1": "Website design in Dubai — fast mobile pages"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/digital-marketing-company-dubai",
+      "status": 200,
+      "location": "",
+      "title": "تسويق رقمي في دبي — استفسارات مؤهلة",
+      "h1": "تسويق رقمي في دبي — استفسارات مؤهلة"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/digital-marketing-company-dubai",
+      "status": 200,
+      "location": "",
+      "title": "Digital marketing in Dubai — qualified leads",
+      "h1": "Digital marketing in Dubai — qualified leads"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/ecommerce-store-design-dubai",
+      "status": 200,
+      "location": "",
+      "title": "تصميم متجر إلكتروني في دبي — دفع محلي",
+      "h1": "تصميم متجر إلكتروني في دبي — دفع محلي"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/ecommerce-store-design-dubai",
+      "status": 200,
+      "location": "",
+      "title": "Ecommerce store design in Dubai — local checkout",
+      "h1": "Ecommerce store design in Dubai — local checkout"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/design-ecommerce-stores-sharjah",
+      "status": 200,
+      "location": "",
+      "title": "تصميم متجر إلكتروني في الشارقة — دفع محلي",
+      "h1": "تصميم متجر إلكتروني في الشارقة — دفع محلي"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/design-ecommerce-stores-sharjah",
+      "status": 200,
+      "location": "",
+      "title": "Ecommerce store design in Sharjah | Custom store",
+      "h1": "Ecommerce store design in Sharjah | Custom store"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/restaurant-cafe-web-design-sharjah",
+      "status": 200,
+      "location": "",
+      "title": "تصميم مواقع في الشارقة — صفحات سريعة للجوال",
+      "h1": "تصميم مواقع في الشارقة — صفحات سريعة للجوال"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/restaurant-cafe-web-design-sharjah",
+      "status": 200,
+      "location": "",
+      "title": "Restaurant and café website design in Sharjah | Menu,",
+      "h1": "Restaurant and caf é website design in Sharjah | Menu ,"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/seo-sharjah",
+      "status": 200,
+      "location": "",
+      "title": "خدمات SEO في الشارقة — تدقيق فني",
+      "h1": "خدمات SEO في الشارقة — تدقيق فني"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/seo-sharjah",
+      "status": 200,
+      "location": "",
+      "title": "SEO in Sharjah | Search optimization for websites and",
+      "h1": "SEO in Sharjah | Search optimization for websites and"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/best-digital-marketing-company-qassim",
+      "status": 200,
+      "location": "",
+      "title": "تسويق رقمي في القصيم — استفسارات مؤهلة",
+      "h1": "تسويق رقمي في القصيم — استفسارات مؤهلة"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/best-digital-marketing-company-qassim",
+      "status": 200,
+      "location": "",
+      "title": "Digital marketing company in Qassim | Online marketing in",
+      "h1": "Digital marketing company in Qassim | Online marketing in"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/custom-menu-website-development-restaurants-cafes-qassim",
+      "status": 200,
+      "location": "",
+      "title": "تصميم مواقع في القصيم — صفحات سريعة للجوال",
+      "h1": "تصميم مواقع في القصيم — صفحات سريعة للجوال"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/custom-menu-website-development-restaurants-cafes-qassim",
+      "status": 200,
+      "location": "",
+      "title": "Custom menu and website development for restaurants in",
+      "h1": "Custom menu and website development for restaurants in"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/digital-marketing-services-cafes-restaurants-qassim",
+      "status": 200,
+      "location": "",
+      "title": "تسويق الكافيهات والمطاعم بالقصيم بمحتوى وحملات",
+      "h1": "تسويق الكافيهات والمطاعم بالقصيم بمحتوى وحملات"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/digital-marketing-services-cafes-restaurants-qassim",
+      "status": 200,
+      "location": "",
+      "title": "Digital marketing for cafés and restaurants in Qassim",
+      "h1": "Digital marketing for caf é s and restaurants in Qassim"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/digital-marketing-services-restaurants-cafes-saudi-arabia",
+      "status": 200,
+      "location": "",
+      "title": "خدمات تسويق رقمي للكافيهات والمطاعم بالسعودية | Top 1",
+      "h1": "خدمات تسويق رقمي للكافيهات والمطاعم بالسعودية | Top 1"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/digital-marketing-services-restaurants-cafes-saudi-arabia",
+      "status": 200,
+      "location": "",
+      "title": "Digital marketing for cafés and restaurants in Saudi Arabia",
+      "h1": "Digital marketing for caf é s and restaurants in Saudi Arabia"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/blog/best-web-design-company-uae",
+      "status": 200,
+      "location": "",
+      "title": "شركة تصميم مواقع في الإمارات | مواقع ومتاجر إلكترونية",
+      "h1": "أفضل شركة تصميم مواقع بالإمارات | تصميم مواقع احترافية"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/blog/best-web-design-company-uae",
+      "status": 200,
+      "location": "",
+      "title": "Website Design Company in the UAE | Websites and Online",
+      "h1": "Best Website Design Company in the UAE | Professional"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/portfolio/luniermarina-yacht-management",
+      "status": 200,
+      "location": "",
+      "title": "Lunier Marina –لإدارة اليخوت والقوارب | TOP1Markting",
+      "h1": "Lunayair Marina إدارة اليخوت والقوارب"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/portfolio/luniermarina-yacht-management",
+      "status": 200,
+      "location": "",
+      "title": "Lunayair Marina Yacht and boat management | Top1Markting",
+      "h1": "Lunayair Marina Yacht and boat management"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/portfolio/al-general-car-rental",
+      "status": 200,
+      "location": "",
+      "title": "الچينرال لتأجير السيارات | موقع احترافي لتأجير السيارات في دبي",
+      "h1": "الچينرال تأجير سيارات فاخرة في دبي"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/portfolio/al-general-car-rental",
+      "status": 200,
+      "location": "",
+      "title": "Al General Luxury car rental in Dubai | Top1Markting",
+      "h1": "Al General Luxury car rental in Dubai"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/portfolio/boatpro",
+      "status": 200,
+      "location": "",
+      "title": "بوت برو — منصة تقنية بحرية لحجز اليخوت والقوارب",
+      "h1": "BoatPro – منصة التقنية البحرية"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/portfolio/boatpro",
+      "status": 200,
+      "location": "",
+      "title": "BoatPro – Marine Technology Platform | Yacht & Boat Booking",
+      "h1": "BoatPro – marine technology platform"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/portfolio/my-bag",
+      "status": 200,
+      "location": "",
+      "title": "MY BAG | متجر الحقائب النسائية والإكسسوارات العصرية",
+      "h1": "MY BAG متجر حقائب وإكسسوارات"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/portfolio/my-bag",
+      "status": 200,
+      "location": "",
+      "title": "MY BAG Bags and accessories store | Top1Markting",
+      "h1": "MY BAG Bags and accessories store"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/portfolio/al-forsan-cladding",
+      "status": 200,
+      "location": "",
+      "title": "تصميم موقع شركة الفرسان للواجهات الزجاجية والكلادينج",
+      "h1": "شركة الفرسان للواجهات الزجاجية والكلادينج"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/portfolio/al-forsan-cladding",
+      "status": 200,
+      "location": "",
+      "title": "Al Forsan Glass Facades & Cladding | Top1Markting",
+      "h1": "Al Forsan Glass Facades & Cladding"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/portfolio/vee",
+      "status": 200,
+      "location": "",
+      "title": "VEE | متجر أزياء نسائية عصرية وأنيقة",
+      "h1": "VEE متجر أزياء نسائية عصرية"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/portfolio/vee",
+      "status": 200,
+      "location": "",
+      "title": "VEE Contemporary modest fashion store | Top1Markting",
+      "h1": "VEE Contemporary modest fashion store"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/portfolio/%D9%86%D8%B8%D8%A7%D9%85-%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D8%BA%D9%86%D8%AF%D9%88%D8%B1-%D9%84%D9%84%D8%A3%D8%B3%D9%86%D8%A7%D9%86",
+      "status": 200,
+      "location": "",
+      "title": "Elghandour Dental Clinic Management System | TOP1 Markting",
+      "h1": "نظام إدارة عيادة الغندور للأسنان"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/portfolio/%D9%86%D8%B8%D8%A7%D9%85-%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D8%BA%D9%86%D8%AF%D9%88%D8%B1-%D9%84%D9%84%D8%A3%D8%B3%D9%86%D8%A7%D9%86",
+      "status": 200,
+      "location": "",
+      "title": "Elghandour Dental Clinic Management System | TOP1 Markting",
+      "h1": "Elghandour Dental Clinic Management System"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/portfolio/%D9%86%D8%B8%D8%A7%D9%85-%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9-%D8%AF%D9%83%D8%AA%D9%88%D8%B1-%D9%85%D8%AD%D9%85%D8%AF-%D8%A3%D9%86%D9%88%D8%B1",
+      "status": 200,
+      "location": "",
+      "title": "نظام إدارة عيادة دكتور محمد أنور | Top1Markting",
+      "h1": "نظام إدارة عيادة د. محمد أنور أطفال وحديثي الولادة"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/portfolio/%D9%86%D8%B8%D8%A7%D9%85-%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9-%D8%AF%D9%83%D8%AA%D9%88%D8%B1-%D9%85%D8%AD%D9%85%D8%AF-%D8%A3%D9%86%D9%88%D8%B1",
+      "status": 200,
+      "location": "",
+      "title": "Dr. Mohamed Anwar Pediatric Clinic System | Top1Markting",
+      "h1": "Dr. Mohamed Anwar Pediatric Clinic System"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/portfolio/malek-cure-concrete-cutting-drilling",
+      "status": 200,
+      "location": "",
+      "title": "مالك كيور — موقع شركات قص وتخريم الخرسانة",
+      "h1": "شركة مالك كيور لقص وتخريم الخرسانة"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/portfolio/malek-cure-concrete-cutting-drilling",
+      "status": 200,
+      "location": "",
+      "title": "Malek Cure Website | Concrete Cutting & Drilling | TOP1 Markting",
+      "h1": "Malek Cure Concrete Cutting & Drilling"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/portfolio/vip-padel",
+      "status": 200,
+      "location": "",
+      "title": "VIP PADEL | موقع احترافي لحجز ملاعب البادل",
+      "h1": "VIP PADEL حجز ملاعب البادل"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/portfolio/vip-padel",
+      "status": 200,
+      "location": "",
+      "title": "VIP PADEL Padel court booking | Top1Markting",
+      "h1": "VIP PADEL Padel court booking"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/portfolio/cuttinganddrillingexperts-concrete-cutting-website",
+      "status": 200,
+      "location": "",
+      "title": "تصميم موقع خبراء القص والتخريم وتهيئته لمحركات البحث والأرشفة في جوجل",
+      "h1": "تصميم موقع خبراء القص والتخريم وتهيئته لمحركات البحث والأرشفة في جوجل"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/portfolio/cuttinganddrillingexperts-concrete-cutting-website",
+      "status": 200,
+      "location": "",
+      "title": "Cutting & Drilling Experts Concrete cutting and coring in Saudi Arabia | Top1Markting",
+      "h1": "Cutting & Drilling Experts Concrete cutting and coring in Saudi Arabia"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/authors/ahmed-refaei",
+      "status": 200,
+      "location": "",
+      "title": "أحمد الرفاعي | مؤسس Top1Markting",
+      "h1": "أحمد الرفاعي"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/authors/ahmed-refaei",
+      "status": 200,
+      "location": "",
+      "title": "Ahmed El-Refaei | Founder & strategy lead | Top1Markting",
+      "h1": "Ahmed El-Refaei"
+    },
+    {
+      "url": "http://127.0.0.1:5173/ar/authors/mohamed-al-khatib",
+      "status": 200,
+      "location": "",
+      "title": "محمد الخطيب | مؤسس Top1Markting",
+      "h1": "محمد الخطيب"
+    },
+    {
+      "url": "http://127.0.0.1:5173/en/authors/mohamed-al-khatib",
+      "status": 200,
+      "location": "",
+      "title": "Mohamed Elkhateeb | Founder & strategy lead | Top1Markting",
+      "h1": "Mohamed Elkhateeb"
+    }
+  ]
+}

@@ -598,7 +598,7 @@ export function TermsBodyEn({ phoneDisplay }: { phoneDisplay: string }) {
             </span>
             <span className="legal-contact-copy">
               <span>Phone / WhatsApp</span>
-              <strong dir="ltr">{phoneDisplay}</strong>
+              <bdi dir="ltr">{phoneDisplay}</bdi>
             </span>
           </a>
         </div>

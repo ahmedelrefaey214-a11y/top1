@@ -2,6 +2,7 @@ import type { BreadcrumbItem } from "@/lib/seo";
 import type { InternalLink } from "@/lib/seo/internal-links";
 import { LOCATION_LINKS } from "@/lib/seo/internal-links";
 import { SEO_LANDING_PATHS } from "@/lib/seo/landing-paths";
+import { WEAK_CITY_AR } from "@/lib/seo/weak-city-landings";
 
 export type LandingAreaServed = {
   "@type": "Country" | "City" | "AdministrativeArea";
@@ -391,7 +392,14 @@ export const SEO_LANDING_PAGES: LandingPageContent[] = [
       { "@type": "City", name: "Jeddah" },
       { "@type": "AdministrativeArea", name: "Al-Qassim" },
     ],
-    relatedLinks: SEO_LOCATION_LINKS,
+    relatedLinks: [
+      ...SEO_LOCATION_LINKS,
+      { label: "خدمات SEO في الدمام", href: "/blog/seo-company-dammam" },
+      { label: "خدمات SEO في الخبر", href: "/blog/seo-company-khobar" },
+      { label: "خدمات SEO في جدة", href: "/blog/seo-services-jeddah" },
+      { label: "شركة SEO في جدة", href: "/blog/seo-Company-services-jeddah" },
+      { label: "SEO في الشارقة", href: "/blog/seo-sharjah" },
+    ],
     breadcrumbs: [
       { name: "الرئيسية", path: "/" },
       { name: "خدمات SEO", path: "/seo-services" },
@@ -839,72 +847,7 @@ export const SEO_LANDING_PAGES: LandingPageContent[] = [
       { name: "تصميم مواقع دبي", path: "/web-design-dubai" },
     ],
   },
-  {
-    slug: "web-design-abu-dhabi",
-    path: "/web-design-abu-dhabi",
-    title: "تصميم مواقع في أبوظبي",
-    metaTitle: "تصميم مواقع في أبوظبي — مواقع سريعة وSEO",
-    metaDescription:
-      "تصميم مواقع في أبوظبي للشركات والمؤسسات — مواقع احترافية، سريعة، ومحسّنة للبحث المحلي. Top1Markting تخدم أبوظبي ودبي والإمارات.",
-    h1: "تصميم مواقع إلكترونية في أبوظبي",
-    tagline: "مواقع احترافية لمؤسسات وشركات أبوظبي",
-    intro: [
-      "شركات أبوظبي تحتاج حضوراً رقمياً يعكس الجدية والوضوح — ليس مجرد قالب جاهز. Top1Markting تصمم مواقع تساعد على التعريف بالخدمات وجذب استفسارات مؤهلة.",
-      "نركز على تجربة استخدام عربية سليمة، سرعة الجوال، وهيكل محتوى يناسب البحث المحلي في أبوظبي والإمارات.",
-      "نعمل مع فرق محلية وعن بُعد، مع قنوات تواصل للسعودية والإمارات.",
-    ],
-    features: [
-      "هوية بصرية واضحة تناسب قطاع الأعمال والمؤسسات",
-      "صفحات خدمات منظمة لسهولة التحويل",
-      "SEO محلي لأبوظبي والإمارات",
-      "توافق كامل مع الجوال",
-      "نماذج تواصل وواتساب مدمجة",
-      "إطلاق مرتب مع متابعة بعد التسليم",
-    ],
-    process: [
-      {
-        title: "فهم الاحتياج",
-        description: "نحدد أهداف الموقع والجمهور في أبوظبي قبل أي تصميم.",
-      },
-      {
-        title: "بناء الصفحات",
-        description: "نصمم هيكلاً واضحاً للخدمات والاتصال والتحويل.",
-      },
-      {
-        title: "تحسين مستمر",
-        description: "بعد الإطلاق نراجع الأداء ونحسّن نقاط الاحتكاك.",
-      },
-    ],
-    faqs: [
-      {
-        question: "هل تخدمون أبوظبي ودبي معاً؟",
-        answer:
-          "نعم — لدينا صفحات مخصصة لدبي وأبوظبي، مع خدمة موحّدة للجودة والدعم عبر الإمارات والسعودية.",
-      },
-      {
-        question: "كم يستغرق تصميم موقع في أبوظبي؟",
-        answer:
-          "يعتمد على النطاق. المواقع التعريفية غالباً أسابيع قليلة بعد اعتماد المحتوى والتصميم.",
-      },
-    ],
-    relatedServiceSlug: "web-design",
-    areaServed: [
-      { "@type": "Country", name: "United Arab Emirates" },
-      { "@type": "City", name: "Abu Dhabi" },
-    ],
-    relatedLinks: [
-      { label: "تصميم مواقع دبي", href: "/web-design-dubai" },
-      { label: "خدمات SEO أبوظبي", href: "/seo-abu-dhabi" },
-      { label: "خدمات SEO دبي", href: "/seo-dubai" },
-      { label: "تصميم مواقع الشارقة", href: "/web-design-sharjah" },
-      { label: "تصميم مواقع السعودية", href: "/web-design-saudi-arabia" },
-      { label: "تواصل معنا", href: "/contact" },
-    ],
-    breadcrumbs: [
-      { name: "الرئيسية", path: "/" },
-      { name: "تصميم مواقع أبوظبي", path: "/web-design-abu-dhabi" },
-    ],
-  },
+  WEAK_CITY_AR["web-design-abu-dhabi"],
   {
     slug: "seo-dubai",
     path: "/seo-dubai",
@@ -1034,239 +977,21 @@ export const SEO_LANDING_PAGES: LandingPageContent[] = [
       { "@type": "Country", name: "Saudi Arabia" },
       { "@type": "City", name: "Jeddah" },
     ],
-    relatedLinks: WEB_DESIGN_LOCATION_LINKS.filter((l) => l.href !== "/web-design-jeddah"),
+    relatedLinks: [
+      ...WEB_DESIGN_LOCATION_LINKS.filter((l) => l.href !== "/web-design-jeddah"),
+      { label: "خدمات SEO في جدة", href: "/blog/seo-services-jeddah" },
+      { label: "شركة SEO في جدة", href: "/blog/seo-Company-services-jeddah" },
+    ],
     breadcrumbs: [
       { name: "الرئيسية", path: "/" },
       { name: "تصميم مواقع السعودية", path: "/web-design-saudi-arabia" },
       { name: "تصميم مواقع جدة", path: "/web-design-jeddah" },
     ],
   },
-  {
-    slug: "web-design-dammam",
-    path: "/web-design-dammam",
-    title: "تصميم مواقع في الدمام",
-    metaTitle: "تصميم مواقع في الدمام — مواقع المنطقة الشرقية",
-    metaDescription:
-      "تصميم مواقع في الدمام والمنطقة الشرقية — مواقع سريعة ومحسّنة للبحث المحلي. Top1Markting تخدم شركات الدمام بتصميم احترافي.",
-    h1: "تصميم مواقع إلكترونية في الدمام",
-    tagline: "مواقع تحوّل الزوار لعملاء في الشرقية",
-    intro: [
-      "الدمام مركز أعمال وصناعة وخدمات في المنطقة الشرقية — المنافسة الرقمية تتزايد بين الشركات التي تريد استفسارات محلية واضحة. Top1Markting تبني مواقع تساعد شركات الدمام على الظهور وجذب طلبات جادة.",
-      "نركز على تجربة عربية سليمة، سرعة الجوال، وهيكل محتوى يناسب البحث المحلي في الدمام والخبر والشرقية — مع مسارات واتساب ونماذج منخفضة الاحتكاك.",
-      "هذه الصفحة مخصّصة لنية «تصميم مواقع في الدمام»، وليست نسخة عامة من صفحات المدن الأخرى.",
-    ],
-    features: [
-      "تصميم مخصص لقطاعك في الشرقية",
-      "SEO محلي للدمام",
-      "أداء جوال قوي",
-      "نماذج وواتساب مدمجة",
-      "هيكل صفحات خدمات واضح",
-      "متابعة بعد الإطلاق",
-    ],
-    process: [
-      { title: "اكتشاف", description: "نحدد أهداف الموقع والجمهور في الدمام." },
-      { title: "تصميم وبناء", description: "نبني واجهة سريعة ومحتوى يخدم التحويل." },
-      { title: "إطلاق", description: "نسلم الموقع مع أساسيات القياس والتحسين." },
-    ],
-    faqs: [
-      {
-        question: "هل تغطون الخبر أيضاً؟",
-        answer:
-          "نعم — لدينا صفحة مخصصة للخبر، ونخدم عموم المنطقة الشرقية مع تمييز نية كل مدينة.",
-      },
-      {
-        question: "هل تصميم مواقع الدمام مناسب للشركات الصناعية والخدمية؟",
-        answer:
-          "نعم. نضبط هيكل الخدمات والعروض حسب قطاعك (B2B أو استهلاكي) مع تركيز على الاستفسارات المؤهلة لا النقرات فقط.",
-      },
-      {
-        question: "كيف تختلف صفحة الدمام عن صفحة الخبر؟",
-        answer:
-          "كل صفحة تستهدف كلمات ونية محلية مختلفة. المحتوى والروابط الداخلية تشير للمدينة الصحيحة لتقليل التداخل في النتائج.",
-      },
-    ],
-    relatedServiceSlug: "web-design",
-    areaServed: [
-      { "@type": "Country", name: "Saudi Arabia" },
-      { "@type": "City", name: "Dammam" },
-      { "@type": "AdministrativeArea", name: "Eastern Province" },
-    ],
-    relatedLinks: WEB_DESIGN_LOCATION_LINKS.filter((l) => l.href !== "/web-design-dammam"),
-    breadcrumbs: [
-      { name: "الرئيسية", path: "/" },
-      { name: "تصميم مواقع السعودية", path: "/web-design-saudi-arabia" },
-      { name: "تصميم مواقع الدمام", path: "/web-design-dammam" },
-    ],
-  },
-  {
-    slug: "web-design-khobar",
-    path: "/web-design-khobar",
-    title: "تصميم مواقع في الخبر",
-    metaTitle: "تصميم مواقع في الخبر — مواقع سريعة وSEO محلي",
-    metaDescription:
-      "تصميم مواقع في الخبر — مواقع احترافية سريعة ومحسّنة لـ Google. Top1Markting تخدم شركات الخبر والدمام والشرقية.",
-    h1: "تصميم مواقع إلكترونية في الخبر",
-    tagline: "حضور رقمي واضح لشركات الخبر",
-    intro: [
-      "الخبر سوق حيوي في الشرقية يعتمد كثيراً على الجوال والتواصل السريع. موقعك يجب أن يعكس احترافية خدماتك ويجلب استفسارات — لا مجرد معرض صور.",
-      "نغطي المواقع التعريفية وصفحات الهبوط مع SEO محلي مناسب للخبر، مع ربط واضح بصفحات الدمام والشرقية عند الحاجة.",
-      "نفرّق محتوى الخبر عن الدمام عمداً حتى لا تتنافس الصفحتان على نفس النية المحلية.",
-    ],
-    features: [
-      "تصميم RTL احترافي",
-      "SEO محلي للخبر",
-      "سرعة وتحويل",
-      "تكامل واتساب",
-      "صفحات خدمات منظمة",
-      "دعم بعد التسليم",
-    ],
-    process: [
-      { title: "تخطيط", description: "نفهم عرضك وجمهورك في الخبر." },
-      { title: "تنفيذ", description: "نبني الموقع مع تركيز على الجوال والتحويل." },
-      { title: "تحسين", description: "نراجع الأداء بعد الإطلاق." },
-    ],
-    faqs: [
-      {
-        question: "هل تعملون مع الدمام والخبر معاً؟",
-        answer: "نعم — صفحات منفصلة لكل مدينة مع خدمة موحّدة للجودة والدعم.",
-      },
-      {
-        question: "هل صفحة الخبر مناسبة للمتاجر والعيادات والمكاتب؟",
-        answer:
-          "نعم. نضبط هيكل الصفحات حسب نوع النشاط، مع مسارات تواصل مباشرة تناسب سلوك المستخدم في الشرقية.",
-      },
-      {
-        question: "هل يمكن ربط الموقع لاحقاً بـ SEO أو إعلانات؟",
-        answer:
-          "نعم. نبني أساساً تقنياً نظيفاً يسهل إضافة تحسين محركات البحث أو الحملات عند جاهزيتك.",
-      },
-    ],
-    relatedServiceSlug: "web-design",
-    areaServed: [
-      { "@type": "Country", name: "Saudi Arabia" },
-      { "@type": "City", name: "Khobar" },
-      { "@type": "AdministrativeArea", name: "Eastern Province" },
-    ],
-    relatedLinks: WEB_DESIGN_LOCATION_LINKS.filter((l) => l.href !== "/web-design-khobar"),
-    breadcrumbs: [
-      { name: "الرئيسية", path: "/" },
-      { name: "تصميم مواقع السعودية", path: "/web-design-saudi-arabia" },
-      { name: "تصميم مواقع الخبر", path: "/web-design-khobar" },
-    ],
-  },
-  {
-    slug: "web-design-sharjah",
-    path: "/web-design-sharjah",
-    title: "تصميم مواقع في الشارقة",
-    metaTitle: "تصميم مواقع في الشارقة — مواقع إماراتية سريعة",
-    metaDescription:
-      "تصميم مواقع في الشارقة للشركات والمتاجر — مواقع سريعة ومحسّنة للبحث المحلي. Top1Markting تخدم الشارقة ودبي وأبوظبي.",
-    h1: "تصميم مواقع إلكترونية في الشارقة",
-    tagline: "مواقع احترافية لشركات الشارقة",
-    intro: [
-      "الشارقة سوق متنامٍ يحتاج حضوراً رقمياً واضحاً للشركات المحلية والعلامات التي تستهدف الإمارات. Top1Markting تبني مواقع تساعد على التعريف بالخدمات وجذب العملاء.",
-      "نركز على تجربة عربية أو ثنائية اللغة عند الحاجة، وسرعة الجوال، وSEO محلي للشارقة — مع روابط واضحة لدبي وأبوظبي دون تكرار المحتوى.",
-      "هذه الصفحة موجّهة لنية البحث في الشارقة تحديداً، وليست نسخة من صفحة دبي.",
-    ],
-    features: [
-      "تصميم يناسب السوق الإماراتي",
-      "SEO محلي للشارقة",
-      "خيار ثنائي اللغة",
-      "أداء جوال عالٍ",
-      "مسارات تواصل مباشرة",
-      "دعم بعد الإطلاق",
-    ],
-    process: [
-      { title: "اكتشاف", description: "نراجع نشاطك في الشارقة واحتياج التحويل." },
-      { title: "بناء", description: "نصمم ونطلق موقعاً سريعاً وواضحاً." },
-      { title: "نمو", description: "نحسّن بناءً على الاستفسارات والأداء." },
-    ],
-    faqs: [
-      {
-        question: "هل تخدمون الشارقة ودبي وأبوظبي؟",
-        answer: "نعم — صفحات مخصصة لكل مدينة مع خدمة موحّدة عبر الإمارات والسعودية.",
-      },
-      {
-        question: "هل الموقع يمكن أن يكون عربي/إنجليزي؟",
-        answer:
-          "نعم عند الحاجة. نحدد اللغة الأساسية حسب جمهورك في الشارقة ثم نضيف الطبقة الثانية بطريقة لا تضعف SEO.",
-      },
-      {
-        question: "ما الفرق بين صفحة الشارقة وصفحة دبي؟",
-        answer:
-          "كل صفحة تستهدف نية وكلمات محلية مختلفة، مع محتوى وروابط داخلية تخص المدينة لتفادي التداخل في نتائج البحث.",
-      },
-    ],
-    relatedServiceSlug: "web-design",
-    areaServed: [
-      { "@type": "Country", name: "United Arab Emirates" },
-      { "@type": "City", name: "Sharjah" },
-    ],
-    relatedLinks: [
-      { label: "تصميم مواقع دبي", href: "/web-design-dubai" },
-      { label: "تصميم مواقع أبوظبي", href: "/web-design-abu-dhabi" },
-      { label: "خدمات SEO دبي", href: "/seo-dubai" },
-      { label: "خدمات SEO أبوظبي", href: "/seo-abu-dhabi" },
-      { label: "تصميم مواقع السعودية", href: "/web-design-saudi-arabia" },
-      { label: "تواصل معنا", href: "/contact" },
-    ],
-    breadcrumbs: [
-      { name: "الرئيسية", path: "/" },
-      { name: "تصميم مواقع الشارقة", path: "/web-design-sharjah" },
-    ],
-  },
-  {
-    slug: "seo-abu-dhabi",
-    path: "/seo-abu-dhabi",
-    title: "خدمات SEO في أبوظبي",
-    metaTitle: "خدمات SEO في أبوظبي — ترتيب محلي في Google",
-    metaDescription:
-      "خدمات SEO في أبوظبي — تدقيق تقني، محتوى عربي، وبحث محلي. Top1Markting ترفع ظهور موقعك في Google لأبوظبي والإمارات.",
-    h1: "تحسين محركات البحث (SEO) في أبوظبي",
-    tagline: "ظهور أقوى لشركات ومؤسسات أبوظبي",
-    intro: [
-      "البحث في أبوظبي تنافسي ويتطلب محتوى تقني وتجاري واضح. Top1Markting تقدّم SEO يساعد مواقع أبوظبي على جلب استفسارات مؤهلة من Google.",
-      "نغطي التدقيق التقني، الكلمات المحلية، On-Page، والمحتوى الذي يخدم نية الشراء أو طلب الخدمة.",
-    ],
-    features: [
-      "تدقيق تقني وCore Web Vitals",
-      "كلمات أبوظبي بعزم تجاري",
-      "محتوى عربي مهني",
-      "تحسين صفحات الخدمات",
-      "Local SEO عند الحاجة",
-      "تقارير وخطوات تنفيذ",
-    ],
-    process: [
-      { title: "تحليل", description: "نفحص الموقع والمنافسين في أبوظبي." },
-      { title: "تنفيذ", description: "نصلح التقنية ونحسّن الصفحات والمحتوى." },
-      { title: "قياس", description: "نتابع الترتيب والاستفسارات ونوسّع ما يعمل." },
-    ],
-    faqs: [
-      {
-        question: "هل SEO أبوظبي مختلف عن دبي؟",
-        answer:
-          "الأسس واحدة مع اختلاف المنافسة والكلمات المحلية. نصمّم الخطة حسب سوق أبوظبي.",
-      },
-    ],
-    relatedServiceSlug: "seo",
-    areaServed: [
-      { "@type": "Country", name: "United Arab Emirates" },
-      { "@type": "City", name: "Abu Dhabi" },
-    ],
-    relatedLinks: [
-      { label: "خدمات SEO دبي", href: "/seo-dubai" },
-      { label: "خدمات SEO السعودية", href: "/seo-services" },
-      { label: "تصميم مواقع أبوظبي", href: "/web-design-abu-dhabi" },
-      { label: "تصميم مواقع دبي", href: "/web-design-dubai" },
-      { label: "تصميم مواقع الشارقة", href: "/web-design-sharjah" },
-      { label: "تواصل معنا", href: "/contact" },
-    ],
-    breadcrumbs: [
-      { name: "الرئيسية", path: "/" },
-      { name: "خدمات SEO", path: "/seo-services" },
-      { name: "خدمات SEO أبوظبي", path: "/seo-abu-dhabi" },
-    ],
-  },
+  WEAK_CITY_AR["web-design-dammam"],
+  WEAK_CITY_AR["web-design-khobar"],
+  WEAK_CITY_AR["web-design-sharjah"],
+  WEAK_CITY_AR["seo-abu-dhabi"],
 ];
 
 export function getLandingPageByPath(path: string): LandingPageContent | undefined {

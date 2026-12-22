@@ -6,7 +6,10 @@
  * Destinations use `/ar/...` (Arabic locale prefix). Legacy unprefixed public URLs
  * are also rewritten to `/ar/...` via `legacyToArabicPath` in server.ts.
  */
+import { cityBlogPermanentRedirects } from "@/lib/seo/city-blog-redirects";
+
 export const PERMANENT_REDIRECTS: Readonly<Record<string, string>> = {
+  ...cityBlogPermanentRedirects(),
   "/web-design-egypt": "/ar/web-design-saudi-arabia",
   "/egypt": "/ar/web-design-saudi-arabia",
   /** Short URL → Saudi web-design landing */

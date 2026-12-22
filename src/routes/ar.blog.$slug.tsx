@@ -4,12 +4,15 @@ import { blogPostSlug } from "@/lib/cms/admin-utils";
 import { loadBlogPostRouteForSeoFn } from "@/lib/seo/cms-seo.functions";
 import { clientNetworkFallback } from "@/lib/router/client-network-fallback";
 import { buildBlogPostHead, notFoundHead } from "@/lib/seo";
+import { cityBlogLandingPath } from "@/lib/seo/city-blog-redirects";
 
 const NOINDEX_HEADERS = { "X-Robots-Tag": "noindex, nofollow" };
 
 export const Route = createFileRoute("/ar/blog/$slug")({
   loader: ({ params }) =>
     clientNetworkFallback(async () => {
+      const landing = cityBlogLandingPath(params.slug);
+      if (landing) throw redirect({ href: `/ar${landing}`, statusCode: 301 });
       const { post, related } = await loadBlogPostRouteForSeoFn({ data: { slug: params.slug } });
       if (!post) throw notFound({ headers: NOINDEX_HEADERS });
       const canonical = blogPostSlug(post);

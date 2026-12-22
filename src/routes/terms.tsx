@@ -771,7 +771,7 @@ export function TermsPage() {
                 </span>
                 <span className="legal-contact-copy">
                   <span>الهاتف / واتساب</span>
-                  <strong dir="ltr">{phoneDisplay}</strong>
+                  <bdi dir="ltr">{phoneDisplay}</bdi>
                 </span>
               </a>
             </div>

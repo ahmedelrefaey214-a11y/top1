@@ -1,4 +1,5 @@
 import type { LandingEnCopy } from "@/lib/i18n/cms-en";
+import { WEAK_CITY_EN } from "@/lib/seo/weak-city-landings-en";
 
 function webDesignCity(city: string, country: "Saudi Arabia" | "UAE", extras?: Partial<LandingEnCopy>): LandingEnCopy {
   const inCity = `in ${city}`;
@@ -158,20 +159,8 @@ export const ALL_LANDING_EN: Record<string, LandingEnCopy> = {
       { name: "Web design Jeddah", path: "/web-design-jeddah" },
     ],
   }),
-  "web-design-dammam": webDesignCity("Dammam", "Saudi Arabia", {
-    breadcrumbs: [
-      { name: "Home", path: "/" },
-      { name: "Web design Saudi Arabia", path: "/web-design-saudi-arabia" },
-      { name: "Web design Dammam", path: "/web-design-dammam" },
-    ],
-  }),
-  "web-design-khobar": webDesignCity("Khobar", "Saudi Arabia", {
-    breadcrumbs: [
-      { name: "Home", path: "/" },
-      { name: "Web design Saudi Arabia", path: "/web-design-saudi-arabia" },
-      { name: "Web design Khobar", path: "/web-design-khobar" },
-    ],
-  }),
+  "web-design-dammam": WEAK_CITY_EN["web-design-dammam"],
+  "web-design-khobar": WEAK_CITY_EN["web-design-khobar"],
   "web-design-dubai": {
     title: "Web design company in Dubai",
     h1: "Web design company in Dubai — sites that turn visitors into customers",
@@ -260,24 +249,14 @@ export const ALL_LANDING_EN: Record<string, LandingEnCopy> = {
       { name: "Web design Dubai", path: "/web-design-dubai" },
     ],
   },
-  "web-design-abu-dhabi": webDesignCity("Abu Dhabi", "UAE", {
-    breadcrumbs: [
-      { name: "Home", path: "/" },
-      { name: "Web design Abu Dhabi", path: "/web-design-abu-dhabi" },
-    ],
-  }),
-  "web-design-sharjah": webDesignCity("Sharjah", "UAE", {
-    breadcrumbs: [
-      { name: "Home", path: "/" },
-      { name: "Web design Sharjah", path: "/web-design-sharjah" },
-    ],
-  }),
+  "web-design-abu-dhabi": WEAK_CITY_EN["web-design-abu-dhabi"],
+  "web-design-sharjah": WEAK_CITY_EN["web-design-sharjah"],
   "seo-services": seoCity("Saudi Arabia", "Saudi Arabia", "/seo-services"),
   "seo-riyadh": seoCity("Riyadh", "Saudi Arabia", "/seo-riyadh"),
   "seo-qassim": seoCity("Qassim", "Saudi Arabia", "/seo-qassim"),
   "seo-buraidah": seoCity("Buraidah", "Saudi Arabia", "/seo-buraidah"),
   "seo-dubai": seoCity("Dubai", "UAE", "/seo-dubai"),
-  "seo-abu-dhabi": seoCity("Abu Dhabi", "UAE", "/seo-abu-dhabi"),
+  "seo-abu-dhabi": WEAK_CITY_EN["seo-abu-dhabi"],
   "ecommerce-development": {
     title: "E-commerce development",
     h1: "E-commerce website design & development in Saudi Arabia",

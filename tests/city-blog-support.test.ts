@@ -1,12 +1,10 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import {
-  countOrFiLocationRemnants,
-  isCityServiceBlogSlug,
-  moneyPageForCityBlog,
-  stripCityFromBlogCopy,
-  stripCityFromBlogHtml,
-} from "@/lib/seo/city-blog-support";
+import { cityMoneyLinksForBlogPost, moneyPageForCityBlog } from "@/lib/seo/city-blog-support";
+import { cityBlogLandingPath } from "@/lib/seo/city-blog-redirects";
+import { normalizeBlogTitle } from "@/lib/seo/blog-title";
+import { formatPostDate } from "@/lib/date-utils";
+import { isolateBidiInHtml } from "@/lib/bidi";
 
 describe("city blog support", () => {
   it("maps city×service blog slugs to money pages", () => {
@@ -19,81 +17,45 @@ describe("city blog support", () => {
     assert.equal(moneyPageForCityBlog("web-design-saudi-guide"), null);
   });
 
-  it("strips city names from supporting titles", () => {
-    assert.equal(
-      stripCityFromBlogCopy("تصميم متجر إلكتروني في الرياض", "ecommerce-store-design-company-riyadh"),
-      "تصميم متجر إلكتروني",
-    );
-    assert.equal(
-      stripCityFromBlogCopy(
-        "شركة تصميم مواقع شركات بجدة – مواقع احترافية | Top1Markting",
-        "company-website-design-jeddah",
-      ),
-      "شركة تصميم مواقع شركات – مواقع احترافية | Top1Markting",
-    );
-    assert.equal(
-      stripCityFromBlogCopy("شركة تصميم متاجر إلكترونية في الرياض | خصم 9%", "ecommerce-store-design-company-riyadh"),
-      "شركة تصميم متاجر إلكترونية | خصم 9%",
-    );
-    assert.equal(
-      stripCityFromBlogCopy(
-        "تصميم مواقع شركات بالقصيم وبريدة مع Top1Markting",
-        "company-website-design-al-qassim",
-      ),
-      "تصميم مواقع شركات مع Top1Markting",
-    );
-    assert.equal(
-      stripCityFromBlogCopy(
-        "سواء كانت شركتك في بريدة أو في أي منطقة أخرى",
-        "company-website-design-al-qassim",
-      ),
-      "سواء كانت شركتك في أي منطقة أخرى",
-    );
-    // Must consume «في بريدة أو» together — not leave a lone «أو»
-    assert.equal(
-      stripCityFromBlogCopy(
-        "سواء كانت شركتك في القصيم أو في أي منطقة أخرى",
-        "company-website-design-al-qassim",
-      ),
-      "سواء كانت شركتك في أي منطقة أخرى",
-    );
-    assert.doesNotMatch(
-      stripCityFromBlogCopy(
-        "سواء كانت شركتك في بريدة أو في أي منطقة أخرى",
-        "company-website-design-al-qassim",
-      ),
-      /\sأو\s/,
-    );
-    assert.match(
-      stripCityFromBlogCopy(
-        "بين اجتماعين، أو في السيارة على الطريق",
-        "ecommerce-store-design-company-riyadh",
-      ),
-      /أو في السيارة/,
-    );
-    assert.equal(countOrFiLocationRemnants("شركتك أو في أي منطقة وأو في السيارة"), 1);
-    assert.ok(isCityServiceBlogSlug("clinic-website-design-dubai"));
+  it("keeps SEO articles for cities without an SEO landing and links them", () => {
+    assert.equal(cityBlogLandingPath("seo-company-dammam"), null);
+    assert.equal(cityBlogLandingPath("seo-company-khobar"), null);
+    assert.equal(cityBlogLandingPath("seo-services-jeddah"), null);
+    assert.equal(cityBlogLandingPath("seo-sharjah"), null);
+    const links = cityMoneyLinksForBlogPost({
+      slug: "seo-company-dammam",
+      title: "خدمات SEO في الدمام",
+    } as never);
+    assert.equal(links[0]?.href, "/seo-services");
+    assert.equal(links[1]?.href, "/web-design-dammam");
   });
 
-  it("does not leave orphan localizers like trailing في", () => {
-    // City inside a separate HTML text node after «في »
-    const html = "<p>تصميم متجر إلكتروني في <strong>الرياض</strong> للشركات</p>";
-    const out = stripCityFromBlogHtml(html, "ecommerce-store-design-company-riyadh");
-    assert.doesNotMatch(out, /\sفي\s*</u);
-    assert.doesNotMatch(out, /إلكتروني في/u);
-    assert.match(out, /تصميم متجر إلكتروني/);
-    assert.equal(
-      stripCityFromBlogCopy("Ecommerce stores in Riyadh for brands", "ecommerce-store-design-company-riyadh"),
-      "Ecommerce stores for brands",
-    );
+  it("301s generic city copies to the city landing", () => {
+    assert.equal(cityBlogLandingPath("seo-company-riyadh"), "/seo-riyadh");
+    assert.equal(cityBlogLandingPath("company-website-design-dubai"), "/web-design-dubai");
+  });
+});
+
+describe("blog titles", () => {
+  it("restores the city and drops discount, phone, and brand", () => {
+    const title = normalizeBlogTitle("شركة تحسين محركات البحث | خصم 11%", "seo-company-riyadh", "ar");
+    assert.match(title, /الرياض/);
+    assert.doesNotMatch(title, /خصم|Top1Markting|\d{8,}/);
+    assert.ok(title.length < 60);
+    const en = normalizeBlogTitle("SEO Company | 11% Discount", "seo-company-riyadh", "en");
+    assert.match(en, /Riyadh/);
+    assert.ok(en.length < 60);
+  });
+});
+
+describe("article dates and phones", () => {
+  it("formats a fixed Gregorian date and hides invalid values", () => {
+    assert.match(formatPostDate("2024-03-15T00:00:00.000Z", "ar"), /2024/);
+    assert.equal(formatPostDate("", "ar"), "");
   });
 
-  it("strips city names from HTML body text without breaking tags or money links", () => {
-    const html =
-      '<p>نصمم متاجر في الرياض للشركات</p><a href="/web-design-riyadh">تصميم مواقع الرياض</a><h2>في الرياض</h2>';
-    const out = stripCityFromBlogHtml(html, "ecommerce-store-design-company-riyadh");
-    assert.match(out, /<a href="\/web-design-riyadh">تصميم مواقع الرياض<\/a>/);
-    assert.doesNotMatch(out, /<p>[^<]*في الرياض/);
-    assert.doesNotMatch(out, /<h2>[^<]*الرياض/);
+  it("wraps a Saudi phone inside Arabic copy", () => {
+    const html = isolateBidiInHtml("<p>اتصل على 0549881368 اليوم</p>");
+    assert.match(html, /<bdi dir="ltr">0549881368<\/bdi>/);
   });
 });

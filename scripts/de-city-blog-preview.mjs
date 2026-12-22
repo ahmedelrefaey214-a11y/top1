@@ -1,7 +1,10 @@
 /**
- * Show before/after samples for city×service blog cleanup (no writes).
+ * Retired: city names stay in blog titles and bodies.
  * Usage: node scripts/de-city-blog-preview.mjs
  */
+console.error("de-city-blog-preview.mjs is retired. City names stay in blog copy.");
+process.exit(1);
+/**
 import { build } from "esbuild";
 import { createSign } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";

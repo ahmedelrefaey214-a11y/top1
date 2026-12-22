@@ -14,7 +14,9 @@ import { SectionIntro } from "@/components/site/SectionIntro";
 import { ContentError, Skeleton } from "@/components/site/ContentState";
 import { useHomeBundle } from "@/hooks/use-cms";
 import { blogPostSlug } from "@/lib/cms/admin-utils";
-import { formatRelativeTime } from "@/lib/date-utils";
+import { formatPostDate } from "@/lib/date-utils";
+import { normalizeBlogTitle } from "@/lib/seo/blog-title";
+import { BidiText } from "@/components/site/BidiText";
 import { useLocale } from "@/providers/LocaleProvider";
 
 /**
@@ -267,10 +269,10 @@ function BlogPreview() {
                     {p.category}
                   </span>
                   <span className="opacity-40">·</span>
-                  <span>{p.publishedAt ? formatRelativeTime(p.publishedAt, locale) : ""}</span>
+                  <span>{p.publishedAt ? formatPostDate(p.publishedAt, locale === "en" ? "en-GB" : "ar-SA") : ""}</span>
                 </div>
                 <h3 className="font-bold text-sm leading-snug group-hover:text-primary transition-colors line-clamp-2">
-                  {p.title}
+                  <BidiText text={normalizeBlogTitle(p.title, blogPostSlug(p), locale)} />
                 </h3>
               </div>
             </LocaleLink>

@@ -27,8 +27,8 @@ export function SeoLandingTemplate({ page: rawPage }: SeoLandingTemplateProps) {
     ? whatsAppHref(
         page.heroWhatsappNumber,
         locale === "en"
-          ? "Hello Top1Markting, I need website design in Dubai."
-          : "مرحباً Top1Markting، أحتاج تصميم موقع في دبي.",
+          ? `Hello Top1Markting, I need help with: ${page.h1}`
+          : `مرحباً Top1Markting، أحتاج مساعدة في: ${page.h1}`,
       )
     : null;
 
@@ -70,7 +70,7 @@ export function SeoLandingTemplate({ page: rawPage }: SeoLandingTemplateProps) {
                   className="btn-ghost inline-flex items-center gap-2"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden />
-                  {locale === "en" ? "WhatsApp UAE" : "واتساب الإمارات"}
+                  {locale === "en" ? "WhatsApp" : "واتساب"}
                 </a>
               ) : null}
               {page.relatedServiceSlug ? (
@@ -181,7 +181,7 @@ export function SeoLandingTemplate({ page: rawPage }: SeoLandingTemplateProps) {
               <h2 className="text-2xl md:text-3xl font-bold tracking-tight">{page.worksTitle}</h2>
               {page.worksDesc ? (
                 <p className="mt-3 text-sm md:text-base text-muted-foreground leading-relaxed">
-                  {page.worksDesc}
+                  <BidiText text={page.worksDesc} />
                 </p>
               ) : null}
               <div className="mt-7 flex flex-wrap justify-center gap-3">
@@ -245,6 +245,17 @@ export function SeoLandingTemplate({ page: rawPage }: SeoLandingTemplateProps) {
               <LocaleLink to="/contact" className="btn-primary">
                 {m.common.contactUs} <ArrowRight className="h-4 w-4 rtl-flip" />
               </LocaleLink>
+              {whatsappHref ? (
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-ghost inline-flex items-center gap-2"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden />
+                  {locale === "en" ? "WhatsApp" : "واتساب"}
+                </a>
+              ) : null}
               <LocaleLink to="/portfolio" className="btn-ghost">
                 {m.common.viewWork}
               </LocaleLink>

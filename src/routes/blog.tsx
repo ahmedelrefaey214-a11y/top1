@@ -5,7 +5,9 @@ import { useBlogPosts } from "@/hooks/use-cms";
 import { blogPostSlug } from "@/lib/cms/admin-utils";
 import { localizeBlogPost } from "@/lib/i18n/localize-cms";
 import { stripLocalePrefix } from "@/lib/i18n/locale-path";
-import { formatRelativeTime } from "@/lib/date-utils";
+import { formatPostDate } from "@/lib/date-utils";
+import { normalizeBlogTitle } from "@/lib/seo/blog-title";
+import { BidiText } from "@/components/site/BidiText";
 import { SiteImage } from "@/components/site/SiteImage";
 import { ContentError } from "@/components/site/ContentState";
 import { InternalLinksBlock } from "@/components/seo/InternalLinksBlock";
@@ -183,10 +185,10 @@ export function Blog() {
                         </span>
                         <span className="opacity-40">·</span>
                         <Calendar className="h-3 w-3 opacity-60" />
-                        <span>{p.publishedAt ? formatRelativeTime(p.publishedAt, locale) : ""}</span>
+                        <span>{p.publishedAt ? formatPostDate(p.publishedAt, locale === "en" ? "en-GB" : "ar-SA") : ""}</span>
                       </div>
                       <h2 className="text-lg font-bold leading-snug group-hover:text-primary line-clamp-2">
-                        {p.title}
+                        <BidiText text={normalizeBlogTitle(p.title, blogPostSlug(p), locale)} />
                       </h2>
                       {p.excerpt && (
                         <p className="text-sm text-muted-foreground line-clamp-2 leading-relaxed">
@@ -246,11 +248,11 @@ export function Blog() {
                     </span>
                     <span className="opacity-40">·</span>
                     <Calendar className="h-3 w-3 opacity-60" />
-                    <span>{p.publishedAt ? formatRelativeTime(p.publishedAt, locale) : ""}</span>
+                    <span>{p.publishedAt ? formatPostDate(p.publishedAt, locale === "en" ? "en-GB" : "ar-SA") : ""}</span>
                   </div>
 
                   <h2 className="font-bold text-base leading-snug group-hover:text-primary line-clamp-2">
-                    {p.title}
+                    <BidiText text={normalizeBlogTitle(p.title, blogPostSlug(p), locale)} />
                   </h2>
 
                   {p.excerpt && (

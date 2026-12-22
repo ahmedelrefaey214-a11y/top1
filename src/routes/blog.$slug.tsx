@@ -2,7 +2,7 @@ import { createFileRoute, notFound, redirect, useLoaderData, useParams } from "@
 import { Twitter, Linkedin, Facebook, Link2, Clock, Calendar, ArrowUpLeft } from "lucide-react";
 import { useBlogPost, useBlogPosts } from "@/hooks/use-cms";
 import { blogPostSlug } from "@/lib/cms/admin-utils";
-import { formatRelativeTime } from "@/lib/date-utils";
+import { formatPostDate } from "@/lib/date-utils";
 import { SiteImage } from "@/components/site/SiteImage";
 import { LocaleLink } from "@/components/site/LocaleLink";
 import { BreadcrumbNav } from "@/components/seo/BreadcrumbNav";
@@ -19,12 +19,10 @@ import {
   injectContextualServiceLinks,
 } from "@/lib/seo/internal-links";
 import { isolateBidiInHtml } from "@/lib/bidi";
+import { BidiText } from "@/components/site/BidiText";
 import { withLocalePrefix } from "@/lib/i18n/locale-path";
-import {
-  isCityServiceBlogSlug,
-  stripCityFromBlogCopy,
-  stripCityFromBlogHtml,
-} from "@/lib/seo/city-blog-support";
+import { normalizeBlogTitle } from "@/lib/seo/blog-title";
+import { cityBlogLandingPath } from "@/lib/seo/city-blog-redirects";
 import { buildBlogPostHead, notFoundHead } from "@/lib/seo";
 import { SITE_NAME } from "@/lib/site-config";
 import { localizeBlogPost } from "@/lib/i18n/localize-cms";
@@ -34,7 +32,8 @@ const NOINDEX_HEADERS = { "X-Robots-Tag": "noindex, nofollow" };
 
 export const Route = createFileRoute("/blog/$slug")({
   beforeLoad: ({ params }) => {
-    throw redirect({ href: `/ar/blog/${params.slug}`, statusCode: 301 });
+    const landing = cityBlogLandingPath(params.slug);
+    throw redirect({ href: landing ? `/ar${landing}` : `/ar/blog/${params.slug}`, statusCode: 301 });
   },
 });
 
@@ -61,9 +60,7 @@ export function Post() {
   if (!post) return null;
 
   const readTime = resolveReadTime(post);
-  const bodyHtml = isCityServiceBlogSlug(slug)
-    ? stripCityFromBlogHtml(post.content, slug)
-    : post.content;
+  const bodyHtml = post.content;
   const withServiceLinks = injectContextualServiceLinks(
     bodyHtml,
     post,
@@ -75,15 +72,11 @@ export function Post() {
   const related =
     allPosts.length > 0 ? getRelatedPosts(post, allPosts, 3) : loaderRelated.slice(0, 3);
   const serviceLinks = contextualServiceLinksForBlogPost(post);
-  const displayTitle = isCityServiceBlogSlug(slug)
-    ? stripCityFromBlogCopy(post.title, slug) || post.title
-    : post.title;
-  const displayExcerpt =
-    post.excerpt && isCityServiceBlogSlug(slug)
-      ? stripCityFromBlogCopy(post.excerpt, slug) || post.excerpt
-      : post.excerpt;
-  const dateLabel = post.publishedAt ? formatRelativeTime(post.publishedAt, locale) : "";
-  const modifiedLabel = post.updatedAt ? formatRelativeTime(post.updatedAt, locale) : "";
+  const displayTitle = normalizeBlogTitle(post.title, slug, locale);
+  const displayExcerpt = post.excerpt;
+  const dateLocale = locale === "en" ? "en-GB" : "ar-SA";
+  const dateLabel = post.publishedAt ? formatPostDate(post.publishedAt, dateLocale) : "";
+  const modifiedLabel = post.updatedAt ? formatPostDate(post.updatedAt, dateLocale) : "";
   const breadcrumbs = [
     { name: m.nav.home, path: "/" },
     { name: m.nav.blog, path: "/blog" },
@@ -113,12 +106,12 @@ export function Post() {
             className="text-3xl md:text-5xl font-bold tracking-tight leading-[1.2]"
             itemProp="headline"
           >
-            {displayTitle}
+            <BidiText text={displayTitle} />
           </h1>
 
           {displayExcerpt && (
             <p className="mt-5 text-lg text-muted-foreground leading-relaxed" itemProp="description">
-              {displayExcerpt}
+              <BidiText text={displayExcerpt} />
             </p>
           )}
 

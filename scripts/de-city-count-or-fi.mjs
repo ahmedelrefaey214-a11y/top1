@@ -1,7 +1,10 @@
 /**
- * Count «أو في أي/منطقة…» remnants across city×service posts (after city strip, before tidy).
+ * Retired: city names stay in blog titles and bodies.
  * Usage: node scripts/de-city-count-or-fi.mjs
  */
+console.error("de-city-count-or-fi.mjs is retired. City names stay in blog copy.");
+process.exit(1);
+/**
 import { build } from "esbuild";
 import { createSign } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync } from "node:fs";

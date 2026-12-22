@@ -82,7 +82,7 @@ describe("pickLocaleMeta", () => {
 describe("blog post head", () => {
   it("uses English metadata on English pages when available", () => {
     const head = buildBlogPostHead(bilingualPost, bilingualPost.slug, "en") as Head;
-    assert.equal(titleOf(head), "SEO Services in Sharjah | Top1Markting");
+    assert.equal(titleOf(head), "SEO Services in Sharjah");
     assert.equal(descriptionOf(head), "English description for the article.");
     const article = schemaOf(head, "BlogPosting")!;
     assert.equal(article.inLanguage, "en");

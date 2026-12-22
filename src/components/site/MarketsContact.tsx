@@ -59,9 +59,9 @@ export function MarketsPhoneCards({
         </span>
         <span className="market-phone-body">
           <span className="market-phone-label">{m.common.saudi}</span>
-          <span className="market-phone-num" dir="ltr">
+          <bdi className="market-phone-num" dir="ltr">
             {formatSaPhoneIntl(sa)}
-          </span>
+          </bdi>
         </span>
       </a>
       <a
@@ -74,9 +74,9 @@ export function MarketsPhoneCards({
         </span>
         <span className="market-phone-body">
           <span className="market-phone-label">{m.common.uae}</span>
-          <span className="market-phone-num" dir="ltr">
+          <bdi className="market-phone-num" dir="ltr">
             {formatUaePhoneIntl(uae)}
-          </span>
+          </bdi>
         </span>
       </a>
     </div>

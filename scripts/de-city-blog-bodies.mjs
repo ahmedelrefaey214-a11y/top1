@@ -1,11 +1,10 @@
 /**
- * Persist city-token stripping on city×service supporting blog posts in Firestore.
- * Runtime SSR already strips for Google; this updates CMS source fields.
- *
- * Usage:
- *   node scripts/de-city-blog-bodies.mjs           # dry-run
- *   node scripts/de-city-blog-bodies.mjs --apply   # write updates
+ * Retired: city names stay in blog titles and bodies.
+ * Usage: node scripts/de-city-blog-bodies.mjs
  */
+console.error("de-city-blog-bodies.mjs is retired. City names stay in blog copy.");
+process.exit(1);
+/**
 import { build } from "esbuild";
 import { createSign } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";

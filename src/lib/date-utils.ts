@@ -68,17 +68,17 @@ function unitLabel(
   return `منذ ${n} ${plural}`;
 }
 
-/** تاريخ مطلق من Firestore — للعرض التقليدي عند الحاجة */
-export function formatPostDate(iso: string, locale: string = "ar-SA"): string {
-  try {
-    return new Date(iso).toLocaleDateString(locale, {
-      month: "long",
-      day: "numeric",
-      year: "numeric",
-    });
-  } catch {
-    return iso;
-  }
+/** Fixed Gregorian day-month-year from Firestore. Empty when the value is missing or invalid. */
+export function formatPostDate(iso: string, locale: string = "ar"): string {
+  const date = new Date(iso);
+  if (!iso || Number.isNaN(date.getTime())) return "";
+  const tag = locale === "en" || locale.startsWith("en") ? "en-GB" : "ar";
+  return new Intl.DateTimeFormat(tag, {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    calendar: "gregory",
+  }).format(date);
 }
 
 /**

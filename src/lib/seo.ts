@@ -21,7 +21,7 @@ import { hreflangPair, stripLocalePrefix, withLocalePrefix } from "@/lib/i18n/lo
 import { absolutePublicUrl, encodePublicPath } from "@/lib/seo/public-url";
 import { localizeBlogPost } from "@/lib/i18n/localize-cms";
 import { getMessages } from "@/lib/i18n/messages";
-import { isCityServiceBlogSlug, stripCityFromBlogCopy } from "@/lib/seo/city-blog-support";
+import { normalizeBlogTitle } from "@/lib/seo/blog-title";
 
 export const SITE_TAGLINE_EN = "Digital agency serving Saudi Arabia and the United Arab Emirates";
 
@@ -665,23 +665,21 @@ export function buildBlogPostHead(
   const localized = localizeBlogPost(post, locale);
   const m = getMessages(locale);
   const defaults = staticSeoFor(locale).blog;
-  const citySupport = isCityServiceBlogSlug(slug);
   const rawHeadline = pickLocaleMeta(locale, localized.title, titleFromSlug(slug), defaults.title);
-  const headline = citySupport ? stripCityFromBlogCopy(rawHeadline, slug) || rawHeadline : rawHeadline;
+  const headline = normalizeBlogTitle(rawHeadline, slug, locale);
   const rawMeta = pickLocaleMeta(locale, localized.metaTitle, localized.title, headline);
-  const title = citySupport ? stripCityFromBlogCopy(rawMeta, slug) || headline : rawMeta;
-  const rawDescription = pickLocaleMeta(
+  const title = normalizeBlogTitle(rawMeta, slug, locale) || headline;
+  const description = pickLocaleMeta(
     locale,
     localized.metaDescription,
     localized.excerpt,
     defaults.description,
   );
-  const description = citySupport
-    ? stripCityFromBlogCopy(rawDescription, slug) || rawDescription
-    : rawDescription;
   const bareBlogPath = `/blog/${slug}`;
   const overriddenTitle =
-    locale === "ar" ? TITLE_OVERRIDES_AR[bareBlogPath] ?? title : title;
+    locale === "ar"
+      ? normalizeBlogTitle(TITLE_OVERRIDES_AR[bareBlogPath] ?? title, slug, locale)
+      : title;
   return buildPageHead({
     title: overriddenTitle,
     description,

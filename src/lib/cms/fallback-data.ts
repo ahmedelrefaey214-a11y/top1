@@ -590,9 +590,12 @@ export const FALLBACK_AUTHORS: Author[] = [
 export const BLOG_CATEGORIES = ["الكل", "الأداء", "SEO", "UI/UX", "تصميم", "هندسة", "عمليات"];
 
 export function formatPostDate(iso: string): string {
-  return new Date(iso).toLocaleDateString("ar-SA", {
-    month: "long",
+  const date = new Date(iso);
+  if (!iso || Number.isNaN(date.getTime())) return "";
+  return new Intl.DateTimeFormat("ar", {
     day: "numeric",
+    month: "long",
     year: "numeric",
-  });
+    calendar: "gregory",
+  }).format(date);
 }
