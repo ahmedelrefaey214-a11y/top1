@@ -665,7 +665,13 @@ export function buildBlogPostHead(
   const localized = localizeBlogPost(post, locale);
   const m = getMessages(locale);
   const defaults = staticSeoFor(locale).blog;
-  const rawHeadline = pickLocaleMeta(locale, localized.title, titleFromSlug(slug), defaults.title);
+  const rawHeadline = pickLocaleMeta(
+    locale,
+    localized.title,
+    localized.metaTitle,
+    titleFromSlug(slug),
+    defaults.title,
+  );
   const headline = normalizeBlogTitle(rawHeadline, slug, locale);
   const rawMeta = pickLocaleMeta(locale, localized.metaTitle, localized.title, headline);
   const title = normalizeBlogTitle(rawMeta, slug, locale) || headline;
@@ -773,12 +779,15 @@ export function buildPortfolioItemHead(
     titleFromSlug(slug),
     defaults.title,
   );
-  const rawTitle = pickLocaleMeta(
+  let rawTitle = pickLocaleMeta(
     locale,
     item.metaTitle,
     `${flattenTitle(item.title)} | ${SITE_NAME}`,
     `${displayName} | ${SITE_NAME}`,
   );
+  if (locale === "ar" && rawTitle && !ARABIC_SCRIPT.test(rawTitle) && ARABIC_SCRIPT.test(displayName)) {
+    rawTitle = displayName;
+  }
   const barePortfolioPath = `/portfolio/${slug}`;
   const title =
     locale === "ar" ? TITLE_OVERRIDES_AR[barePortfolioPath] ?? rawTitle : rawTitle;

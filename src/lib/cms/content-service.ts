@@ -270,9 +270,9 @@ export async function getPortfolioItemBySlug(slug: string): Promise<WithId<Portf
     return (
       items.find(
         (p) =>
-          p.slug === normalized ||
-          p.id === normalized ||
-          (p.slug && encodeURIComponent(p.slug) === slug),
+          p.slug?.toLowerCase() === normalized ||
+          p.id.toLowerCase() === normalized ||
+          (p.slug && encodeURIComponent(p.slug).toLowerCase() === slug.toLowerCase()),
       ) ?? null
     );
   } catch {
@@ -281,7 +281,7 @@ export async function getPortfolioItemBySlug(slug: string): Promise<WithId<Portf
 }
 
 function normalizeBlogPost(docId: string, post: BlogPost): WithId<BlogPost> {
-  const slug = post.slug?.trim() || docId;
+  const slug = (post.slug?.trim() || docId).toLowerCase();
   const content = post.content ? sanitizeCmsHtml(post.content) : post.content;
   const contentEn = post.contentEn ? sanitizeCmsHtml(post.contentEn) : post.contentEn;
   return {
@@ -306,9 +306,9 @@ function sanitizeFaqItem(item: WithId<FaqItem>): WithId<FaqItem> {
 
 function normalizeBlogSlugParam(slug: string): string {
   try {
-    return decodeURIComponent(slug).trim();
+    return decodeURIComponent(slug).trim().toLowerCase();
   } catch {
-    return slug.trim();
+    return slug.trim().toLowerCase();
   }
 }
 
@@ -380,9 +380,9 @@ export async function getBlogPostBySlug(slug: string): Promise<WithId<BlogPost> 
     return (
       posts.find(
         (p) =>
-          p.slug === normalized ||
-          p.id === normalized ||
-          (p.slug && encodeURIComponent(p.slug) === slug),
+          p.slug?.toLowerCase() === normalized ||
+          p.id.toLowerCase() === normalized ||
+          (p.slug && encodeURIComponent(p.slug).toLowerCase() === slug.toLowerCase()),
       ) ?? null
     );
   } catch {

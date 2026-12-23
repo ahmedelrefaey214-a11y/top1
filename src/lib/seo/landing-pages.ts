@@ -2,6 +2,7 @@ import type { BreadcrumbItem } from "@/lib/seo";
 import type { InternalLink } from "@/lib/seo/internal-links";
 import { LOCATION_LINKS } from "@/lib/seo/internal-links";
 import { SEO_LANDING_PATHS } from "@/lib/seo/landing-paths";
+import { applyCityPageDepth } from "@/lib/seo/city-page-depth";
 import { WEAK_CITY_AR } from "@/lib/seo/weak-city-landings";
 
 export type LandingAreaServed = {
@@ -397,7 +398,7 @@ export const SEO_LANDING_PAGES: LandingPageContent[] = [
       { label: "خدمات SEO في الدمام", href: "/blog/seo-company-dammam" },
       { label: "خدمات SEO في الخبر", href: "/blog/seo-company-khobar" },
       { label: "خدمات SEO في جدة", href: "/blog/seo-services-jeddah" },
-      { label: "شركة SEO في جدة", href: "/blog/seo-Company-services-jeddah" },
+      { label: "شركة SEO في جدة", href: "/blog/seo-company-services-jeddah" },
       { label: "SEO في الشارقة", href: "/blog/seo-sharjah" },
     ],
     breadcrumbs: [
@@ -980,7 +981,7 @@ export const SEO_LANDING_PAGES: LandingPageContent[] = [
     relatedLinks: [
       ...WEB_DESIGN_LOCATION_LINKS.filter((l) => l.href !== "/web-design-jeddah"),
       { label: "خدمات SEO في جدة", href: "/blog/seo-services-jeddah" },
-      { label: "شركة SEO في جدة", href: "/blog/seo-Company-services-jeddah" },
+      { label: "شركة SEO في جدة", href: "/blog/seo-company-services-jeddah" },
     ],
     breadcrumbs: [
       { name: "الرئيسية", path: "/" },
@@ -995,7 +996,8 @@ export const SEO_LANDING_PAGES: LandingPageContent[] = [
 ];
 
 export function getLandingPageByPath(path: string): LandingPageContent | undefined {
-  return SEO_LANDING_PAGES.find((p) => p.path === path);
+  const page = SEO_LANDING_PAGES.find((p) => p.path === path);
+  return page ? applyCityPageDepth(page) : undefined;
 }
 
 /** Guard: path-only list used by sitemap/ISR must match full landing catalog. */

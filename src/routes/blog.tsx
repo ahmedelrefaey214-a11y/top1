@@ -6,7 +6,7 @@ import { blogPostSlug } from "@/lib/cms/admin-utils";
 import { localizeBlogPost } from "@/lib/i18n/localize-cms";
 import { stripLocalePrefix } from "@/lib/i18n/locale-path";
 import { formatPostDate } from "@/lib/date-utils";
-import { normalizeBlogTitle } from "@/lib/seo/blog-title";
+import { blogTitleSource, normalizeBlogTitle } from "@/lib/seo/blog-title";
 import { BidiText } from "@/components/site/BidiText";
 import { SiteImage } from "@/components/site/SiteImage";
 import { ContentError } from "@/components/site/ContentState";
@@ -188,7 +188,7 @@ export function Blog() {
                         <span>{p.publishedAt ? formatPostDate(p.publishedAt, locale === "en" ? "en-GB" : "ar-SA") : ""}</span>
                       </div>
                       <h2 className="text-lg font-bold leading-snug group-hover:text-primary line-clamp-2">
-                        <BidiText text={normalizeBlogTitle(p.title, blogPostSlug(p), locale)} />
+                        <BidiText text={normalizeBlogTitle(blogTitleSource(p.title, p.metaTitle), blogPostSlug(p), locale)} />
                       </h2>
                       {p.excerpt && (
                         <p className="text-sm text-muted-foreground line-clamp-2 leading-relaxed">
@@ -252,7 +252,7 @@ export function Blog() {
                   </div>
 
                   <h2 className="font-bold text-base leading-snug group-hover:text-primary line-clamp-2">
-                    <BidiText text={normalizeBlogTitle(p.title, blogPostSlug(p), locale)} />
+                    <BidiText text={normalizeBlogTitle(blogTitleSource(p.title, p.metaTitle), blogPostSlug(p), locale)} />
                   </h2>
 
                   {p.excerpt && (

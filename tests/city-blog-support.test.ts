@@ -69,29 +69,65 @@ describe("city blog support", () => {
 });
 
 describe("blog titles", () => {
-  it("keeps the city only when that article has its own city landing", () => {
+  it("keeps each article topic and adds the city from the slug", () => {
     const office = normalizeBlogTitle("شركة تصميم مواقع للمكاتب الهندسية | خصم 10%", "engineering-office-website-design-qassim", "ar");
     assert.ok(office.includes("للمكاتب الهندسية"), office);
     assert.ok(office.includes("القصيم"), office);
     const riyadh = normalizeBlogTitle("شركة تحسين محركات البحث | خصم 11%", "seo-company-riyadh", "ar");
     assert.match(riyadh, /الرياض/);
     assert.doesNotMatch(riyadh, /خصم|Top1Markting|\d{8,}/);
-    assert.ok(riyadh.length < 60);
 
-    const dammam = normalizeBlogTitle("شركة تحسين محركات البحث في الدمام | خصم 12%", "seo-company-dammam", "ar");
-    assert.doesNotMatch(dammam, /الدمام|خصم/);
-    assert.ok(dammam.length < 60);
+    const dammam = normalizeBlogTitle("شركة تحسين محركات البحث", "seo-company-dammam", "ar");
+    assert.equal(dammam, "خدمات SEO في الدمام — تدقيق فني");
+    const alAin = normalizeBlogTitle("شركة تحسين محركات البحث في العين | Top1Markting", "seo-company-al-ain", "ar");
+    assert.match(alAin, /العين/);
+    assert.notEqual(alAin, dammam);
 
-    const jeddah = normalizeBlogTitle("خدمات SEO في جدة — تحسين ظهور المتاجر والمواقع", "seo-services-jeddah", "ar");
-    assert.doesNotMatch(jeddah, /جدة|جده/);
+    const hospital = normalizeBlogTitle(
+      "شركة برمجة نظام إدارة المستشفيات والمراكز الطبية | حلول طبية متكاملة",
+      "hospital-management-system-development-jeddah",
+      "ar",
+    );
+    const company = normalizeBlogTitle(
+      "شركة تصميم مواقع شركات – مواقع احترافية للشركات والمؤسسات | Top1Markting",
+      "company-website-design-jeddah",
+      "ar",
+    );
+    assert.match(hospital, /المستشفيات/);
+    assert.match(hospital, /جدة/);
+    assert.match(company, /شركات/);
+    assert.notEqual(hospital, company);
+    assert.doesNotMatch(hospital, /صفحات سريعة للجوال/);
+
+    const abuDhabi = normalizeBlogTitle(
+      "شركة SEO بأبو ظبي | اتصل الآن واستفد من العرض - Top1Markting",
+      "seo-company-abu-dhabi",
+      "ar",
+    );
+    assert.doesNotMatch(abuDhabi, /اتصل الآن واستفد من العرض|Top1Markting/);
+    assert.match(abuDhabi, /أبو ظبي|ابوظبي|أبوظبي/);
 
     const madinah = normalizeBlogTitle(
       "شركة تصميم مواقع إلكترونية بالمدينة المنورة للشركات والمؤسسات",
       "madinah-website-design-company",
       "ar",
     );
-    assert.doesNotMatch(madinah, /المدينة المنورة|بالمدينة|\bب\b/);
+    assert.match(madinah, /المدينة المنورة/);
     assert.match(madinah, /للشركات والمؤسسات/);
+
+    const madinahStore = normalizeBlogTitle(
+      "E-commerce Store Design Company in Madinah | Call +966549881368 – Top1Markting",
+      "ecommerce-store-design-madinah",
+      "en",
+    );
+    assert.equal(madinahStore, "E-commerce Store Design Company in Madinah");
+    const qassimCrm = normalizeBlogTitle(
+      "CRM Development Company in Al | Customer & Sales Management",
+      "crm-system-development-qassim",
+      "en",
+    );
+    assert.equal(qassimCrm, "CRM Development Company in Al Qassim | Customer & Sales Management");
+    assert.doesNotMatch(qassimCrm, /in Al in Qassim/);
   });
 
   it("drops discount and 750-riyal phrases from titles", () => {
@@ -127,7 +163,7 @@ describe("blog titles", () => {
       const title = normalizeBlogTitle(raw, slug, locale as "ar" | "en");
       assert.doesNotMatch(title, /خصم|discount|750|SAR/i, `${slug}: ${title}`);
       assert.doesNotMatch(title, /\|\s*من\s/, `${slug}: ${title}`);
-      assert.ok(title.length > 0 && title.length < 60, `${slug}: ${title}`);
+      assert.ok(title.length > 0, `${slug}: ${title}`);
     }
   });
 });

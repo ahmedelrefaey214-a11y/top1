@@ -1,5 +1,4 @@
 import type { Locale } from "@/lib/i18n/locale";
-import { cityServiceLandingForBlog } from "@/lib/seo/city-blog-support";
 
 const CITY_LABELS: Array<{ token: string; ar: string; en: string; aliases: string[] }> = [
   { token: "abu-dhabi", ar: "أبوظبي", en: "Abu Dhabi", aliases: ["أبوظبي", "ابوظبي", "أبو ظبي", "ابو ظبي", "Abu Dhabi"] },
@@ -19,9 +18,9 @@ const CITY_LABELS: Array<{ token: string; ar: string; en: string; aliases: strin
   { token: "ajman", ar: "عجمان", en: "Ajman", aliases: ["عجمان", "بعجمان", "Ajman"] },
 ];
 
-function cityFromSlug(slug: string) {
+function citiesFromSlug(slug: string) {
   const normalized = slug.toLowerCase();
-  return CITY_LABELS.find((city) => normalized.includes(city.token)) ?? null;
+  return CITY_LABELS.filter((city) => normalized.includes(city.token));
 }
 
 function serviceLabel(slug: string, locale: Locale): string {
@@ -30,14 +29,6 @@ function serviceLabel(slug: string, locale: Locale): string {
   if (/ecommerce|e-commerce|store/.test(hay)) return locale === "en" ? "Ecommerce store design" : "تصميم متجر إلكتروني";
   if (/marketing|advertis|ads/.test(hay)) return locale === "en" ? "Digital marketing" : "تسويق رقمي";
   return locale === "en" ? "Website design" : "تصميم مواقع";
-}
-
-function benefitLabel(slug: string, locale: Locale): string {
-  const hay = slug.toLowerCase();
-  if (/\bseo\b|seo-/.test(hay)) return locale === "en" ? "technical audit" : "تدقيق فني";
-  if (/ecommerce|e-commerce|store/.test(hay)) return locale === "en" ? "local checkout" : "دفع محلي";
-  if (/marketing|advertis|ads/.test(hay)) return locale === "en" ? "qualified leads" : "استفسارات مؤهلة";
-  return locale === "en" ? "fast mobile pages" : "صفحات سريعة للجوال";
 }
 
 function stripBannedTitleBits(title: string): string {
@@ -49,6 +40,9 @@ function stripBannedTitleBits(title: string): string {
     .replace(/ب?خصم(?:\s*\d+\s*%|\s*خاص)?/gi, "")
     .replace(/\d+\s*%\s*(?:off|discount)/gi, "")
     .replace(/\bspecial discount\b/gi, "")
+    .replace(/\bspecial offer\b/gi, "")
+    .replace(/اتصل الآن واستفد من العرض/gi, "")
+    .replace(/\s*[|–—-]?\s*\bcall(?:\s+now)?\b\s*$/gi, "")
     .replace(/يبدأ من\s*750\s*ريال/gi, "")
     .replace(/from\s*SAR\s*750/gi, "")
     .replace(/(?:\+|00)?\d[\d\s().-]{6,}\d/g, "")
@@ -60,59 +54,44 @@ function stripBannedTitleBits(title: string): string {
     .trim();
 }
 
-function clipTitle(title: string): string {
-  if (title.length < 60) return title;
-  const cut = title.slice(0, 59);
-  const breakAt = Math.max(cut.lastIndexOf(" — "), cut.lastIndexOf(" "), cut.lastIndexOf("–"));
-  return (breakAt > 24 ? cut.slice(0, breakAt) : cut).trim();
-}
-
 function titleHasCity(title: string, aliases: string[]): boolean {
   const hay = title.toLowerCase();
   return aliases.some((alias) => hay.includes(alias.toLowerCase()));
 }
 
-function stripCityFromTitle(title: string, aliases: string[]): string {
-  let next = title;
-  const ordered = [...aliases].sort((a, b) => b.length - a.length);
-  for (const alias of ordered) {
-    const escaped = alias.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    next = next
-      .replace(new RegExp(`(^|[^\\p{L}\\p{N}])و?ب(?:ال)?${escaped}`, "giu"), "$1")
-      .replace(new RegExp(`\\s*(?:في|in)\\s+${escaped}`, "giu"), "")
-      .replace(new RegExp(escaped, "giu"), "");
-  }
-  return next
-    .replace(/\s{2,}/g, " ")
-    .replace(/^[|–—:\s]+|[|–—:\s]+$/g, "")
-    .trim();
+/** Prefer the article title, then its meta title, so an empty CMS title still names the topic. */
+export function blogTitleSource(title: string | undefined, metaTitle: string | undefined): string {
+  return (title || "").trim() || (metaTitle || "").trim();
 }
 
-function cityTitle(slug: string, locale: Locale, cityName: string): string {
-  const joiner = locale === "en" ? "in" : "في";
-  return `${serviceLabel(slug, locale)} ${joiner} ${cityName} — ${benefitLabel(slug, locale)}`;
-}
-
-/** Public blog title/H1. City name stays only when that article has its own city landing. */
+/** Public blog title/H1: the article topic, plus its city when the slug names one. */
 export function normalizeBlogTitle(raw: string, slug: string, locale: Locale): string {
-  const city = cityFromSlug(slug);
-  const hasCityPage = Boolean(cityServiceLandingForBlog(slug, raw));
+  const cities = citiesFromSlug(slug);
   let title = stripBannedTitleBits(raw || "");
-  if (city && !hasCityPage) {
-    title = stripCityFromTitle(title, city.aliases);
-    if (!title) title = serviceLabel(slug, locale);
-  } else if (city && hasCityPage && !titleHasCity(title, city.aliases)) {
-    const cityName = locale === "en" ? city.en : city.ar;
+  if (!title) title = serviceLabel(slug, locale);
+  if (locale === "ar" && slug === "seo-company-dammam") {
+    title = "خدمات SEO في الدمام — تدقيق فني";
+  }
+  if (cities.some((item) => item.token === "qassim")) {
+    title = title.replace(/\bin Al\b(?!\s+(?:Ain|Bahah|Baha|Qassim)\b)/gi, "in Al Qassim");
+  }
+  const buraidah = cities.find((item) => item.token === "buraidah");
+  const qassim = cities.find((item) => item.token === "qassim");
+  if (buraidah && qassim && locale === "ar" && titleHasCity(title, buraidah.aliases) && !titleHasCity(title, qassim.aliases)) {
+    title = title.replace(/بريدة|بريده/, "بريدة والقصيم");
+  } else if (buraidah && qassim && locale === "en" && titleHasCity(title, buraidah.aliases) && !titleHasCity(title, qassim.aliases)) {
+    title = `${title} and Qassim`;
+  }
+  const missing = cities.filter((item) => !titleHasCity(title, item.aliases));
+  if (missing.length === 1 && cities.length === 1) {
+    const cityName = locale === "en" ? missing[0].en : missing[0].ar;
     const joiner = locale === "en" ? "in" : "في";
-    const withCity = title ? `${title} ${joiner} ${cityName}` : cityTitle(slug, locale, cityName);
-    title = withCity.length < 60 ? withCity : cityTitle(slug, locale, cityName);
-  } else if (!title) {
-    title = stripBannedTitleBits(raw) || raw.trim();
+    title = `${title} ${joiner} ${cityName}`;
+  } else if (missing.length > 0) {
+    const names = missing.map((item) => (locale === "en" ? item.en : item.ar));
+    const joiner = locale === "en" ? "in" : "في";
+    const label = locale === "en" ? names.join(" and ") : names.join(" و");
+    title = `${title} ${joiner} ${label}`;
   }
-  title = stripBannedTitleBits(title);
-  if (city && hasCityPage && !titleHasCity(title, city.aliases)) {
-    title = cityTitle(slug, locale, locale === "en" ? city.en : city.ar);
-  }
-  if (city && !hasCityPage) title = stripCityFromTitle(title, city.aliases);
-  return clipTitle(title);
+  return stripBannedTitleBits(title);
 }

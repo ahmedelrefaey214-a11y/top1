@@ -26,7 +26,7 @@ export function splitDisplayTitle(title: string): { name: string; specialty: str
 
 /** Slug used in public blog URLs — falls back to document id when slug is missing. */
 export function blogPostSlug(post: { slug?: string; id: string }): string {
-  return post.slug?.trim() || post.id;
+  return (post.slug?.trim() || post.id).toLowerCase();
 }
 
 /** Slug used in public portfolio URLs — falls back to document id when slug is missing. */

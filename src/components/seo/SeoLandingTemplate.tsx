@@ -174,7 +174,6 @@ export function SeoLandingTemplate({ page: rawPage }: SeoLandingTemplateProps) {
       </section>
 
       {/* ─── Works teaser ─── */}
-      {/* TODO(أحمد): empty until approved city work is added. */}
       {page.worksTitle && page.worksDesc ? (
         <section className="section tone-tinted">
           <div className="container-page">

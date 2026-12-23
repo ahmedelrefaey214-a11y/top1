@@ -1,5 +1,5 @@
 import { createFileRoute, notFound, redirect, useLoaderData, useParams } from "@tanstack/react-router";
-import { Twitter, Linkedin, Facebook, Link2, Clock, Calendar, ArrowUpLeft } from "lucide-react";
+import { Twitter, Linkedin, Facebook, Link2, Calendar, ArrowUpLeft } from "lucide-react";
 import { useBlogPost, useBlogPosts } from "@/hooks/use-cms";
 import { blogPostSlug } from "@/lib/cms/admin-utils";
 import { formatPostDate } from "@/lib/date-utils";
@@ -12,7 +12,6 @@ import {
   extractTocFromHtml,
   getRelatedPosts,
   injectHeadingIds,
-  resolveReadTime,
 } from "@/lib/seo/blog-utils";
 import {
   contextualServiceLinksForBlogPost,
@@ -21,7 +20,7 @@ import {
 import { isolateBidiInHtml } from "@/lib/bidi";
 import { BidiText } from "@/components/site/BidiText";
 import { withLocalePrefix } from "@/lib/i18n/locale-path";
-import { normalizeBlogTitle } from "@/lib/seo/blog-title";
+import { blogTitleSource, normalizeBlogTitle } from "@/lib/seo/blog-title";
 import { buildBlogPostHead, notFoundHead } from "@/lib/seo";
 import { SITE_NAME } from "@/lib/site-config";
 import { localizeBlogPost } from "@/lib/i18n/localize-cms";
@@ -57,7 +56,6 @@ export function Post() {
 
   if (!post) return null;
 
-  const readTime = resolveReadTime(post);
   const bodyHtml = post.content;
   const withServiceLinks = injectContextualServiceLinks(
     bodyHtml,
@@ -70,7 +68,7 @@ export function Post() {
   const related =
     allPosts.length > 0 ? getRelatedPosts(post, allPosts, 3) : loaderRelated.slice(0, 3);
   const serviceLinks = contextualServiceLinksForBlogPost(post);
-  const displayTitle = normalizeBlogTitle(post.title, slug, locale);
+  const displayTitle = normalizeBlogTitle(blogTitleSource(post.title, post.metaTitle), slug, locale);
   const displayExcerpt = post.excerpt;
   const dateLocale = locale === "en" ? "en-GB" : "ar-SA";
   const dateLabel = post.publishedAt ? formatPostDate(post.publishedAt, dateLocale) : "";
@@ -150,15 +148,6 @@ export function Post() {
                 </time>
               </div>
             )}
-
-            {/* Read time */}
-            <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
-              <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden />
-              <span>
-                {t(m.blogDetail.minRead, { n: readTime })}
-                <meta itemProp="timeRequired" content={`PT${readTime}M`} />
-              </span>
-            </div>
 
             {/* Updated */}
             {modifiedLabel && post.updatedAt !== post.publishedAt && (
@@ -283,15 +272,11 @@ export function Post() {
                       {r.category}
                     </span>
                     <h3 className="font-semibold leading-snug group-hover:text-primary line-clamp-2">
-                      <BidiText text={normalizeBlogTitle(r.title, blogPostSlug(r), locale)} />
+                      <BidiText text={normalizeBlogTitle(blogTitleSource(r.title, r.metaTitle), blogPostSlug(r), locale)} />
                     </h3>
                     <div className="mt-auto flex items-center justify-between pt-2 border-t border-border/50">
                       <span className="inline-flex items-center gap-1 text-xs font-semibold text-primary">
                         {m.blogPage.read} <ArrowUpLeft className="h-3 w-3 rtl-flip" />
-                      </span>
-                      <span className="flex items-center gap-1 text-xs text-muted-foreground">
-                        <Clock className="h-3 w-3" />
-                        {t(m.blogDetail.minutes, { n: resolveReadTime(r) })}
                       </span>
                     </div>
                   </div>

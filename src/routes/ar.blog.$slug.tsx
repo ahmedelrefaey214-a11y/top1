@@ -10,7 +10,16 @@ const NOINDEX_HEADERS = { "X-Robots-Tag": "noindex, nofollow" };
 export const Route = createFileRoute("/ar/blog/$slug")({
   loader: ({ params }) =>
     clientNetworkFallback(async () => {
-      const { post, related } = await loadBlogPostRouteForSeoFn({ data: { slug: params.slug } });
+      const slug = params.slug.trim().toLowerCase();
+      if (slug !== params.slug) {
+        throw redirect({
+          to: "/ar/blog/$slug",
+          params: { slug },
+          statusCode: 301,
+          replace: true,
+        });
+      }
+      const { post, related } = await loadBlogPostRouteForSeoFn({ data: { slug } });
       if (!post) throw notFound({ headers: NOINDEX_HEADERS });
       const canonical = blogPostSlug(post);
       if (canonical && canonical !== params.slug) {

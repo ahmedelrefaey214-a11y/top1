@@ -243,7 +243,11 @@ export function localizeBlogPost<T extends BlogPost>(item: T, locale: Locale): T
     return {
       ...item,
       featuredImage,
-      title: pickLocaleText(item.title, item.titleEn, locale) || overlay?.title || item.title,
+      title:
+        pickLocaleText(item.title, item.titleEn, locale) ||
+        overlay?.title ||
+        pickLocaleText(item.metaTitle, item.metaTitleEn, locale) ||
+        item.title,
       excerpt:
         pickLocaleText(item.excerpt, item.excerptEn, locale) || overlay?.excerpt || item.excerpt,
       content:

@@ -76,17 +76,19 @@ export async function loadBlogPostForSeo(slug: string): Promise<WithId<BlogPost>
 
   let normalized = slug;
   try {
-    normalized = decodeURIComponent(slug).trim();
+    normalized = decodeURIComponent(slug).trim().toLowerCase();
   } catch {
-    normalized = slug.trim();
+    normalized = slug.trim().toLowerCase();
   }
   return resolvePublishedOrFallback(
     getBlogPostsStrict,
     (p) =>
-      p.slug === normalized || p.id === normalized || (!!p.slug && encodeURIComponent(p.slug) === slug),
+      blogPostSlug(p) === normalized ||
+      p.id.toLowerCase() === normalized ||
+      (!!p.slug && encodeURIComponent(p.slug).toLowerCase() === slug.toLowerCase()),
     () => {
       const fallback = FALLBACK_BLOG_POSTS.find(
-        (p) => blogPostSlug(p) === slug || p.id === slug || p.slug === slug,
+        (p) => blogPostSlug(p) === normalized || p.id.toLowerCase() === normalized,
       );
       return fallback ? sanitizeFallbackPost({ ...fallback }) : null;
     },

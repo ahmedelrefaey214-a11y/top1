@@ -1,7 +1,8 @@
 import type { LandingEnCopy } from "@/lib/i18n/cms-en";
 
-// TODO(أحمد): add approved work from this city here. Do not name clients or results that are not confirmed.
+// Internal: add approved city work here later. Do not name clients or unconfirmed results.
 const WORKS_EN = "";
+const PRICE_EN = "Pricing follows scope — we send it after the project details";
 
 /** Unique English overlays for the expanded weak city landings. */
 export const WEAK_CITY_EN: Record<string, LandingEnCopy> = {
@@ -12,15 +13,15 @@ export const WEAK_CITY_EN: Record<string, LandingEnCopy> = {
     intro: [
       "This page is for Dammam companies that sell to a local buyer: an industrial contractor who needs project and scope pages, or a clinic that needs a clear booking path. Visitors in Dammam usually open the site on a phone and compare more than one supplier before they call. We write the offer in the language of that sector, put WhatsApp and a short request on the first screen, and target Dammam search terms instead of copying Khobar or Riyadh.",
       "The first sector is industrial contracting and supply around the port and the industrial areas. That site needs separate service pages, a scope or certificate list, and project photos only after the owner approves them. The second sector is clinics and medical centres in districts such as Al Shati and Al Faisaliyah. There the priority is clear appointments, written specialties, and a phone number that stays in the correct order inside Arabic text.",
-      "We work with Dammam teams remotely in short meetings. Before design we fix the audience, language, and page count. TODO(أحمد). A store or booking integration is quoted after scope. A brochure site usually takes two to four weeks after content approval, and the scope covers the agreed pages, the Arabic version, search basics, and one revision round.",
+      `We work with Dammam teams remotely in short meetings. Before design we fix the audience, language, and page count. ${PRICE_EN}. A store or booking integration is quoted after scope. A brochure site usually takes two to four weeks after content approval, and the scope covers the agreed pages, the Arabic version, search basics, and one revision round.`,
     ],
-    highlights: ["TODO(أحمد)", "Delivery in 2–4 weeks", "Contracting and clinics", "Saudi WhatsApp"],
+    highlights: [PRICE_EN, "Delivery in 2–4 weeks", "Contracting and clinics", "Saudi WhatsApp"],
     featuresTitle: "Three local differences for Dammam",
     featuresDesc: "Copy and structure written for Dammam search intent, not a shared Eastern Province template.",
     features: [
       "Contracting pages that describe scope and projects instead of generic Eastern Province slogans.",
       "A clinic path that shows the specialty, the appointment, and the request on mobile.",
-      "TODO(أحمد) and a written delivery window before design starts.",
+      `${PRICE_EN}.`,
       "An internal link to the Dammam SEO article, because the city has no separate SEO landing.",
       "Arabic first, with English when buyers do not read Arabic.",
       "One revision round inside the agreed delivery scope.",
@@ -36,7 +37,7 @@ export const WEAK_CITY_EN: Record<string, LandingEnCopy> = {
     worksDesc: WORKS_EN,
     faqs: [
       { question: "Who is the Dammam web design page for?", answer: "Dammam companies that need enquiries, especially industrial contractors and clinics. It does not target Khobar, and its links are different." },
-      { question: "What does a Dammam website start from?", answer: "TODO(أحمد). The final quote is written after page count, languages, and any booking or payment link." },
+      { question: "What does a Dammam website start from?", answer: `${PRICE_EN}.` },
       { question: "How long is delivery and what is included?", answer: "A brochure site usually takes two to four weeks after content approval. Scope includes the agreed pages, Arabic, search basics, and one revision round." },
       { question: "Where is Dammam SEO covered?", answer: "Dammam has no separate SEO landing. The Dammam SEO article stays published and links to this page and to the national SEO page." },
     ],
@@ -53,15 +54,15 @@ export const WEAK_CITY_EN: Record<string, LandingEnCopy> = {
     intro: [
       "The Khobar page is for businesses whose visitor decides quickly: a retail showroom or restaurant that needs a menu, a branch, and WhatsApp, and a professional office such as accounting or consulting that needs service pages, a short profile, and trust. Khobar visitors behave more like a fast mobile decision than a long brochure read, so the offer, the rough price, and the contact method come before a long gallery.",
       "Retail and hospitality need light images, opening hours, and the branch location. Professional offices need tighter language: what the service covers, who it suits, and how an engagement starts. We keep those two paths separate so an office site does not look like a showroom copy. The copy names Khobar, and it links Dammam only when a branch or a shared audience actually exists.",
-      "TODO(أحمد). Stores and booking links cost more after the catalogue and payment scope. Delivery usually takes two to five weeks after content approval, because branch pages and menus need a closer review. Scope covers the agreed pages, Arabic, local search basics, and one revision round. Work with the Khobar team is remote, with a meeting when photos or the service list need to be arranged.",
+      `${PRICE_EN}. Stores and booking links cost more after the catalogue and payment scope. Delivery usually takes two to five weeks after content approval, because branch pages and menus need a closer review. Scope covers the agreed pages, Arabic, local search basics, and one revision round. Work with the Khobar team is remote, with a meeting when photos or the service list need to be arranged.`,
     ],
-    highlights: ["TODO(أحمد)", "Delivery in 2–5 weeks", "Retail and offices", "Saudi WhatsApp"],
+    highlights: [PRICE_EN, "Delivery in 2–5 weeks", "Retail and offices", "Saudi WhatsApp"],
     featuresTitle: "Three local differences for Khobar",
     featuresDesc: "A different structure from the industrial Dammam page, because the visitor intent is shorter.",
     features: [
       "A retail path that shows the branch, opening hours, and a WhatsApp request on the first screen.",
       "An office path that explains the service and its limits before the contact form.",
-      "TODO(أحمد) and a slightly longer window when branches or menus are included.",
+      `${PRICE_EN}.`,
       "An internal link to the Khobar SEO article, because the city has no separate SEO landing.",
       "Compressed images so the site stays fast on mobile networks.",
       "One revision after the owner reviews the site.",
@@ -77,7 +78,7 @@ export const WEAK_CITY_EN: Record<string, LandingEnCopy> = {
     worksDesc: WORKS_EN,
     faqs: [
       { question: "Is the Khobar page a copy of Dammam?", answer: "No. Dammam focuses on contracting and clinics. Khobar focuses on retail and professional offices. Links, copy, and timing differ." },
-      { question: "What does a Khobar website start from?", answer: "TODO(أحمد). Branches, a product list, or booking get a new quote after scope." },
+      { question: "What does a Khobar website start from?", answer: `${PRICE_EN}.` },
       { question: "How long does delivery take?", answer: "Usually two to five weeks after content approval. Scope includes the agreed pages, Arabic, search basics, and one revision round." },
       { question: "Where is the Khobar SEO article?", answer: "The Khobar SEO article stays published because Khobar has no separate SEO landing. It links to this page and to the national SEO page." },
     ],

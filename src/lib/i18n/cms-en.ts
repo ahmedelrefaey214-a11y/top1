@@ -97,7 +97,7 @@ const ECOMMERCE: ServiceEnCopy = {
     "Store SEO setup",
     "Protection for data and transactions",
     "Sales reports and analytics",
-    "Offers, discounts, and coupon support",
+    "Offers, promotions, and coupon support",
     "Post-launch support and room to grow",
   ],
   process: [
@@ -349,7 +349,7 @@ export const PORTFOLIO_EN: Record<string, PortfolioEnCopy> = {
     title: "MY BAG\nBags and accessories store",
     category: "Web design",
     description:
-      "MY BAG is an online store for women’s bags and contemporary accessories, with designs that combine elegance, quality, and fair prices. The site offers a fast shopping experience through a modern interface — products, prices, discounts, and latest offers — plus a responsive layout that works on phones, tablets, and desktops.",
+      "MY BAG is an online store for women’s bags and contemporary accessories, with designs that combine elegance, quality, and fair prices. The site offers a fast shopping experience through a modern interface — products, prices, and latest offers — plus a responsive layout that works on phones, tablets, and desktops.",
     client: "Salma Alaa",
     tags: [
       "Online store",
@@ -364,9 +364,9 @@ export const PORTFOLIO_EN: Record<string, PortfolioEnCopy> = {
       "UX",
     ],
     challenge:
-      "A bags and accessories brand needed a store that looked premium, presented products and discounts clearly, and was easy to browse on mobile.",
+      "A bags and accessories brand needed a store that looked premium, presented products and prices clearly, and was easy to browse on mobile.",
     solution:
-      "We built MY BAG with a refined minimal design: a clear hero, a product grid with discount badges, and a responsive shopping experience focused on photography and quality.",
+      "We built MY BAG with a refined minimal design: a clear hero, a product grid with price badges, and a responsive shopping experience focused on photography and quality.",
     servicesProvided: ["Web design", "E-commerce", "UI/UX design"],
     resultsSummary:
       "A live store that presents bags, accessories, and offers, with a clear shopping experience on every device.",

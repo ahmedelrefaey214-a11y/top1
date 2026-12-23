@@ -15,7 +15,7 @@ import { ContentError, Skeleton } from "@/components/site/ContentState";
 import { useHomeBundle } from "@/hooks/use-cms";
 import { blogPostSlug } from "@/lib/cms/admin-utils";
 import { formatPostDate } from "@/lib/date-utils";
-import { normalizeBlogTitle } from "@/lib/seo/blog-title";
+import { blogTitleSource, normalizeBlogTitle } from "@/lib/seo/blog-title";
 import { BidiText } from "@/components/site/BidiText";
 import { useLocale } from "@/providers/LocaleProvider";
 
@@ -272,7 +272,7 @@ function BlogPreview() {
                   <span>{p.publishedAt ? formatPostDate(p.publishedAt, locale === "en" ? "en-GB" : "ar-SA") : ""}</span>
                 </div>
                 <h3 className="font-bold text-sm leading-snug group-hover:text-primary transition-colors line-clamp-2">
-                  <BidiText text={normalizeBlogTitle(p.title, blogPostSlug(p), locale)} />
+                  <BidiText text={normalizeBlogTitle(blogTitleSource(p.title, p.metaTitle), blogPostSlug(p), locale)} />
                 </h3>
               </div>
             </LocaleLink>
