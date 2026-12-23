@@ -512,6 +512,8 @@ export const PORTFOLIO_EN: Record<string, PortfolioEnCopy> = {
 
 export type LandingEnCopy = {
   title: string;
+  metaTitle?: string;
+  metaDescription?: string;
   h1: string;
   tagline: string;
   intro: string[];

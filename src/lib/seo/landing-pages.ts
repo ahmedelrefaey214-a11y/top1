@@ -747,9 +747,9 @@ export const SEO_LANDING_PAGES: LandingPageContent[] = [
     slug: "web-design-dubai",
     path: "/web-design-dubai",
     title: "شركة تصميم مواقع في دبي",
-    metaTitle: "تصميم مواقع في دبي — مواقع بالعربي والإنجليزي",
+    metaTitle: "تصميم مواقع في دبي — مواقع سريعة تجيب عملاء",
     metaDescription:
-      "تصميم مواقع في دبي: عربي+إنجليزي، تسعير بالدرهم، مناطق مثل Business Bay وJLT وDowntown، وواتساب الإمارات +971 50 766 2114.",
+      "تصميم وتطوير مواقع للشركات في دبي: متجر إلكتروني أو موقع تعريفي، سرعة عالية وتجربة تحوّل الزائر لعميل. اطلب عرض سعر.",
     h1: "شركة تصميم مواقع في دبي — مواقع تحوّل الزوار إلى عملاء",
     tagline: "مواقع لدبي — Business Bay إلى Marina",
     intro: [
@@ -855,9 +855,9 @@ export const SEO_LANDING_PAGES: LandingPageContent[] = [
     slug: "seo-dubai",
     path: "/seo-dubai",
     title: "خدمات SEO في دبي",
-    metaTitle: "خدمات SEO في دبي — ظهور في Google الإمارات",
+    metaTitle: "خدمات SEO في دبي — تحسين ترتيب موقعك في جوجل",
     metaDescription:
-      "شركة خدمات SEO في دبي — تدقيق تقني، محتوى عربي، وبحث محلي للإمارات. Top1Markting ترفع ظهور موقعك في Google وتجلب استفسارات جاهزة.",
+      "نساعد الشركات في دبي على الظهور في أول نتائج جوجل: تحسين تقني، محتوى، وباك لينكس محلي. اعرف الأنسب لعملك.",
     h1: "تحسين محركات البحث (SEO) في دبي",
     tagline: "ترتيب أقوى في سوق دبي الرقمي",
     intro: [

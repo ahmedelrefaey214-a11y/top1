@@ -176,6 +176,9 @@ export const ALL_LANDING_EN: Record<string, LandingEnCopy> = {
   "web-design-khobar": WEAK_CITY_EN["web-design-khobar"],
   "web-design-dubai": {
     title: "Web design company in Dubai",
+    metaTitle: "Web Design in Dubai — Fast Sites That Bring Clients",
+    metaDescription:
+      "Web design and development for Dubai businesses: online stores and company sites built for speed and conversion.",
     h1: "Web design company in Dubai — sites that turn visitors into customers",
     tagline: "Website design for companies in Dubai and the UAE",
     intro: [
@@ -268,7 +271,12 @@ export const ALL_LANDING_EN: Record<string, LandingEnCopy> = {
   "seo-riyadh": seoCity("Riyadh", "Saudi Arabia", "/seo-riyadh"),
   "seo-qassim": seoCity("Qassim", "Saudi Arabia", "/seo-qassim"),
   "seo-buraidah": seoCity("Buraidah", "Saudi Arabia", "/seo-buraidah"),
-  "seo-dubai": seoCity("Dubai", "UAE", "/seo-dubai"),
+  "seo-dubai": {
+    ...seoCity("Dubai", "UAE", "/seo-dubai"),
+    metaTitle: "SEO Services in Dubai — Rank Higher on Google",
+    metaDescription:
+      "We help Dubai businesses rank in the top Google results with technical SEO, content and local links.",
+  },
   "seo-abu-dhabi": WEAK_CITY_EN["seo-abu-dhabi"],
   "ecommerce-development": {
     title: "E-commerce development",

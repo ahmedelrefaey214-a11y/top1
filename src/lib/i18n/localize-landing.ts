@@ -8,8 +8,8 @@ export function localizeLanding<T extends LandingPageContent>(page: T, locale: L
   const en = ALL_LANDING_EN[page.slug];
   if (!en) return page;
   // City/service landings: no brand suffix — keeps the keyword visible in SERP truncations
-  const metaTitle = en.title;
-  const metaDescription = en.intro[0]?.slice(0, 160) || page.metaDescription;
+  const metaTitle = en.metaTitle ?? en.title;
+  const metaDescription = en.metaDescription ?? (en.intro[0]?.slice(0, 160) || page.metaDescription);
   return {
     ...page,
     title: en.title,
