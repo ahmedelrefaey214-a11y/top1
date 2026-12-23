@@ -15,7 +15,9 @@ export const Route = createFileRoute("/ar/$")({
     const { getLandingPageByPath } = await import("@/lib/seo/landing-pages");
     const page = getLandingPageByPath(arabicPath);
     if (!page) throw notFound({ headers: NOINDEX_HEADERS });
-    return { page };
+    const { loadCityArticlePostsFn } = await import("@/lib/seo/cms-seo.functions");
+    const { withCityArticleLinks } = await import("@/lib/seo/city-article-links");
+    return { page: withCityArticleLinks(page, await loadCityArticlePostsFn(), "ar") };
   },
   head: async ({ loaderData }) => {
     if (!loaderData?.page) return notFoundHead();

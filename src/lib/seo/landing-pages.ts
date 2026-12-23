@@ -28,6 +28,8 @@ export type LandingPageContent = {
   /** Optional city/region targeting for Service JSON-LD */
   areaServed?: LandingAreaServed[];
   relatedLinks?: InternalLink[];
+  /** Published articles for this city landing, filled by the route loader. */
+  cityArticleLinks?: InternalLink[];
   /** Trust chips under the hero CTAs (duration, languages, response time…). */
   highlights?: string[];
   /** Override the shared “why us” features heading. */
@@ -99,7 +101,7 @@ export const SEO_LANDING_PAGES: LandingPageContent[] = [
       "دعم فني مستمر بعد الإطلاق",
     ],
     process: [
-      { title: "استشارة مجانية", description: "نفهم نشاطك وأهدافك وميزانيتك." },
+      { title: "استشارة مجانية", description: "نفهم نشاطك وأهدافك ونطاق الصفحات قبل أي تصميم." },
       { title: "تصميم وتطوير", description: "نصمم ونبني موقعك بأحدث التقنيات." },
       { title: "إطلاق وتحسين", description: "نطلق الموقع ونحسّنه بناءً على البيانات." },
     ],

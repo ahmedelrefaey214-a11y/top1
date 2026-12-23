@@ -225,6 +225,9 @@ export function SeoLandingTemplate({ page: rawPage }: SeoLandingTemplateProps) {
           {page.relatedLinks && page.relatedLinks.length > 0 ? (
             <InternalLinksBlock title={m.common.usefulLinks} links={page.relatedLinks} />
           ) : null}
+          {page.cityArticleLinks && page.cityArticleLinks.length > 0 ? (
+            <InternalLinksBlock title={m.common.cityArticles} links={page.cityArticleLinks} />
+          ) : null}
         </div>
       </section>
 

@@ -84,6 +84,16 @@ export const loadPortfolioRouteSeoFn = createServerFn({ method: "GET", strict: f
   },
 );
 
+/** Published posts for city landing article links. Bodies stay off the landing payload. */
+export const loadCityArticlePostsFn = createServerFn({ method: "GET", strict: false }).handler(
+  async (): Promise<WithId<BlogPost>[]> => {
+    const { getBlogPosts } = await import("@/lib/cms/content-service");
+    const { slimBlogPostForListing } = await import("@/lib/seo/static-page-loaders");
+    const posts = await getBlogPosts();
+    return posts.map(slimBlogPostForListing);
+  },
+);
+
 export const loadBlogRouteSeoFn = createServerFn({ method: "GET", strict: false }).handler(
   async (): Promise<{
     cms: WithId<CmsPage> | null;
